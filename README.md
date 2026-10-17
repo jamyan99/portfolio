@@ -8,6 +8,7 @@ step, no dependencies. Every page is a single self-contained file.
 | File | What it is |
 |---|---|
 | `index.html` | Home, styled after the Design Playbook: video hero, selected work, about with toolbelt, three gallery pieces |
+| `about.html` | About: portrait and story, quick facts for recruiters (degree, graduation, what I'm looking for, location, résumé), and a "game log" timeline built only from the résumé and the case studies. Wears the home page's tokens. The nav's About link goes here; the home page keeps a short About section that links to it |
 | `visual.html` | Gallery: even 3-up grid with a full-screen viewer and zoom |
 | `projects/liminal.html` | Case study: wellness app for anxiety support (first on the home page: the only one with usability test results) |
 | `projects/vibe-coding.html` | Case study: embedded motorcycle dashboard, prototyped in code with AI, with a live simulator |
@@ -72,7 +73,7 @@ the old Framer site can be unpublished without breaking anything here.
   gets the orange dot. It is always 84px tall (72px on phones), scrolled or
   not, so nothing in it moves; `--site-header-h` carries that height to anchors
   and sticky elements. Its CSS ("Global header"), markup and script are
-  copied identically into each file, so a change to it has to go into all seven.
+  copied identically into each file, so a change to it has to go into all eight.
 - **One container.** Every page sits in the same container, 1192px wide with
   24px gutters: the case studies' `.layout`, the gallery, the 404, the footers,
   the home page's `.wrap` and hero text, and the header's content. The logo

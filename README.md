@@ -9,10 +9,12 @@ step, no dependencies. Every page is a single self-contained file.
 |---|---|
 | `index.html` | Home, styled after the Design Playbook: video hero, selected work, about with toolbelt, three gallery pieces |
 | `visual.html` | Gallery: even 3-up grid with a full-screen viewer and zoom |
+| `projects/liminal.html` | Case study: wellness app for anxiety support (first on the home page: the only one with usability test results) |
+| `projects/vibe-coding.html` | Case study: embedded motorcycle dashboard, prototyped in code with AI, with a live simulator |
 | `projects/content-plus.html` | Case study: educational screen time for kids |
-| `projects/liminal.html` | Case study: wellness app for anxiety support |
-| `projects/vibe-coding.html` | Case study: AI-assisted motorcycle dashboard, with a live simulator |
+| `projects/finra-scadpro.html` | NDA-safe summary of the FINRA x SCADpro team project: no screens |
 | `404.html` | Not-found page, served automatically by GitHub Pages |
+| `Jamiyan_Batnyam_Resume.pdf` | The résumé every Résumé link opens (nav, home hero, footers). To update it, replace the file under the same name |
 | `.nojekyll` | Stops GitHub from running Jekyll over the files |
 
 ## Publishing
@@ -48,6 +50,10 @@ the old Framer site can be unpublished without breaking anything here.
 
 ## Things left to fill in
 
+- **Résumé wording** — its Liminal line still says the redesign raised tasks
+  completed without trouble "from 30% to 78%"; the case study now compares the
+  two tasks tested in both rounds (30% to 42%). Update the résumé to match, then
+  replace `Jamiyan_Batnyam_Resume.pdf`.
 - **Gallery metadata** — `visual.html` has a `PIECES` array at the top of its
   script with empty `title`, `year`, `medium`, and `alt` fields. Fill them in and
   captions appear. The alt text matters most; right now it's a placeholder.
@@ -60,13 +66,13 @@ the old Framer site can be unpublished without breaking anything here.
 ## How it's built
 
 - **Global header.** Every page has the same header: wordmark, Home / Work /
-  About / Gallery / Contact, the Let's connect pill, and a menu button
+  About / Résumé / Gallery / Contact, the Let's connect pill, and a menu button
   below 760px. It is fixed, transparent over the home hero until you
   scroll, and solid everywhere else; the current page (on a case study, Work)
   gets the orange dot. It is always 84px tall (72px on phones), scrolled or
   not, so nothing in it moves; `--site-header-h` carries that height to anchors
   and sticky elements. Its CSS ("Global header"), markup and script are
-  copied identically into each file, so a change to it has to go into all six.
+  copied identically into each file, so a change to it has to go into all seven.
 - **One container.** Every page sits in the same container, 1192px wide with
   24px gutters: the case studies' `.layout`, the gallery, the 404, the footers,
   the home page's `.wrap` and hero text, and the header's content. The logo

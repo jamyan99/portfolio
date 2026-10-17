@@ -268,6 +268,12 @@ strong { font-weight: 600; color: var(--ink); }
 }
 
 /* ==========================================================================
+   My contribution: what was the team's and what was mine
+   ========================================================================== */
+.contribution__list { margin: var(--space-xs) 0 0; padding-left: 20px; max-width: 64ch; color: var(--ink-dim); }
+.contribution__list li + li { margin-top: 6px; }
+
+/* ==========================================================================
    Hero + header
    ========================================================================== */
 .hero-media { border-radius: var(--radius); overflow: hidden; aspect-ratio: 7 / 4; background: var(--surface-sunk); }
@@ -588,6 +594,7 @@ strong { font-weight: 600; color: var(--ink); }
 .delta__num--before { color: var(--res-confuse); }
 .delta__num--after { color: var(--res-pass); }
 .delta__cap { font-size: 13px; color: var(--ink-dim); }
+.delta__lead { flex: 0 0 100%; font-weight: 600; color: var(--ink); }
 .delta__arrow { color: var(--slate-lav); }
 @media (max-width: 620px) { .delta { padding: var(--space-m); gap: var(--space-s); } }
 
@@ -1008,6 +1015,7 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
     <a href="../index.html#home">Home</a>
     <a href="../index.html#projects" aria-current="true">Work</a>
     <a href="../index.html#about-me">About</a>
+    <a href="../Jamiyan_Batnyam_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
     <a href="../visual.html">Gallery</a>
     <a href="../index.html#contact">Contact</a>
     <a class="nav-contact" href="mailto:jamyanart@gmail.com">Let’s connect <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
@@ -1116,6 +1124,13 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
       <div class="block">
         <h2 class="t3">My Roles</h2>
         <p class="body">UI Design, UX Research, Visual Design</p>
+      </div>
+      <div class="block">
+        <h2 class="t3">My contribution</h2>
+        <ul class="contribution__list">
+          <li>All three of us shaped Liminal together, from the research and features to the wireframes and both rounds of testing. No one person decided the whole thing.</li>
+          <li>The final redesign is mine. The screens under Introducing Liminal and the style guide are from it.</li>
+        </ul>
       </div>
 
       <!-- v3 screens composited into phone renders in Photoshop (layered PSDs kept outside the site) -->
@@ -1227,8 +1242,8 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
           <div class="feature__art"><img src="../assets/img/liminal/hero-sublab.png" alt="" width="124" height="360" loading="lazy"></div>
           <div>
             <h4 class="feature__name">SubLab</h4>
-            <dl class="def"><dt>What it is</dt><dd>Make your own subliminal track: your affirmations, mixed quietly under music or ambient sound.</dd></dl>
-            <dl class="def"><dt>How It Works</dt><dd>Type your affirmations and pick a background sound. The Composer lowers your voice to just below what you consciously hear. Play it while you sleep, work or meditate.</dd></dl>
+            <dl class="def"><dt>What it is</dt><dd>Make your own affirmation track: your affirmations, mixed quietly under music or ambient sound.</dd></dl>
+            <dl class="def"><dt>How It Works</dt><dd>Type or record your affirmations and pick a background sound. The Composer mixes them in quietly underneath. Play the track while you work, meditate or wind down.</dd></dl>
           </div>
         </article>
         <article class="card feature">
@@ -1263,7 +1278,7 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
           <figure class="quote">
             <blockquote>It's not often an immediate effect. Rather, it's like watering a plant.</blockquote>
             <figcaption>Huma Malak, psychotherapist</figcaption>
-            <p class="body" style="margin-top:var(--space-m)">Research shows the sleeping brain can take in simple suggestions, especially when they're repeated.</p>
+            <p class="body" style="margin-top:var(--space-m)">Some sleep studies suggest the brain still responds to simple, repeated sounds during sleep, but the evidence for learning this way is limited.</p>
           </figure>
           <div class="split__media">
             <button class="evidence__open" type="button" data-full="../assets/img/framer/gGjumpUQ8H26bbzNh1LKeaVo-2048.webp" data-alt="A collage of research papers on subliminal suggestion and sleep learning" aria-label="View the research paper collage full size"><img src="../assets/img/framer/gGjumpUQ8H26bbzNh1LKeaVo-1024.webp" alt="" width="1955" height="1150" loading="lazy"><span class="evidence__chip" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg>View full size</span></button>
@@ -1311,7 +1326,7 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
               <p class="round__label">Round 1</p>
               <h4 class="round__title" id="round1">Low-fidelity, 5 participants</h4>
             </div>
-            <p class="round__score"><span class="round__pct round__pct--low">30%</span><span class="round__pctlabel">of attempts completed without trouble</span></p>
+            <p class="round__score"><span class="round__pct round__pct--low">30%</span><span class="round__pctlabel">9 of 30 attempts with no trouble</span></p>
           </header>
           <table class="results">
             <caption>Each cell is one participant's result on one task.</caption>
@@ -1342,7 +1357,7 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
           </div>
         </section>
         </div>
-        <p class="body" style="margin-top:var(--space-m)">Testing showed real usability problems. Creating a subliminal track was the hardest: 3 of 5 people couldn't finish it and the other 2 got confused. Navigation, Community and the audiobook section felt overwhelming and needed clearer guidance. So we redesigned the visuals and interface to make each step clearer, especially creating a track in SubLab.</p>
+        <p class="body" style="margin-top:var(--space-m)">Testing showed real usability problems. Creating a track was the hardest: 3 of 5 people couldn't finish it and the other 2 got confused. Navigation, Community and the audiobook section felt overwhelming and needed clearer guidance. So we redesigned the visuals and interface to make each step clearer, especially creating a track in SubLab.</p>
       </div>
 
       <div class="block">
@@ -1377,11 +1392,16 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
       <div class="block">
         <h3 class="t3">Test Results</h3>
         <div class="rounds" style="margin-top:var(--space-m)">
+          <!-- Like for like: only the two tasks that appear in both rounds' grids
+               (round 1 tasks 1 and 2, round 2 tasks 1 and 3). Round 1: track 0/5,
+               meditation 3/5 = 3/10. Round 2: track 2/6, meditation 3/6 = 5/12.
+               The rounds' overall scores (30%, 78%) use different task lists. -->
           <div class="delta">
-            <p class="delta__side"><span class="delta__num delta__num--before">30%</span><span class="delta__cap">round 1, low-fidelity</span></p>
+            <p class="delta__cap delta__lead">The same two tasks, in both rounds</p>
+            <p class="delta__side"><span class="delta__num delta__num--before">30%</span><span class="delta__cap">round 1, 3 of 10 attempts</span></p>
             <span class="delta__arrow" aria-hidden="true">&rarr;</span>
-            <p class="delta__side"><span class="delta__num delta__num--after">78%</span><span class="delta__cap">round 2, mid-fidelity</span></p>
-            <p class="delta__cap">Tasks finished with no trouble. Round 2 used a revised task list; creating a track and starting a solo meditation were tested in both rounds.</p>
+            <p class="delta__side"><span class="delta__num delta__num--after">42%</span><span class="delta__cap">round 2, 5 of 12 attempts</span></p>
+            <p class="delta__cap">Finished with no trouble, on the two tasks tested in both rounds. Creating a track went from 0 of 5 to 2 of 6; starting a solo meditation stayed about the same (3 of 5, then 3 of 6). Round 2 otherwise used a revised task list, so its overall 78% isn’t directly comparable with round 1’s overall 30%.</p>
           </div>
         <section class="card round" aria-labelledby="round2">
           <header class="round__head">
@@ -1389,7 +1409,7 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
               <p class="round__label">Round 2</p>
               <h4 class="round__title" id="round2">Mid-fidelity, 6 participants</h4>
             </div>
-            <p class="round__score"><span class="round__pct">78%</span><span class="round__pctlabel">of attempts completed without trouble</span></p>
+            <p class="round__score"><span class="round__pct">78%</span><span class="round__pctlabel">28 of 36 attempts with no trouble</span></p>
           </header>
           <table class="results">
             <caption>Each cell is one participant's result on one task.</caption>
@@ -1529,7 +1549,7 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
       </div>
       <div class="block">
         <h3 class="t3">SubLab</h3>
-        <p class="body">Pick a brainwave frequency (Delta to Gamma), write your affirmations, choose a background sound, and let the Composer set your voice just below conscious hearing.</p>
+        <p class="body">Pick a frequency base (Delta to Gamma), write or record your affirmations, choose a background sound, and let the Composer mix your voice in quietly underneath.</p>
         <ol class="flow card" aria-label="SubLab flow">
           <li>
             <button class="flow__open" type="button" data-full="../assets/img/liminal/screens/sublab-frequencies.jpg" data-alt="Select Frequencies: Delta, Theta, Alpha, Beta and Gamma brainwave bases, each with what it is for." aria-label="View the Frequencies screen full size"><img class="shot" src="../assets/img/liminal/screens/sublab-frequencies.jpg" alt="" width="804" height="1748" loading="lazy"></button>
@@ -1622,7 +1642,7 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
     <section id="reflection" class="section">
       <div class="section-head">
         <h2 class="t2">Reflection</h2>
-        <p class="body">Testing early showed us where people got lost. In both rounds, creating a track in SubLab was the hardest task. Redesigning the visuals and interface raised the share of tasks finished with no trouble from 30% to 78%, and the remaining confusion around SubLab shaped the final onboarding, which now walks people through it step by step. The biggest lesson for me: when a feature is unfamiliar, the design has to explain it, not just display it.</p>
+        <p class="body">Testing early showed us where people got lost. In both rounds, creating a track in SubLab was the hardest task. The redesign helped: 2 of 6 people finished it with no trouble in round 2, against none of 5 in round 1. But it was still the weakest task, and that remaining confusion shaped the final onboarding, which now walks people through SubLab step by step. The biggest lesson for me: when a feature is unfamiliar, the design has to explain it, not just display it.</p>
       </div>
     </section>
     <!-- /DRAFT -->
@@ -1647,15 +1667,16 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
         <ul>
           <li><a href="mailto:jamyanart@gmail.com">Email</a></li>
           <li><a href="https://www.linkedin.com/in/jbatnyam" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://drive.google.com/file/d/1pItyx2MR89-dWQJc5hhjjewwKZ3RN7SD/view?usp=sharing" target="_blank" rel="noopener">Resume</a></li>
+          <li><a href="../Jamiyan_Batnyam_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
         </ul>
       </div>
       <div>
         <h2>My Work</h2>
         <ul>
-          <li><a href="content-plus.html">ContentPlus</a></li>
           <li><a href="liminal.html" aria-current="page">Liminal</a></li>
-          <li><a href="vibe-coding.html">Vibe Coding</a></li>
+          <li><a href="vibe-coding.html">Motorcycle Dashboard</a></li>
+          <li><a href="content-plus.html">ContentPlus</a></li>
+          <li><a href="finra-scadpro.html">FINRA x SCADpro</a></li>
         </ul>
       </div>
     </div>

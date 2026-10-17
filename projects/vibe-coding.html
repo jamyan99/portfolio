@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vibe Coding an Embedded Motorcycle Dashboard — Jamiyan Batnyam</title>
-<meta name="description" content="A UX case study on AI-assisted prototyping for a 4-inch Harley-Davidson Sportster S dashboard.">
+<title>Designing an Embedded Motorcycle Dashboard — Jamiyan Batnyam</title>
+<meta name="description" content="A UX case study: glanceable hierarchy, riding guard rules and alert priority for a 4-inch Harley-Davidson Sportster S dashboard, prototyped in code with AI and tested against a 90-item checklist.">
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="canonical" href="https://jamiyanbatnyam.com/projects/vibe-coding.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jamiyan Batnyam">
-<meta property="og:title" content="Vibe Coding an Embedded Motorcycle Dashboard — Jamiyan Batnyam">
-<meta property="og:description" content="A UX case study on AI-assisted prototyping for a 4-inch Harley-Davidson Sportster S dashboard.">
+<meta property="og:title" content="Designing an Embedded Motorcycle Dashboard — Jamiyan Batnyam">
+<meta property="og:description" content="A UX case study: glanceable hierarchy, riding guard rules and alert priority for a 4-inch Harley-Davidson Sportster S dashboard, prototyped in code with AI and tested against a 90-item checklist.">
 <meta property="og:url" content="https://jamiyanbatnyam.com/projects/vibe-coding.html">
 <meta property="og:image" content="https://jamiyanbatnyam.com/assets/img/og/vibe-coding.jpg">
 <meta property="og:image:width" content="1200">
@@ -884,6 +884,7 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
     <a href="../index.html#home">Home</a>
     <a href="../index.html#projects" aria-current="true">Work</a>
     <a href="../index.html#about-me">About</a>
+    <a href="../Jamiyan_Batnyam_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
     <a href="../visual.html">Gallery</a>
     <a href="../index.html#contact">Contact</a>
     <a class="nav-contact" href="mailto:jamyanart@gmail.com">Let’s connect <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
@@ -970,9 +971,10 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
 
     <!-- ============================================================ OVERVIEW -->
     <section id="overview" class="intro" style="scroll-margin-top:72px">
-      <h1 class="case-title">Vibe Coding an Embedded Motorcycle Dashboard</h1>
-      <p class="body" style="margin-top:var(--space-s); font-size:18px; color:var(--ink)">A UX case study on AI-assisted prototyping for a 4-inch Harley-Davidson Sportster S dashboard</p>
-      <p class="body" style="margin-top:var(--space-m)">I approached this project as an experiment in learning how to work with AI critically. My goal was not to create a perfect prototype, but to understand how far vibe coding could go when the interface was not a simple website or mobile app.</p>
+      <h1 class="case-title">Designing an Embedded Motorcycle Dashboard</h1>
+      <p class="body" style="margin-top:var(--space-s); font-size:18px; color:var(--ink)">Glanceable hierarchy, riding guard rules and alert priority for a 4-inch Harley-Davidson Sportster S display, prototyped in code with AI</p>
+      <p class="body" style="margin-top:var(--space-m)">A rider can only spare this 4-inch screen a glance, so the project came down to three design decisions: what the rider must be able to read at a glance, what the bike should refuse to do while it’s moving (Settings locks while riding), and which alert wins when two arrive at once, like a low-fuel warning during an incoming call.</p>
+      <p class="body">I defined those states, guard rules and overlay priorities, then used AI coding tools to build them into a working HTML, CSS and JavaScript prototype, and tested the builds against a written checklist instead of trusting how they looked. The final build passed 88 of 90 manual checks.</p>
 
       <div class="trio" style="margin-top:var(--space-xl)">
         <div class="card"><p class="card-num">Role</p><p class="card-body" style="margin-top:12px">UX Designer / AI-assisted prototyper</p></div>
@@ -1470,15 +1472,16 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
         <ul>
           <li><a href="mailto:jamyanart@gmail.com">Email</a></li>
           <li><a href="https://www.linkedin.com/in/jbatnyam" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://drive.google.com/file/d/1pItyx2MR89-dWQJc5hhjjewwKZ3RN7SD/view?usp=sharing" target="_blank" rel="noopener">Resume</a></li>
+          <li><a href="../Jamiyan_Batnyam_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
         </ul>
       </div>
       <div>
         <h2>My Work</h2>
         <ul>
-          <li><a href="content-plus.html">ContentPlus</a></li>
           <li><a href="liminal.html">Liminal</a></li>
-          <li><a href="vibe-coding.html" aria-current="page">Vibe Coding</a></li>
+          <li><a href="vibe-coding.html" aria-current="page">Motorcycle Dashboard</a></li>
+          <li><a href="content-plus.html">ContentPlus</a></li>
+          <li><a href="finra-scadpro.html">FINRA x SCADpro</a></li>
         </ul>
       </div>
     </div>
@@ -1717,17 +1720,30 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
     });
   }
 
-  /* --------------------------------------------------- score, counted once */
+  /* --------------------------------------------------- score, counted once
+     The markup always holds the real score (88 / 90). It drops to 0 only
+     while the card sits just below the screen, about to scroll in, and is put
+     back if the reader turns away first. So a page that is never scrolled (a
+     screenshot, a crawler, a link preview) reads 88, and a jump straight to
+     the card shows 88 without counting. */
   var scoreEl = document.querySelector(".score__big");
   var barEl = document.querySelector(".score__bar");
   if (scoreEl && barEl && hasIO && !reduce.matches) {
-    var target = 88, dur = 900;
-    barEl.classList.add("is-armed");
+    var target = 88, dur = 900, armed = false;
     var numNode = scoreEl.firstChild;             /* the "88" text node */
-    numNode.nodeValue = "0";
+    var arm = function (on) {
+      armed = on;
+      barEl.classList.toggle("is-armed", on);
+      numNode.nodeValue = on ? "0" : String(target);
+    };
+    var near = new IntersectionObserver(function (entries) {
+      var e = entries[0];
+      arm(e.isIntersecting && e.boundingClientRect.top >= window.innerHeight);
+    }, { rootMargin: "0px 0px 240px 0px" });
     var io = new IntersectionObserver(function (entries) {
       if (!entries[0].isIntersecting) return;
-      io.disconnect();
+      io.disconnect(); near.disconnect();
+      if (!armed) return;
       barEl.classList.remove("is-armed");
       var start = null;
       requestAnimationFrame(function step(t) {
@@ -1738,6 +1754,7 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
         if (p < 1) requestAnimationFrame(step);
       });
     }, { threshold: 0.5 });
+    near.observe(scoreEl);
     io.observe(scoreEl);
   }
 

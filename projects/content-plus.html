@@ -250,6 +250,12 @@ strong { font-weight: 700; color: var(--ink); }
 }
 
 /* ==========================================================================
+   My contribution: what was the team's and what was mine
+   ========================================================================== */
+.contribution__list { margin: var(--space-xs) 0 0; padding-left: 20px; max-width: 64ch; color: var(--ink-dim); }
+.contribution__list li + li { margin-top: 6px; }
+
+/* ==========================================================================
    Hero + header
    ========================================================================== */
 .hero-media { border-radius: var(--radius); overflow: hidden; aspect-ratio: 3 / 2; background: var(--surface-sunk); }
@@ -337,10 +343,15 @@ strong { font-weight: 700; color: var(--ink); }
   flex: none; width: 24px; font: 800 12px/1 var(--font-body); color: var(--ink-dim);
   font-variant-numeric: tabular-nums;
 }
+.harm__source {
+  max-width: calc(100% - 120px); margin-top: var(--space-s);
+  font: 600 12px/1.4 var(--font-body); color: var(--ink-dim);
+}
+.harm__source a { text-underline-offset: 2px; }
 .harm__koko { position: absolute; right: 12px; bottom: 12px; width: 132px; height: auto; }
 @media (max-width: 760px) {
   .harm { padding: var(--space-m); }
-  .harm__list { max-width: calc(100% - 84px); }
+  .harm__list, .harm__source { max-width: calc(100% - 84px); }
   .harm__list li { font-size: 20px; }
   .harm__koko { width: 96px; right: 8px; bottom: 8px; }
 }
@@ -1067,6 +1078,7 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
     <a href="../index.html#home">Home</a>
     <a href="../index.html#projects" aria-current="true">Work</a>
     <a href="../index.html#about-me">About</a>
+    <a href="../Jamiyan_Batnyam_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
     <a href="../visual.html">Gallery</a>
     <a href="../index.html#contact">Contact</a>
     <a class="nav-contact" href="mailto:jamyanart@gmail.com">Let’s connect <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
@@ -1157,6 +1169,7 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
         <dl class="facts">
           <div><dt>Year</dt><dd>2025</dd></div>
           <div><dt>Duration</dt><dd>10 Weeks</dd></div>
+          <div><dt>Team</dt><dd>3 people</dd></div>
         </dl>
       </div>
     </section>
@@ -1170,6 +1183,13 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
       <div class="block">
         <h2 class="t3">My Roles</h2>
         <p class="body">UI Design, UX Research, Visual Design</p>
+      </div>
+      <div class="block">
+        <h2 class="t3">My contribution</h2>
+        <ul class="contribution__list">
+          <li>The original project was a team of three: we did the research, sketches, wireframes and user testing together.</li>
+          <li>ContentPlus 2.0 is my own redesign. The screens under Introducing ContentPlus and the style guide are from it.</li>
+        </ul>
       </div>
 
       <div class="showcase">
@@ -1197,14 +1217,15 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
           <p class="body" style="margin-top:var(--space-m)">Screen time, specifically <strong>YouTube</strong>, is a significant part of modern life. But <strong>excessive screen time</strong> comes with consequences</p>
         </div>
         <figure class="split__media harm">
-          <figcaption class="harm__title">Too much screen time can cause</figcaption>
+          <!-- Only the four effects the cited page lists; "linked with", as it says, not "causes". -->
+          <figcaption class="harm__title">Too much screen time is linked with</figcaption>
           <ol class="harm__list">
             <li>Obesity</li>
             <li>Irregular sleep</li>
             <li>Behavioral problems</li>
-            <li>Less time for play</li>
-            <li>Violence</li>
+            <li>Impaired social skills</li>
           </ol>
+          <p class="harm__source">Source: <a href="https://www.health.state.mn.us/people/tvviewing/index.html" target="_blank" rel="noopener">Minnesota Department of Health</a>, citing Mayo Clinic</p>
           <img class="harm__koko" src="../assets/img/content-plus/koko-sleep.png" alt="" width="400" height="400" loading="lazy">
         </figure>
       </div>
@@ -1624,7 +1645,8 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
 
       <div class="block">
         <h3 class="t3">ContentPlus Device</h3>
-        <p class="body">Our exclusive ContentPlus device <strong>minimizes eye strain</strong> and runs only our app</p>
+        <!-- The "minimizes eye strain" claim was removed: it had no source. -->
+        <p class="body">We also proposed a dedicated ContentPlus device that runs only our app.</p>
         <div class="card device-card">
           <img src="../assets/img/content-plus/device-front.jpg"
                alt="The ContentPlus device: a tablet in a chunky yellow case showing the kids&#39; home screen, with Koko peeking over the top" width="1536" height="1024" loading="lazy">
@@ -1662,15 +1684,16 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
         <ul>
           <li><a href="mailto:jamyanart@gmail.com">Email</a></li>
           <li><a href="https://www.linkedin.com/in/jbatnyam" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://drive.google.com/file/d/1pItyx2MR89-dWQJc5hhjjewwKZ3RN7SD/view?usp=sharing" target="_blank" rel="noopener">Resume</a></li>
+          <li><a href="../Jamiyan_Batnyam_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
         </ul>
       </div>
       <div>
         <h2>My Work</h2>
         <ul>
-          <li><a href="content-plus.html" aria-current="page">ContentPlus</a></li>
           <li><a href="liminal.html">Liminal</a></li>
-          <li><a href="vibe-coding.html">Vibe Coding</a></li>
+          <li><a href="vibe-coding.html">Motorcycle Dashboard</a></li>
+          <li><a href="content-plus.html" aria-current="page">ContentPlus</a></li>
+          <li><a href="finra-scadpro.html">FINRA x SCADpro</a></li>
         </ul>
       </div>
     </div>

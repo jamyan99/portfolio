@@ -1,0 +1,338 @@
+/* The frozen lake's About room (b-about.js): the north shore, with the panels lying in the snow.
+   The pan, the shore's snow and the ice tiles are shared with the project rooms (b-rooms.css). */
+
+/* The way in: the About photo in the snow at the lake's corner. */
+.lake-about {position:absolute;z-index:12;left:clamp(16px,5vw,72px);top:16px;display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:#F3F2EE;text-decoration:none;transform:rotate(-5deg);transition:transform var(--mo-mid) var(--mo-ease),scale var(--mo-fast) var(--mo-ease),opacity var(--mo-mid) var(--mo-ease);}
+/* (sized by the screen's height, so it stays clear of the copy below it: J asked for it larger on
+   2026-11-23; it was 60px wide) */
+.lake-about__photo {position:relative;display:block;width:clamp(76px,10.5vh,100px);aspect-ratio:4/5;padding:5px;border-radius:14px;background:rgba(190,220,245,.16);
+  box-shadow:inset 0 0 0 1px rgba(220,240,255,.32),0 10px 24px rgba(2,6,14,.45);backdrop-filter:blur(6px);}
+.lake-about__photo img {display:block;width:100%;height:100%;border-radius:10px;object-fit:cover;object-position:50% 30%;}
+.lake-about__photo::before {content:"";position:absolute;z-index:1;left:5px;right:12px;top:-4px;height:8px;border-radius:8px 10px 4px 4px;
+  background:linear-gradient(#F6FAFD,#DCE7F2);box-shadow:0 2px 3px rgba(10,20,40,.3);}
+.lake-about__label {font:700 12px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;text-shadow:0 1px 8px rgba(2,6,14,.9);}
+.lake-about:focus-visible {transform:rotate(0) translateY(-2px) scale(1.04);}
+@media (hover:hover) {.lake-about:hover {transform:rotate(0) translateY(-2px) scale(1.04);}}
+.lake-about:focus-visible {outline:none;}
+.lake-about:focus-visible .lake-about__photo {outline:2px solid #FFD7BF;outline-offset:4px;}
+
+/* The shore comes down from above as the lake goes down. */
+.lake-room__field {position:absolute;left:0;right:0;top:0;height:calc(var(--lake-pan) + 56px);
+  transform:translateY(calc(-1 * var(--lake-pan)));transition:transform var(--mo-travel) var(--mo-ease-move);
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 56px),transparent);mask-image:linear-gradient(#000 calc(100% - 56px),transparent);}
+html[data-room="north"] .lake-room__field {transform:none;}
+
+/* The strip of panels. */
+.room-track {--room-h:calc(var(--lake-pan) - 72px);position:absolute;left:0;right:0;top:0;height:var(--lake-pan);display:flex;align-items:stretch;
+  gap:clamp(48px,5vw,80px);padding:44px clamp(24px,5vw,80px) 28px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior:contain;outline:none;}
+.room-track::-webkit-scrollbar {display:none;}
+.room-track::after {content:"";flex:0 0 1px;}
+.room-panel {position:relative;z-index:1;flex:none;display:flex;flex-direction:column;min-height:0;}
+
+.room-eyebrow {margin:0 0 14px;color:var(--muted);font:600 11px/1.4 var(--body);letter-spacing:.12em;text-transform:uppercase;}
+.room-panel h2,.room-panel h3:not(.room-label) {margin:0;font:500 clamp(36px,3.6vw,56px)/1.04 var(--display);letter-spacing:-.045em;text-shadow:0 2px 18px rgba(8,14,26,.35);}
+#room-title {outline:none;} /* (focused on arrival, so screen readers start here; not a control) */
+.room-panel h2 em {font-style:normal;color:#CFE0EE;}
+.room-dot {color:var(--flame);}
+.room-intro p,.room-outside p:not(.room-eyebrow) {color:var(--muted);font:400 15px/1.75 var(--body);}
+
+.room-me {width:min(calc(var(--room-h) * .8),520px);}
+.room-well {flex:1;min-height:0;margin:0;padding:12px;border-radius:28px;}
+.room-well::before {--cap-x:26px;--cap-w:58%;top:-7px;height:13px;}
+.room-well > span {position:relative;display:block;height:100%;border-radius:18px;overflow:hidden;}
+.room-well img {display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;}
+.room-well > span::after {content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 -40px 60px -30px rgba(10,18,32,.5);}
+
+/* (the title and its text stay together, the block centred beside the portrait: they were pinned to
+   the panel's top and bottom, with the room's height between them) */
+.room-intro {width:min(440px,80vw);justify-content:center;gap:28px;}
+.room-intro p {margin:0 0 14px;max-width:44ch;}
+
+.room-connect {width:400px;}
+.room-label {display:flex;align-items:center;gap:10px;margin:0 0 14px;color:var(--ink);font:650 12px/1.4 var(--body);letter-spacing:.02em;}
+.room-label::before {content:"";width:7px;height:7px;border-radius:50%;background:var(--warm);box-shadow:0 0 10px 2px rgba(255,138,76,.55);}
+.room-card {display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:18px 20px;border-radius:16px;color:inherit;text-decoration:none;
+  transition:transform var(--mo-fast) var(--mo-ease),scale var(--mo-fast) var(--mo-ease),border-color var(--mo-fast) var(--mo-ease),background-color var(--mo-fast) var(--mo-ease);}
+.room-card b {font:650 16px/1.3 var(--body);}
+.room-card span {color:var(--muted);font:500 13px/1.4 var(--body);overflow-wrap:anywhere;}
+.room-card .room-icon {position:absolute;right:16px;top:16px;color:var(--warm);}
+.room-card:focus-visible {transform:translateY(-2px);border-color:var(--tile-hi);background-color:rgba(185,215,240,.16);}
+@media (hover:hover) {.room-card:hover {transform:translateY(-2px);border-color:var(--tile-hi);background-color:rgba(185,215,240,.16);}}
+.room-card:focus-visible,.room-link:focus-visible,.room-back:focus-visible {outline:2px solid #FFD7BF;outline-offset:3px;}
+.room-card--wide {flex-direction:row;justify-content:flex-start;align-items:baseline;gap:12px;margin-bottom:14px;padding:20px;}
+.room-cards {flex:1;min-height:110px;max-height:240px;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px;}
+.room-facts {display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin:0;}
+.room-facts dt {color:var(--muted);font:600 10px/1.5 var(--body);letter-spacing:.1em;text-transform:uppercase;}
+.room-facts dd {margin:4px 0 0;font:550 14px/1.45 var(--body);}
+
+/* The journey: a warm line melts its way along the years; each year's mark is frosted until the
+   line reaches it, then glows like the flame. */
+.room-journey {gap:28px;}
+.room-years {--line:0;position:relative;flex:1;min-height:0;display:flex;margin:0;padding:0;list-style:none;}
+.room-years::before,.room-years::after {content:"";position:absolute;left:0;right:48px;top:6px;height:2px;border-radius:2px;}
+.room-years::before {background:rgba(210,235,255,.22);}
+.room-years::after {background:linear-gradient(90deg,var(--flame),var(--warm));transform-origin:left;transform:scaleX(var(--line));box-shadow:0 0 12px rgba(255,138,76,.7);}
+.room-year {position:relative;flex:none;display:flex;flex-direction:column;padding-right:48px;}
+.room-year__head {display:flex;align-items:baseline;gap:12px;padding-top:30px;margin-bottom:18px;}
+.room-mark {position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#C9DCEC;border:2px solid #F2F7FB;
+  box-shadow:0 0 0 3px rgba(210,235,255,.14);transition:background-color var(--mo-mid) var(--mo-ease),border-color var(--mo-mid) var(--mo-ease),box-shadow var(--mo-mid) var(--mo-ease);}
+.room-year.is-lit .room-mark {background:var(--flame);border-color:#FFE2CF;box-shadow:0 0 10px 3px rgba(255,138,76,.65),0 0 26px 8px rgba(255,138,76,.22);}
+.room-year h4 {margin:0;font:500 28px/1 var(--display);letter-spacing:-.03em;}
+.room-badge {padding:4px 9px;border:1px solid var(--tile-line);border-radius:999px;color:var(--muted);font:600 10px/1.2 var(--body);letter-spacing:.04em;white-space:nowrap;}
+.room-events {display:grid;grid-auto-flow:column;grid-auto-columns:300px;grid-template-rows:auto;gap:16px 14px;margin:0;padding:0;list-style:none;align-items:start;}
+.room-events--two {grid-template-rows:auto auto;}
+.room-event {padding:18px 20px;border-radius:16px;}
+/* (every card's words as tall as the tallest caption any card shows: --foot-h, set by evenCards) */
+.room-event__foot {min-height:var(--foot-h,0px);}
+/* Each year's photo, at the top of its card: as tall as the shore leaves room for (the strip
+   doesn't scroll up and down), and a dashed placeholder until J sends it. */
+.room-event__photo {display:block;height:clamp(140px,calc(var(--lake-pan) - 480px),300px);margin:-8px -10px 16px;border-radius:12px;overflow:hidden;}
+.room-event__photo img {display:block;width:100%;height:100%;object-fit:cover;}
+/* A year's photos as a post (J, 2026-11-24): a strip of photos with one in view, arrows on hover
+   (always shown on touch screens), a count, dots, and a swipe or a drag to move along. */
+.room-gallery {margin:-8px -10px 12px;}
+.room-gallery .room-event__photo {margin:0;}
+.room-gallery__frame {position:relative;}
+.room-gallery__view {touch-action:pan-y;cursor:grab;}
+.room-gallery.is-dragging .room-gallery__view {cursor:grabbing;}
+.room-gallery__track {display:flex;height:100%;translate:calc(var(--i,0) * -100%) 0;transition:translate 360ms var(--mo-ease);}
+.room-gallery.is-dragging .room-gallery__track {transition:none;}
+.room-gallery__track img {flex:0 0 100%;min-width:0;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;}
+.room-gallery__btn {position:absolute;top:50%;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;translate:0 -50%;cursor:pointer;
+  background:rgba(245,248,252,.9);color:#1E2533;box-shadow:0 2px 10px rgba(4,9,18,.35);opacity:0;transition:opacity var(--mo-fast) var(--mo-ease),scale var(--mo-fast) var(--mo-ease);}
+.room-gallery__btn.is-prev {left:8px;}
+.room-gallery__btn.is-next {right:8px;}
+.room-gallery__btn svg {width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;}
+.room-gallery__frame:hover .room-gallery__btn,.room-gallery__btn:focus-visible {opacity:1;}
+@media (hover:none) {.room-gallery__btn {opacity:.92;}}
+.room-gallery__btn[hidden] {display:none;}
+.room-gallery__btn:active {scale:.92;}
+.room-gallery__btn:focus-visible {outline:2px solid #FFD7BF;outline-offset:2px;}
+.room-gallery__count {position:absolute;top:8px;right:8px;padding:3px 8px;border-radius:999px;background:rgba(8,12,20,.62);color:#F3F2EE;font:600 11px/1.3 var(--body);letter-spacing:.04em;pointer-events:none;}
+.room-gallery__dots {display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:10px;}
+.room-gallery__dots i {width:6px;height:6px;border-radius:50%;background:rgba(210,235,255,.28);transition:background-color var(--mo-fast) var(--mo-ease),scale var(--mo-fast) var(--mo-ease);}
+.room-gallery__dots i.is-on {background:var(--warm);scale:1.2;}
+/* Placeholders, until J sends them: a photo or cover (.room-ph), or words (.room-todo). */
+.room-ph {display:grid;place-content:center;gap:6px;border:2px dashed #F2C35B;border-radius:12px;background:rgba(242,195,91,.08);color:var(--ink);text-align:center;font:500 13px/1.4 var(--body);}
+.room-ph b,.room-todo b {display:block;color:#F2C35B;font:700 11px/1 var(--body);letter-spacing:.1em;}
+.room-panel .room-todo {margin:10px 0 0;padding:12px 14px;border:2px dashed #F2C35B;border-radius:12px;background:rgba(242,195,91,.08);color:var(--ink);font:500 13px/1.5 var(--body);}
+.room-todo b {margin-bottom:5px;}
+.room-event--next {border-color:rgba(255,179,143,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 40px rgba(8,14,26,.38),0 0 34px rgba(255,138,76,.14);}
+.room-event p {margin:0;}
+.room-event__when {color:var(--muted);font:600 10px/1.5 var(--body);letter-spacing:.1em;text-transform:uppercase;}
+.room-event .room-event__title {margin-top:6px;color:var(--ink);font:650 16px/1.35 var(--body);}
+.room-event .room-event__body {margin-top:8px;color:var(--muted);font:450 13.5px/1.6 var(--body);}
+.room-event__stats {display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none;}
+.room-event__stats li {padding:4px 9px;border-radius:999px;background:rgba(210,235,255,.1);color:var(--ink);font:550 11px/1.3 var(--body);}
+.room-link {display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:4px;color:var(--warm);text-decoration:none;font:650 13px/1 var(--body);}
+.room-link:hover span {text-decoration:underline;text-underline-offset:4px;}
+
+/* Outside design. Basketball: its story, then J's basketball photos as a square post under
+   "Explore the playground", as big as the rest of the panel allows (J, 2026-11-25). Each photo is
+   cropped square around its subject, J never cut off, so the post is always full. The square is
+   as wide as the panel or as tall as the space left under the text (less its dots and caption),
+   whichever is smaller: .room-shot is a size container for that. */
+.room-outside {width:min(500px,80vw);gap:22px;}
+.room-outside p:not(.room-eyebrow) {margin:0 0 4px;max-width:52ch;}
+.room-shot {flex:1 1 0;min-height:0;container-type:size;}
+.room-shot .room-gallery {width:min(100cqw,calc(100cqh - 56px));margin:0;}
+.room-shot .room-gallery .room-event__photo {width:100%;height:auto;aspect-ratio:1;border-radius:16px;}
+.room-shot img {display:block;width:100%;height:100%;object-fit:cover;}
+.room-outside .room-shot__text .room-event__title {margin:10px 0 0;color:var(--ink);font:650 15px/1.35 var(--body);}
+/* Music and Movies follow basketball under the same "Outside design", so they carry no eyebrow of
+   their own; their titles sit where the eyebrow would leave them, level with the rest. */
+.room-head--bare {padding-top:calc(11px * 1.4 + 14px);}
+
+/* Experience, with Education beneath it: each a list on one ice tile (the marks are initials until
+   J sends the logos). */
+.room-exp {width:400px;}
+.room-xp {margin:0 0 28px;padding:4px 18px;border-radius:16px;list-style:none;}
+.room-xp__item {display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:14px 0;}
+.room-xp__item + .room-xp__item {border-top:1px solid rgba(210,235,255,.14);}
+.room-xp__mark {display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:rgba(210,235,255,.12);box-shadow:inset 0 0 0 1px var(--tile-line);
+  color:var(--ink);font:750 11px/1 var(--body);letter-spacing:.04em;}
+.room-xp p {margin:0;}
+.room-xp__org {color:var(--ink);font:650 15px/1.3 var(--body);}
+.room-xp .room-xp__role {margin-top:3px;color:#DCE3EC;font:500 13px/1.4 var(--body);}
+.room-xp .room-xp__meta {display:flex;flex-wrap:wrap;column-gap:14px;margin-top:2px;color:var(--muted);font:500 12px/1.4 var(--body);}   /* (place and date, a gap between, no dot: J 2026-11-27) */
+.room-xp .room-xp__body {margin-top:8px;color:var(--muted);font:450 13px/1.55 var(--body);}
+
+/* Music: a cassette deck in see-through, icy plastic (the clear gadgets of the early 2000s), and
+   a rack of tapes in 90s colours with handwritten labels. */
+#about-room {--hand:'Caveat','Segoe Print','Bradley Hand','Comic Sans MS',cursive;}
+/* (330px at least, so Spotify's player fits whole on the cassette as its label) */
+.room-music__body {--deck-w:clamp(330px,calc(var(--lake-pan) * .56),440px);display:grid;grid-template-columns:var(--deck-w) 250px;gap:24px;align-items:start;margin-top:28px;}
+.room-deck.ice {padding:14px;border-radius:24px;border-color:rgba(225,242,255,.5);
+  background:linear-gradient(155deg,rgba(200,230,255,.32),rgba(104,156,214,.14) 55%,rgba(150,200,240,.24));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -14px 26px rgba(16,36,66,.22),0 18px 40px rgba(8,14,26,.4);}
+.room-deck__top {display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:0 4px;color:rgba(225,240,255,.72);font:700 10px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;}
+.room-deck__count {padding:4px 7px;border-radius:5px;background:#0D131B;color:#9EF0D6;font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;box-shadow:inset 0 1px 3px rgba(0,0,0,.7);}
+.room-deck__bay {padding:10px;border-radius:14px;background:rgba(10,16,26,.5);box-shadow:inset 0 2px 10px rgba(0,0,0,.5),inset 0 0 0 1px rgba(225,242,255,.16);}
+/* (a tape's 1.6:1, but never under 184px tall, so the window has room below the player; sized off
+   the bay's width, since a min-height with aspect-ratio would widen it out of the bay instead) */
+.room-deck__bay {container-type:inline-size;}
+.room-cassette {--pl:1;--pr:0;position:relative;height:184px;height:max(184px,62.5cqw);border-radius:9px;overflow:hidden;
+  background:radial-gradient(circle at 4.5% 91%,rgba(255,255,255,.55) 0 1.4%,transparent 1.7%),radial-gradient(circle at 95.5% 91%,rgba(255,255,255,.55) 0 1.4%,transparent 1.7%),
+    radial-gradient(circle at 4.5% 4.5%,rgba(255,255,255,.55) 0 1.4%,transparent 1.7%),radial-gradient(circle at 95.5% 4.5%,rgba(255,255,255,.55) 0 1.4%,transparent 1.7%),var(--shell);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 1px 0 rgba(255,255,255,.4);transition:translate var(--mo-mid) var(--mo-ease),opacity var(--mo-mid) var(--mo-ease);}
+.room-cassette.is-swapping {translate:0 12px;opacity:.3;}
+/* The label is Spotify's player (80px tall, its compact size) once it has loaded; the paper label
+   under it shows until then, or if it can't load. */
+/* (never under 256px wide, where Spotify's "E" for explicit songs clears its buttons) */
+.room-cassette__label,.room-cassette__card {position:absolute;left:50%;top:7%;width:max(86%,min(256px,100% - 12px));height:80px;translate:-50% 0;
+  transition:opacity var(--mo-mid) var(--mo-ease),visibility var(--mo-mid);}
+.room-cassette__label {display:flex;align-items:center;gap:8px;padding:0 10px;border-top:9px solid var(--band);border-radius:4px;
+  background:#F5F0E4;color:#1E2533;box-shadow:0 1px 0 rgba(0,0,0,.15);}
+.room-cassette__card {border-radius:12px;box-shadow:0 1px 0 rgba(0,0,0,.18),0 4px 10px rgba(4,9,18,.22);opacity:0;pointer-events:none;}
+.room-cassette__card iframe {display:block;width:100%;height:80px;border:0;border-radius:12px;}
+.room-cassette.has-card .room-cassette__card {opacity:1;pointer-events:auto;}
+.room-cassette.has-card .room-cassette__label {opacity:0;visibility:hidden;}
+.room-cassette__side {flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1E2533;color:#F5F0E4;font:700 11px/1 var(--body);}
+.room-cassette__title {display:grid;min-width:0;}
+.room-cassette__song,.room-cassette__artist {overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.room-cassette__song {font:600 22px/1.1 var(--hand);}
+.room-cassette__artist {color:rgba(30,37,51,.66);font:600 15px/1.1 var(--hand);}
+.room-cassette__artist:empty {display:none;}
+.room-cassette__window {position:absolute;left:19%;right:19%;top:max(49%,calc(7% + 89px));bottom:21%;border-radius:999px;overflow:hidden;background:rgba(8,12,18,.42);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 2px 6px rgba(0,0,0,.45);}
+.room-cassette__window i {position:absolute;top:50%;aspect-ratio:1;border-radius:50%;translate:-50% -50%;}
+.room-cassette__pack {background:radial-gradient(circle,#24160F 0 30%,#5B3A28 31% 66%,#3B271B 67%);}
+.room-cassette__pack.is-l {left:20%;width:calc(26% + 26% * var(--pl));}
+.room-cassette__pack.is-r {left:80%;width:calc(26% + 26% * var(--pr));}
+.room-cassette__reel {width:24%;border:3px solid #EEF2F6;background:repeating-conic-gradient(#EEF2F6 0 14deg,transparent 14deg 60deg);
+  -webkit-mask:radial-gradient(circle,transparent 0 24%,#000 25%);mask:radial-gradient(circle,transparent 0 24%,#000 25%);animation:reel-turn 2.2s linear infinite paused;}
+.room-cassette__reel.is-l {left:20%;}
+.room-cassette__reel.is-r {left:80%;}
+.room-deck.is-playing .room-cassette__reel {animation-play-state:running;}
+@keyframes reel-turn {to {rotate:360deg;}}
+.room-cassette__foot {position:absolute;left:23%;right:23%;bottom:0;height:12%;background:rgba(0,0,0,.2);clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);}
+.room-deck__keys {display:flex;align-items:center;gap:8px;margin-top:14px;padding:0 2px;}
+.room-key {display:grid;place-items:center;width:44px;height:38px;padding:0;border:0;border-radius:8px 8px 10px 10px;cursor:pointer;color:#1E2533;
+  background:linear-gradient(#EEF2F6,#B8C2CD);box-shadow:0 4px 0 #6F7B8A,0 7px 12px rgba(4,9,18,.4),inset 0 1px 0 rgba(255,255,255,.85);transition:translate 70ms ease,box-shadow 70ms ease;}
+.room-key--play {width:54px;}
+.room-key svg {width:15px;height:15px;fill:currentColor;}
+.room-key:active,.room-key.is-down {translate:0 3px;box-shadow:0 1px 0 #6F7B8A,0 2px 5px rgba(4,9,18,.4),inset 0 1px 0 rgba(255,255,255,.85);}
+.room-key:focus-visible {outline:2px solid #FFD7BF;outline-offset:3px;}
+.room-deck.is-playing .room-key--play {background:linear-gradient(#FFE6D6,#FFB38F);}
+.room-deck__vu {display:flex;align-items:flex-end;gap:3px;height:24px;margin-left:auto;}
+.room-deck__vu i {width:5px;height:100%;border-radius:2px;background:linear-gradient(#FF6B5A 0 16%,#FFD166 16% 38%,#7CF0B4 38%);transform-origin:50% 100%;scale:1 .14;}
+.room-deck.is-playing .room-deck__vu i {animation:deck-vu .46s ease-in-out infinite alternate;}
+.room-deck__vu i:nth-child(2) {animation-duration:.38s;animation-delay:-.2s;}
+.room-deck__vu i:nth-child(3) {animation-duration:.52s;animation-delay:-.1s;}
+.room-deck__vu i:nth-child(4) {animation-duration:.34s;animation-delay:-.27s;}
+.room-deck__vu i:nth-child(5) {animation-duration:.6s;animation-delay:-.05s;}
+@keyframes deck-vu {from {scale:1 .18;} to {scale:1 1;}}
+.room-deck__now {margin:12px 4px 0;overflow:hidden;color:rgba(232,242,252,.88);font:600 12px/1.3 var(--body);white-space:nowrap;text-overflow:ellipsis;}
+.room-tapes {display:grid;gap:7px;margin:0;padding:0 0 0 12px;list-style:none;}
+.room-tape {display:flex;align-items:center;width:100%;height:clamp(30px,calc((var(--lake-pan) - 400px) / var(--n,5)),48px);padding:0 8px;border:0;border-radius:6px;cursor:pointer;
+  background:radial-gradient(circle at 10px 50%,rgba(255,255,255,.55) 0 2px,transparent 2.5px),radial-gradient(circle at calc(100% - 10px) 50%,rgba(255,255,255,.55) 0 2px,transparent 2.5px),var(--shell);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.26),0 6px 14px rgba(4,9,18,.32);transition:translate var(--mo-fast) var(--mo-ease),box-shadow var(--mo-fast) var(--mo-ease);}
+.room-tape__label {flex:1;min-width:0;margin:0 12px;padding:4px 10px 3px 14px;border-radius:3px;background:linear-gradient(90deg,var(--band) 0 6px,#F5F0E4 6px);
+  color:#1E2533;font:600 18px/1.1 var(--hand);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.room-tape:focus-visible {outline:2px solid #FFD7BF;outline-offset:3px;}
+@media (hover:hover) {.room-tape:hover {translate:-4px 0;}}
+.room-tape[aria-pressed="true"] {translate:-12px 0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 0 0 2px var(--warm),0 8px 18px rgba(4,9,18,.38);}
+/* (short windows: the deck's spacing tightens, so it stays clear of the dock with the player on the
+   cassette; narrow phones: the deck's rims thin, so the player keeps its full width) */
+@media (max-height:680px) {
+  .room-music__body {margin-top:16px;}
+  .room-deck.ice {padding:10px 12px;}
+  .room-deck__top {margin-bottom:6px;}
+  .room-deck__keys {margin-top:10px;}
+  .room-deck__now {margin-top:8px;}
+}
+@media (max-width:380px) {
+  .room-deck.ice {padding:12px;}
+  .room-deck__bay {padding:7px;}
+}
+
+/* Movies: a shelf of VHS tapes; the one pulled out shows its sleeve. */
+/* (the sleeve's poster is sized on its own, bigger than the tapes are tall: as big as the room's
+   height allows, with its title and line below it; J, 2026-11-25, a wider poster card. The frame
+   is 3:4, wide enough for Rush Hour's two leads, and the other posters are cut to it) */
+/* (sized for the title alone under it; give it less if J's lines come back) */
+.room-vhs {--h:clamp(200px,calc(var(--lake-pan) - 400px),360px);--cover-h:clamp(200px,calc(var(--lake-pan) - 250px),560px);
+  display:flex;align-items:flex-start;gap:28px;margin-top:28px;}
+.room-vhs__shelf {display:flex;align-items:flex-end;gap:8px;margin:0;padding:24px 14px 0;list-style:none;border-bottom:10px solid rgba(214,232,248,.28);border-radius:0 0 4px 4px;
+  box-shadow:0 16px 22px -14px rgba(4,9,18,.7);}
+.room-vhs__tape {position:relative;display:block;width:46px;height:var(--h);padding:0;border:0;border-radius:4px 4px 2px 2px;cursor:pointer;
+  background:linear-gradient(90deg,#101318,#23272F 45%,#15181D);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 10px 18px rgba(4,9,18,.45);
+  transition:translate var(--mo-mid) var(--mo-ease),box-shadow var(--mo-mid) var(--mo-ease);}
+.room-vhs__tape span {position:absolute;left:7px;right:7px;top:10%;bottom:10%;display:block;padding:26px 0;border-radius:2px;
+  background:linear-gradient(var(--band) 0 9%,#F3EFE6 9% 91%,var(--band) 91%);color:#1E2533;writing-mode:vertical-rl;rotate:180deg;
+  font:600 17px/32px var(--hand);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+@media (hover:hover) {.room-vhs__tape:hover {translate:0 -6px;}}
+.room-vhs__tape[aria-pressed="true"] {translate:0 -20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 0 0 2px var(--warm),0 16px 26px rgba(4,9,18,.5);}
+.room-vhs__tape:focus-visible {outline:2px solid #FFD7BF;outline-offset:3px;}
+:is(.room-tape,.room-vhs__tape):active {scale:.98;}
+.room-vhs__sleeve {width:calc(var(--cover-h) * .75 + 24px);margin:0;padding:12px;border-radius:16px;transition:opacity var(--mo-fast) var(--mo-ease);}
+.room-vhs__sleeve.is-swapping {opacity:0;}
+.room-vhs__cover {display:block;height:var(--cover-h);border-radius:8px;overflow:hidden;}
+.room-vhs__cover img {display:block;width:100%;height:100%;object-fit:cover;}
+.room-vhs__cap {padding:12px 4px 2px;}
+.room-vhs__cap p {margin:0;}
+.room-vhs__title {color:var(--ink);font:650 15px/1.3 var(--body);}
+.room-vhs__title span {color:var(--muted);font-weight:500;}
+.room-vhs__cap .room-vhs__why {margin-top:6px;color:var(--muted);font:450 13px/1.55 var(--body);}
+
+/* The dock, over the strip of lake left at the bottom: all of it leads back to the lake. */
+.lake-room__dock {cursor:pointer;position:absolute;left:0;right:0;bottom:0;height:var(--lake-dock);display:flex;align-items:center;gap:clamp(24px,4vw,56px);
+  padding:20px clamp(24px,5vw,80px) 0;background:linear-gradient(to top,rgba(3,7,14,.6),rgba(3,7,14,.2) 70%,transparent);
+  opacity:0;transform:translateY(8px);transition:opacity var(--mo-mid) var(--mo-ease),transform var(--mo-mid) var(--mo-ease);}
+/* (it arrives as the camera is settling, not after it has stopped) */
+html[data-room="north"] .lake-room__dock {opacity:1;transform:none;transition-delay:calc(var(--mo-travel) * .6);}
+.room-back {display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 18px 8px 14px;border:1px solid rgba(225,242,255,.32);border-radius:999px;
+  background:rgba(8,14,26,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);font:650 12px/1 var(--body);cursor:pointer;white-space:nowrap;transition:border-color var(--mo-fast) var(--mo-ease),scale var(--mo-fast) var(--mo-ease);}
+.room-back:hover {border-color:rgba(255,179,143,.7);}
+
+@media (max-height:960px) {
+  .room-events--two {grid-template-rows:auto;}
+}
+/* Short windows (sideways still): the sleeve's title and line sit beside its poster rather than
+   under it, so the card fits above the dock. */
+@media (min-width:761px) and (min-height:560px) and (max-height:680px) {
+  .room-vhs {--cover-h:clamp(180px,calc(var(--lake-pan) - 250px),300px);}
+  .room-vhs__sleeve {display:grid;grid-template-columns:calc(var(--cover-h) * .75) minmax(0,200px);gap:14px;align-items:start;width:auto;}
+  .room-vhs__cap {padding:2px 0 0;}
+}
+/* Phones (and very short windows): the shore scrolls down instead of sideways. */
+@media (max-width:760px),(max-height:559px) {
+  .lake-about {left:auto;right:14px;top:10px;}
+  .lake-about {gap:6px;}
+  .lake-about__photo {width:56px;padding:4px;border-radius:12px;}
+  .lake-about__label {font-size:11px;}
+  .room-track {flex-direction:column;gap:48px;padding:28px 20px 40px;overflow-x:hidden;overflow-y:auto;}
+  .room-track::after {display:none;}
+  .room-me,.room-intro,.room-connect,.room-outside,.room-exp,.room-music,.room-movies {width:auto;}
+  .room-head--bare {padding-top:0;}
+  .room-shot {flex:none;container-type:normal;}
+  .room-shot .room-gallery {width:100%;}
+  .room-music__body {grid-template-columns:minmax(0,1fr);gap:20px;margin-top:22px;}
+  .room-deck.ice {max-width:420px;}
+  .room-tape {height:40px;}
+  .room-vhs {--h:210px;flex-direction:column;align-items:stretch;gap:24px;margin-top:22px;}
+  .room-vhs__shelf {align-self:flex-start;max-width:100%;}
+  .room-vhs__tape {width:40px;}
+  .room-vhs__sleeve {display:grid;grid-template-columns:160px minmax(0,1fr);gap:14px;align-items:start;width:auto;max-width:420px;}
+  .room-vhs__cover {height:auto;aspect-ratio:3/4;}
+  .room-vhs__cap {padding:2px 0 0;}
+  .room-me {max-width:380px;}
+  .room-well {flex:none;aspect-ratio:4/5;}
+  .room-intro,.room-outside {gap:22px;}
+  .room-years {flex-direction:column;padding-left:30px;gap:28px;}
+  .room-years::before,.room-years::after {left:6px;right:auto;top:6px;bottom:0;width:2px;height:auto;}
+  .room-years::after {transform-origin:top;transform:scaleY(var(--line));}
+  .room-year {padding-right:0;}
+  .room-year__head {padding-top:0;}
+  .room-mark {left:-30px;top:4px;}
+  .room-events,.room-events--two {grid-auto-flow:row;grid-auto-columns:auto;grid-template-rows:none;}
+  .room-event__photo {height:auto;aspect-ratio:4/3;}
+  .room-gallery .room-event__photo {aspect-ratio:4/5;}
+  .lake-room__dock {padding:16px 20px 0;}
+}
+/* (the reels and the level meter stand still; the deck still plays) */
+@media (prefers-reduced-motion:reduce) {
+  .lake-room .room-cassette__reel,.lake-room .room-deck__vu i {animation:none !important;}
+  .room-deck.is-playing .room-deck__vu i {scale:1 .6;}
+}

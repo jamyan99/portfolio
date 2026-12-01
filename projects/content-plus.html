@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050B18">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ContentPlus — Jamiyan Batnyam</title>
 <meta name="description" content="ContentPlus: an educational screen-time app for kids. UX case study, student team project, 2025.">
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -1037,12 +1038,13 @@ html { scroll-padding-top: var(--site-header-h); }
   html:not(.js) .site-header__spacer { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .site-header { transition: background-color 240ms ease, border-color 240ms ease; }
-  .main-nav a { transition: color 180ms ease; }
-  .main-nav a::after { transition: transform 180ms cubic-bezier(.2, .7, .2, 1); }
-  .main-nav .nav-contact { transition: background-color 180ms ease, border-color 180ms ease; }
+  /* Two speeds, one curve: 160ms answers the pointer, 240ms is for things changing state. */
+  .site-header { transition: background-color 240ms var(--nav-ease), border-color 240ms var(--nav-ease); }
+  .main-nav a { transition: color 160ms var(--nav-ease); }
+  .main-nav a::after { transition: transform 160ms var(--nav-ease); }
+  .main-nav .nav-contact { transition: background-color 160ms var(--nav-ease), border-color 160ms var(--nav-ease); }
   @media (max-width: 760px) {
-    .js .main-nav.open { animation: nav-menu-enter 320ms var(--nav-ease) both; }
+    .js .main-nav.open { animation: nav-menu-enter 240ms var(--nav-ease) both; }
   }
   @keyframes nav-menu-enter { from { opacity: 0; transform: translateY(-8px); } }
 }
@@ -1054,21 +1056,119 @@ html { scroll-padding-top: var(--site-header-h); }
    without cross-document view transitions simply navigate. */
 @view-transition { navigation: auto; types: page-nav; }
 .site-header { view-transition-name: site-header; }
-html:active-view-transition-type(page-nav)::view-transition-old(root) { animation: 260ms cubic-bezier(.4, 0, .2, 1) both page-out; mix-blend-mode: plus-lighter; }
-html:active-view-transition-type(page-nav)::view-transition-new(root) { animation: 260ms cubic-bezier(.4, 0, .2, 1) both page-in; mix-blend-mode: plus-lighter; }
+html:active-view-transition-type(page-nav)::view-transition-old(root) { animation: 240ms cubic-bezier(.4, 0, .2, 1) both page-out; mix-blend-mode: plus-lighter; }
+html:active-view-transition-type(page-nav)::view-transition-new(root) { animation: 240ms cubic-bezier(.4, 0, .2, 1) both page-in; mix-blend-mode: plus-lighter; }
 @keyframes page-out { to { opacity: 0; } }
 @keyframes page-in { from { opacity: 0; } }
 html.motion-off::view-transition-group(*),
 html.motion-off::view-transition-old(*),
 html.motion-off::view-transition-new(*) { animation: none !important; }
 </style>
+<link rel="stylesheet" href="../assets/celestial.css">
+<style id="celestial-case-overrides">
+
+/* Editorial theme. Screens, swatches and product demos retain their own identity. */
+body.celestial-case {
+  --bg: var(--celestial-bg, #050B18);
+  --surface: var(--celestial-surface, #0D1B2B);
+  --surface-sunk: var(--celestial-panel, #112235);
+  --ink: var(--celestial-text, #EEF3F8);
+  --ink-dim: var(--celestial-muted, #ADBDCF);
+  --line: var(--celestial-line, #2A4056);
+  --brand-purple: var(--celestial-accent, #A0E6D9);
+  --accent: var(--celestial-accent, #A0E6D9);
+  --accent-soft: #112B37;
+  --font-display: "Bricolage Grotesque", Arial, sans-serif;
+  --font-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-chrome-display: "Bricolage Grotesque", Arial, sans-serif;
+  --font-chrome-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --frame: 0 0 0 1px var(--line), 0 14px 34px rgba(0, 0, 0, .16);
+  --elev-card: 0 3px 12px rgba(0, 0, 0, .14);
+  --elev-raised: 0 8px 22px rgba(0, 0, 0, .18);
+  --elev-floating: 0 16px 36px rgba(0, 0, 0, .22);
+  --mo-accent: var(--celestial-accent, #A0E6D9);
+  color: var(--ink);
+  background: var(--bg);
+}
+body.celestial-case .rail {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+body.celestial-case .rail a[aria-current="true"],
+body.celestial-case .rail a[aria-current="true"] .rail__num {
+  color: var(--celestial-accent, #A0E6D9);
+}
+body.celestial-case .rail__bar > span { background: var(--celestial-accent, #A0E6D9); }
+body.celestial-case .card,
+body.celestial-case .method { border: 1px solid var(--line); }
+body.celestial-case .hero-media { box-shadow: var(--frame); }
+body.celestial-case .case-title,
+body.celestial-case .t2,
+body.celestial-case .t3 { color: var(--ink); }
+body.celestial-case .eyebrow { color: var(--celestial-accent, #A0E6D9); }
+body.celestial-case .evidence__chip,
+body.celestial-case .datapoints__count {
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), 0 6px 18px rgba(0, 0, 0, .2);
+}
+body.celestial-case .evidence__open:hover .evidence__chip,
+body.celestial-case .evidence__open:focus-visible .evidence__chip {
+  color: var(--celestial-accent, #A0E6D9);
+  background: var(--surface-sunk);
+  box-shadow: 0 0 0 1px var(--celestial-accent, #A0E6D9);
+}
+body.celestial-case .text-button { text-decoration-color: var(--line); }
+body.celestial-case .text-button:hover { text-decoration-color: currentColor; }
+body.celestial-case .lightbox::backdrop { background: rgba(3, 8, 18, .95); }
+body.celestial-case .lightbox__close {
+  background: var(--surface-sunk);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line);
+}
+body.celestial-case :focus-visible { outline-color: var(--celestial-accent, #A0E6D9); }
+body.celestial-case .skip-link { background: var(--celestial-accent, #A0E6D9); color: #050B18; }
+body.celestial-case .sg__chips i { box-shadow: 0 0 0 1px var(--line), 0 6px 14px rgba(0, 0, 0, .16); }
+
+body.celestial-case .harm { background: var(--surface-sunk); }
+body.celestial-case .harm__list li { border-bottom-color: var(--line); }
+body.celestial-case .tally,
+body.celestial-case .tally__row:last-child { border-color: var(--line); }
+body.celestial-case .m-int { --m-num: #C9B6FF; }
+body.celestial-case .m-obs { --m-num: #83DCC1; }
+body.celestial-case .m-probe { --m-num: #FFB5A1; }
+body.celestial-case .tally__dots .dot { box-shadow: 0 0 0 1px var(--line); }
+body.celestial-case .ia { --ia-line: #526E83; }
+body.celestial-case .ia-node { background: var(--surface-sunk); }
+body.celestial-case .ia-node--key {
+  background: #18373D;
+  border-color: #518D8B;
+  color: var(--celestial-accent, #A0E6D9);
+}
+body.celestial-case .ut__hub {
+  background: #18373D;
+  color: var(--celestial-accent, #A0E6D9);
+  box-shadow: 0 0 0 10px #112735;
+}
+body.celestial-case .ut__hub::before { border-color: #46667A; }
+body.celestial-case .ut__icon {
+  background: var(--surface-sunk);
+  border-color: var(--line);
+  color: var(--celestial-accent, #A0E6D9);
+}
+/* Keep the design-system specimens accurate to the ContentPlus product. */
+body.celestial-case .sg__specimen--display { font-family: "Fredoka", "Nunito", system-ui, sans-serif; }
+body.celestial-case .sg__specimen--body { font-family: "Nunito", system-ui, sans-serif; }
+body.celestial-case .sg__icons { background: #FFFCE8; padding: 16px; border-radius: 12px; }
+body.celestial-case .sg__koko img { background: #FFFCE8; border-radius: 12px; }
+</style>
 </head>
-<body>
+<body class="celestial-site celestial-case celestial-case--content-plus">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header site-header--solid" data-scrolled="false">
   <a class="wordmark" href="../index.html#home" aria-label="Jamiyan Batnyam, home">
-    <span class="monogram" aria-hidden="true">JB<span>·</span></span>
+    <span class="monogram" aria-hidden="true">JB<span>.</span></span>
     <span class="wordmark__copy">
       <strong>Jamiyan Batnyam</strong>
       <small>UX / Product Designer</small>
@@ -1080,6 +1180,7 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
     <a href="../about.html">About</a>
     <a href="../Jamiyan_Batnyam_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
     <a href="../visual.html">Gallery</a>
+    <a href="../playground.html">Playground</a>
     <a href="../index.html#contact">Contact</a>
     <a class="nav-contact" href="mailto:jamyanart@gmail.com">Let’s connect <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
   </nav>
@@ -1464,11 +1565,11 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
           <div>
             <p class="sg__title">Meet Koko</p>
             <ul class="sg__koko">
-              <li><img src="../assets/img/content-plus/koko-classic.png" alt="" width="400" height="400" loading="lazy"><b>Classic</b><span>Logo · rails · headers</span></li>
-              <li><img src="../assets/img/content-plus/koko-wave.png" alt="" width="400" height="400" loading="lazy"><b>Wave</b><span>Guides · welcome</span></li>
-              <li><img src="../assets/img/content-plus/koko-cheer.png" alt="" width="400" height="400" loading="lazy"><b>Cheer</b><span>Rewards · completions</span></li>
-              <li><img src="../assets/img/content-plus/koko-think.png" alt="" width="400" height="400" loading="lazy"><b>Think</b><span>Loading · questions</span></li>
-              <li><img src="../assets/img/content-plus/koko-sleep.png" alt="" width="400" height="400" loading="lazy"><b>Sleep</b><span>Empty states · screen time up</span></li>
+              <li><img src="../assets/img/content-plus/koko-classic.png" alt="" width="400" height="400" loading="lazy"><b>Classic</b><span>Logo, rails, headers</span></li>
+              <li><img src="../assets/img/content-plus/koko-wave.png" alt="" width="400" height="400" loading="lazy"><b>Wave</b><span>Guides, welcome</span></li>
+              <li><img src="../assets/img/content-plus/koko-cheer.png" alt="" width="400" height="400" loading="lazy"><b>Cheer</b><span>Rewards, completions</span></li>
+              <li><img src="../assets/img/content-plus/koko-think.png" alt="" width="400" height="400" loading="lazy"><b>Think</b><span>Loading, questions</span></li>
+              <li><img src="../assets/img/content-plus/koko-sleep.png" alt="" width="400" height="400" loading="lazy"><b>Sleep</b><span>Empty states, screen time up</span></li>
             </ul>
           </div>
 
@@ -1875,7 +1976,7 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
     var WPM = 200;
     var words = body.textContent.trim().split(/\s+/).filter(Boolean).length;
     var totalMin = Math.max(1, Math.round(words / WPM));
-    meta.textContent = "0% \u00B7 " + totalMin + " min read";
+    meta.textContent = "0%, " + totalMin + " min read";
     bar.setAttribute("aria-valuetext", "0 percent read, " + totalMin + " minutes left");
 
     var frame = 0;
@@ -1892,7 +1993,7 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
       bar.setAttribute("aria-valuenow", String(whole));
       bar.setAttribute("aria-valuetext", whole + " percent read, " + left + " minutes left");
 
-      var text = whole + "% \u00B7 " + (left > 0 ? left + " min left" : "finished");
+      var text = whole + "%, " + (left > 0 ? left + " min left" : "finished");
       if (meta.textContent !== text) meta.textContent = text;
     }
     function schedule() { if (!frame) frame = requestAnimationFrame(update); }
@@ -2087,5 +2188,6 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
   sync();
 }());
 </script>
+<script type="module" src="../assets/celestial.js"></script>
 </body>
 </html>

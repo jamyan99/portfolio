@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050B18">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Liminal — Jamiyan Batnyam</title>
 <meta name="description" content="Liminal: a wellness app that helps people with anxiety and depression get unstuck. UX case study, student team project, 2025.">
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -974,12 +975,13 @@ html { scroll-padding-top: var(--site-header-h); }
   html:not(.js) .site-header__spacer { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .site-header { transition: background-color 240ms ease, border-color 240ms ease; }
-  .main-nav a { transition: color 180ms ease; }
-  .main-nav a::after { transition: transform 180ms cubic-bezier(.2, .7, .2, 1); }
-  .main-nav .nav-contact { transition: background-color 180ms ease, border-color 180ms ease; }
+  /* Two speeds, one curve: 160ms answers the pointer, 240ms is for things changing state. */
+  .site-header { transition: background-color 240ms var(--nav-ease), border-color 240ms var(--nav-ease); }
+  .main-nav a { transition: color 160ms var(--nav-ease); }
+  .main-nav a::after { transition: transform 160ms var(--nav-ease); }
+  .main-nav .nav-contact { transition: background-color 160ms var(--nav-ease), border-color 160ms var(--nav-ease); }
   @media (max-width: 760px) {
-    .js .main-nav.open { animation: nav-menu-enter 320ms var(--nav-ease) both; }
+    .js .main-nav.open { animation: nav-menu-enter 240ms var(--nav-ease) both; }
   }
   @keyframes nav-menu-enter { from { opacity: 0; transform: translateY(-8px); } }
 }
@@ -991,21 +993,115 @@ html { scroll-padding-top: var(--site-header-h); }
    without cross-document view transitions simply navigate. */
 @view-transition { navigation: auto; types: page-nav; }
 .site-header { view-transition-name: site-header; }
-html:active-view-transition-type(page-nav)::view-transition-old(root) { animation: 260ms cubic-bezier(.4, 0, .2, 1) both page-out; mix-blend-mode: plus-lighter; }
-html:active-view-transition-type(page-nav)::view-transition-new(root) { animation: 260ms cubic-bezier(.4, 0, .2, 1) both page-in; mix-blend-mode: plus-lighter; }
+html:active-view-transition-type(page-nav)::view-transition-old(root) { animation: 240ms cubic-bezier(.4, 0, .2, 1) both page-out; mix-blend-mode: plus-lighter; }
+html:active-view-transition-type(page-nav)::view-transition-new(root) { animation: 240ms cubic-bezier(.4, 0, .2, 1) both page-in; mix-blend-mode: plus-lighter; }
 @keyframes page-out { to { opacity: 0; } }
 @keyframes page-in { from { opacity: 0; } }
 html.motion-off::view-transition-group(*),
 html.motion-off::view-transition-old(*),
 html.motion-off::view-transition-new(*) { animation: none !important; }
 </style>
+<link rel="stylesheet" href="../assets/celestial.css">
+<style id="celestial-case-overrides">
+
+/* Editorial theme. Screens, swatches and product demos retain their own identity. */
+body.celestial-case {
+  --bg: var(--celestial-bg, #050B18);
+  --surface: var(--celestial-surface, #0D1B2B);
+  --surface-sunk: var(--celestial-panel, #112235);
+  --ink: var(--celestial-text, #EEF3F8);
+  --ink-dim: var(--celestial-muted, #ADBDCF);
+  --line: var(--celestial-line, #2A4056);
+  --brand-purple: var(--celestial-accent, #A0E6D9);
+  --accent: var(--celestial-accent, #A0E6D9);
+  --accent-soft: #112B37;
+  --font-display: "Bricolage Grotesque", Arial, sans-serif;
+  --font-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-chrome-display: "Bricolage Grotesque", Arial, sans-serif;
+  --font-chrome-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --frame: 0 0 0 1px var(--line), 0 14px 34px rgba(0, 0, 0, .16);
+  --elev-card: 0 3px 12px rgba(0, 0, 0, .14);
+  --elev-raised: 0 8px 22px rgba(0, 0, 0, .18);
+  --elev-floating: 0 16px 36px rgba(0, 0, 0, .22);
+  --mo-accent: var(--celestial-accent, #A0E6D9);
+  color: var(--ink);
+  background: var(--bg);
+}
+body.celestial-case .rail {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+body.celestial-case .rail a[aria-current="true"],
+body.celestial-case .rail a[aria-current="true"] .rail__num {
+  color: var(--celestial-accent, #A0E6D9);
+}
+body.celestial-case .rail__bar > span { background: var(--celestial-accent, #A0E6D9); }
+body.celestial-case .card,
+body.celestial-case .method { border: 1px solid var(--line); }
+body.celestial-case .hero-media { box-shadow: var(--frame); }
+body.celestial-case .case-title,
+body.celestial-case .t2,
+body.celestial-case .t3 { color: var(--ink); }
+body.celestial-case .eyebrow { color: var(--celestial-accent, #A0E6D9); }
+body.celestial-case .evidence__chip,
+body.celestial-case .datapoints__count {
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), 0 6px 18px rgba(0, 0, 0, .2);
+}
+body.celestial-case .evidence__open:hover .evidence__chip,
+body.celestial-case .evidence__open:focus-visible .evidence__chip {
+  color: var(--celestial-accent, #A0E6D9);
+  background: var(--surface-sunk);
+  box-shadow: 0 0 0 1px var(--celestial-accent, #A0E6D9);
+}
+body.celestial-case .text-button { text-decoration-color: var(--line); }
+body.celestial-case .text-button:hover { text-decoration-color: currentColor; }
+body.celestial-case .lightbox::backdrop { background: rgba(3, 8, 18, .95); }
+body.celestial-case .lightbox__close {
+  background: var(--surface-sunk);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line);
+}
+body.celestial-case :focus-visible { outline-color: var(--celestial-accent, #A0E6D9); }
+body.celestial-case .skip-link { background: var(--celestial-accent, #A0E6D9); color: #050B18; }
+body.celestial-case .sg__chips i { box-shadow: 0 0 0 1px var(--line), 0 6px 14px rgba(0, 0, 0, .16); }
+
+body.celestial-case {
+  --periwinkle: #8DBAB9;
+  --violet: var(--celestial-accent, #A0E6D9);
+  --indigo: #B9DDDD;
+  --slate-lav: #8DA9BC;
+  --blush: #112235;
+  --tile: #132A3B;
+  --res-pass: #9CD8B1;
+  --res-confuse: #E5CD83;
+  --res-fail: #F5A7A5;
+  --res-pass-fill: #69BF89;
+  --res-confuse-fill: #D9B85D;
+  --res-fail-fill: #E98585;
+}
+body.celestial-case .results tbody tr + tr td,
+body.celestial-case .results tbody tr + tr th { border-color: var(--line); }
+/* This live splash lockup is product evidence, with Liminal's own type and palette. */
+body.celestial-case .hero-brand {
+  --ink: #241B4A;
+  --ink-dim: #5B5387;
+  --font-display: "Figtree", system-ui, sans-serif;
+  --font-body: "Figtree", system-ui, sans-serif;
+  background: radial-gradient(120% 90% at 50% 20%, #F5F1FF 0%, #E5DDFC 55%, #CEBCFC 100%);
+}
+body.celestial-case .sg__specimen { font-family: "Figtree", system-ui, sans-serif; }
+body.celestial-case .sg__icons { background: #F5F3FA; padding: 16px; border-radius: 12px; }
+body.celestial-case .sg__icons .sg__gap { background: #E3DEF3; }
+</style>
 </head>
-<body>
+<body class="celestial-site celestial-case celestial-case--liminal">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header site-header--solid" data-scrolled="false">
   <a class="wordmark" href="../index.html#home" aria-label="Jamiyan Batnyam, home">
-    <span class="monogram" aria-hidden="true">JB<span>·</span></span>
+    <span class="monogram" aria-hidden="true">JB<span>.</span></span>
     <span class="wordmark__copy">
       <strong>Jamiyan Batnyam</strong>
       <small>UX / Product Designer</small>
@@ -1017,6 +1113,7 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
     <a href="../about.html">About</a>
     <a href="../Jamiyan_Batnyam_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
     <a href="../visual.html">Gallery</a>
+    <a href="../playground.html">Playground</a>
     <a href="../index.html#contact">Contact</a>
     <a class="nav-contact" href="mailto:jamyanart@gmail.com">Let’s connect <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
   </nav>
@@ -1816,7 +1913,7 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
     var WPM = 200;
     var words = body.textContent.trim().split(/\s+/).filter(Boolean).length;
     var totalMin = Math.max(1, Math.round(words / WPM));
-    meta.textContent = "0% \u00B7 " + totalMin + " min read";
+    meta.textContent = "0%, " + totalMin + " min read";
     bar.setAttribute("aria-valuetext", "0 percent read, " + totalMin + " minutes left");
 
     var frame = 0;
@@ -1833,7 +1930,7 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
       bar.setAttribute("aria-valuenow", String(whole));
       bar.setAttribute("aria-valuetext", whole + " percent read, " + left + " minutes left");
 
-      var text = whole + "% \u00B7 " + (left > 0 ? left + " min left" : "finished");
+      var text = whole + "%, " + (left > 0 ? left + " min left" : "finished");
       if (meta.textContent !== text) meta.textContent = text;
     }
     function schedule() { if (!frame) frame = requestAnimationFrame(update); }
@@ -2028,5 +2125,6 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
   sync();
 }());
 </script>
+<script type="module" src="../assets/celestial.js"></script>
 </body>
 </html>

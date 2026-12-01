@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050B18">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gallery — Jamiyan Batnyam</title>
 <meta name="description" content="Visual work by Jamiyan Batnyam.">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
@@ -317,16 +318,16 @@ strong { font-weight: 500; color: var(--ink); }
 /* ==========================================================================
    Motion — same vocabulary as the case studies
    ========================================================================== */
-:root { --mo-fast: 130ms; --mo-mid: 260ms; --mo-ease: cubic-bezier(.34, 1.2, .48, 1); }
+:root { --mo-fast: 160ms; --mo-mid: 240ms; --mo-slow: 400ms; --mo-ease: cubic-bezier(.22, 1, .36, 1); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .vbtn, .piece__open { transition: transform var(--mo-fast) var(--mo-ease), background-color var(--mo-mid) ease, border-color var(--mo-mid) ease; }
+  .vbtn, .piece__open { transition: transform var(--mo-fast) var(--mo-ease), background-color var(--mo-fast) var(--mo-ease), border-color var(--mo-fast) var(--mo-ease); }
   .vbtn:active { transform: scale(.96); }
   .vbtn::after {
     content: ""; position: absolute; inset: -3px; border-radius: 999px;
     border: 1.5px solid currentColor; opacity: 0; pointer-events: none;
   }
-  .is-hit::after { animation: mo-ring 420ms var(--mo-ease); }
+  .is-hit::after { animation: mo-ring var(--mo-slow) var(--mo-ease); }
   @keyframes mo-ring { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(1.12); } }
 
   @media (hover: hover) {
@@ -343,7 +344,7 @@ strong { font-weight: 500; color: var(--ink); }
   @keyframes mo-zoom { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: scale(1); } }
 
   .motion-ready .piece { opacity: 0; transform: translateY(14px);
-    transition: opacity var(--mo-mid) var(--mo-ease), transform 380ms var(--mo-ease);
+    transition: opacity var(--mo-mid) var(--mo-ease), transform var(--mo-slow) var(--mo-ease);
     transition-delay: calc(var(--i, 0) * 60ms); }
   .motion-ready .piece.is-in { opacity: 1; transform: none; }
 }
@@ -534,12 +535,13 @@ html { scroll-padding-top: var(--site-header-h); }
   html:not(.js) .site-header__spacer { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .site-header { transition: background-color 240ms ease, border-color 240ms ease; }
-  .main-nav a { transition: color 180ms ease; }
-  .main-nav a::after { transition: transform 180ms cubic-bezier(.2, .7, .2, 1); }
-  .main-nav .nav-contact { transition: background-color 180ms ease, border-color 180ms ease; }
+  /* Two speeds, one curve: 160ms answers the pointer, 240ms is for things changing state. */
+  .site-header { transition: background-color 240ms var(--nav-ease), border-color 240ms var(--nav-ease); }
+  .main-nav a { transition: color 160ms var(--nav-ease); }
+  .main-nav a::after { transition: transform 160ms var(--nav-ease); }
+  .main-nav .nav-contact { transition: background-color 160ms var(--nav-ease), border-color 160ms var(--nav-ease); }
   @media (max-width: 760px) {
-    .js .main-nav.open { animation: nav-menu-enter 320ms var(--nav-ease) both; }
+    .js .main-nav.open { animation: nav-menu-enter 240ms var(--nav-ease) both; }
   }
   @keyframes nav-menu-enter { from { opacity: 0; transform: translateY(-8px); } }
 }
@@ -551,21 +553,88 @@ html { scroll-padding-top: var(--site-header-h); }
    without cross-document view transitions simply navigate. */
 @view-transition { navigation: auto; types: page-nav; }
 .site-header { view-transition-name: site-header; }
-html:active-view-transition-type(page-nav)::view-transition-old(root) { animation: 260ms cubic-bezier(.4, 0, .2, 1) both page-out; mix-blend-mode: plus-lighter; }
-html:active-view-transition-type(page-nav)::view-transition-new(root) { animation: 260ms cubic-bezier(.4, 0, .2, 1) both page-in; mix-blend-mode: plus-lighter; }
+html:active-view-transition-type(page-nav)::view-transition-old(root) { animation: 240ms cubic-bezier(.4, 0, .2, 1) both page-out; mix-blend-mode: plus-lighter; }
+html:active-view-transition-type(page-nav)::view-transition-new(root) { animation: 240ms cubic-bezier(.4, 0, .2, 1) both page-in; mix-blend-mode: plus-lighter; }
 @keyframes page-out { to { opacity: 0; } }
 @keyframes page-in { from { opacity: 0; } }
 html.motion-off::view-transition-group(*),
 html.motion-off::view-transition-old(*),
 html.motion-off::view-transition-new(*) { animation: none !important; }
 </style>
+<link rel="stylesheet" href="assets/celestial.css">
+<style id="celestial-gallery-theme">
+/* The artwork retains its own colour; the gallery belongs to the night sky. */
+body.celestial-gallery {
+  --bg: var(--celestial-bg); --surface: var(--celestial-surface);
+  --surface-sunk: var(--celestial-panel); --ink: var(--celestial-text);
+  --ink-dim: var(--celestial-muted); --line: var(--celestial-line);
+  --brand-purple: var(--celestial-accent);
+  --font-display: "Bricolage Grotesque", Arial, sans-serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+  --mo-ease: cubic-bezier(.22, 1, .36, 1);
+}
+.celestial-gallery .page-head {
+  padding-top: clamp(48px, 7vw, 96px); padding-bottom: 32px;
+  border-bottom: 1px solid var(--celestial-line);
+}
+.celestial-gallery .page-head .eyebrow {
+  color: var(--celestial-accent); font-size: 11px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; margin-bottom: 16px;
+}
+.celestial-gallery .page-head .t2 {
+  font-size: clamp(48px, 6vw, 84px); line-height: 1; letter-spacing: -.055em;
+}
+.celestial-gallery .page-head .body {
+  margin-top: 24px; max-width: 46ch; color: var(--celestial-muted);
+}
+.celestial-gallery .piece__open { background: var(--celestial-surface); }
+.celestial-gallery .piece__open img { background: var(--celestial-panel); }
+.celestial-gallery .piece__open::after {
+  box-shadow: inset 0 0 0 1px rgba(173, 189, 207, .2);
+}
+.celestial-gallery .piece__open:focus-visible {
+  outline: 2px solid var(--celestial-accent); outline-offset: 5px;
+}
+.celestial-gallery .viewer::backdrop { background: rgba(5, 11, 24, .97); }
+.celestial-gallery .viewer__bar {
+  background: linear-gradient(transparent, rgba(5, 11, 24, .95));
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+.celestial-gallery .viewer__top { padding-top: max(16px, env(safe-area-inset-top)); }
+.celestial-gallery .vbtn {
+  background: var(--celestial-surface); color: var(--celestial-text);
+  border-color: var(--celestial-line);
+}
+.celestial-gallery .vbtn:hover,
+.celestial-gallery .vbtn[aria-pressed="true"] {
+  background: var(--celestial-panel); border-color: var(--celestial-accent);
+}
+.celestial-gallery .viewer :focus-visible {
+  outline-color: var(--celestial-accent);
+}
+.celestial-gallery .viewer__count { color: var(--celestial-muted); opacity: 1; }
+.celestial-gallery .chipbtn {
+  background: var(--celestial-surface); color: var(--celestial-text);
+  border-color: var(--celestial-line);
+}
+.celestial-gallery .chipbtn[aria-pressed="true"] {
+  background: var(--celestial-accent); border-color: var(--celestial-accent);
+  color: var(--celestial-bg);
+}
+.celestial-gallery .gallery__empty { color: var(--celestial-muted); }
+@media (hover: hover) {
+  .celestial-gallery .piece__open:hover::after {
+    box-shadow: inset 0 0 0 1px var(--celestial-accent);
+  }
+}
+</style>
 </head>
-<body>
+<body class="celestial-site celestial-gallery">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header site-header--solid" data-scrolled="false">
   <a class="wordmark" href="index.html#home" aria-label="Jamiyan Batnyam, home">
-    <span class="monogram" aria-hidden="true">JB<span>·</span></span>
+    <span class="monogram" aria-hidden="true">JB<span>.</span></span>
     <span class="wordmark__copy">
       <strong>Jamiyan Batnyam</strong>
       <small>UX / Product Designer</small>
@@ -577,6 +646,7 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
     <a href="about.html">About</a>
     <a href="Jamiyan_Batnyam_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
     <a href="visual.html" aria-current="page">Gallery</a>
+    <a href="playground.html">Playground</a>
     <a href="index.html#contact">Contact</a>
     <a class="nav-contact" href="mailto:jamyanart@gmail.com">Let’s connect <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
   </nav>
@@ -632,7 +702,9 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
 
 <main id="main" class="layout" style="grid-template-columns:minmax(0,1fr); display:block; max-width:1240px; margin:0 auto; padding:0 24px">
   <div class="page-head">
+    <p class="eyebrow">Visual explorations</p>
     <h1 class="t2">Gallery</h1>
+    <p class="body">Select a piece for a closer look.</p>
   </div>
 
   <div class="gallery" id="gallery">
@@ -945,5 +1017,6 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
 
 })();
 </script>
+<script type="module" src="assets/celestial.js"></script>
 </body>
 </html>

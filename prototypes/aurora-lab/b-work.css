@@ -1,0 +1,891 @@
+/* The frozen lake's project rooms (b-work.js): the east shore. The lake slides away to the left
+   until only its right edge is left, as a dock with a tile for every room; the case study reads
+   down a column in the snow, with its sections listed beside it. The pan, the shore's snow and
+   the ice tiles are shared with the About room (b-rooms.css). */
+.work-room__field {position:absolute;top:0;bottom:0;left:calc(var(--work-dock) - 56px);right:0;
+  transform:translateX(var(--work-pan));transition:transform var(--mo-travel) var(--mo-ease-move);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 56px);mask-image:linear-gradient(90deg,transparent,#000 56px);}
+html[data-room="east"] .work-room__field {transform:none;}
+.work-scroll {position:absolute;inset:0;z-index:1;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;outline:none;
+  padding:56px clamp(24px,4vw,64px) 96px calc(56px + 240px);scrollbar-width:thin;scrollbar-color:rgba(210,235,255,.25) transparent;}
+/* Changing project: the old column leaves quickly, the new one rises in. */
+.work-case {max-width:880px;margin:0 auto;transition:opacity var(--mo-fast) var(--mo-ease),translate var(--mo-fast) var(--mo-ease);animation:case-in var(--mo-mid) var(--mo-ease);}
+.work-case.is-leaving {opacity:0;translate:0 -8px;}
+@keyframes case-in {from {opacity:0;translate:0 8px;}}
+.work-case p {margin:0;}
+
+/* Beside the column: the sections, the one you're reading lit, and a bar that fills as you go. */
+.work-steps {position:absolute;z-index:2;left:calc(56px + 32px);top:64px;width:180px;padding-left:18px;}
+.work-steps ol {display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none;}
+.work-steps button {display:flex;align-items:center;min-height:32px;padding:0;border:0;background:none;color:var(--muted);font:550 12px/1.3 var(--body);text-align:left;cursor:pointer;transition:color var(--mo-fast) var(--mo-ease);}
+.work-steps button:hover,.work-steps button.is-current {color:var(--ink);}
+.work-steps li {position:relative;}
+.work-steps button.is-current::before {content:"";position:absolute;left:-21px;top:50%;margin-top:-4px;width:8px;height:8px;border-radius:50%;background:var(--warm);box-shadow:0 0 8px 2px rgba(255,138,76,.6);}
+.work-steps__bar {position:absolute;left:0;top:6px;bottom:6px;width:2px;border-radius:2px;background:rgba(210,235,255,.18);}
+.work-steps__bar span {display:block;height:100%;border-radius:inherit;background:linear-gradient(var(--flame),var(--warm));transform-origin:top;transform:scaleY(var(--work-p,0));}
+.work-steps button:focus-visible,.work-tile:focus-visible,.work-dock__back:focus-visible,.work-cta:focus-visible,.work-next:focus-visible {outline:2px solid #FFD7BF;outline-offset:3px;}
+
+/* The opening: the project's own cover, then its name, line and facts. */
+.work-hero__art {margin:0;padding:12px;border-radius:28px;}
+.work-hero__art::before {--cap-x:30px;--cap-w:46%;top:-7px;height:13px;}
+.work-hero__art img {display:block;width:100%;aspect-ratio:3/2;border-radius:18px;object-fit:contain;background:#0E1626;}
+.work-hero__copy {margin-top:32px;}
+.work-eyebrow {margin:0 0 12px;color:var(--muted);font:600 11px/1.4 var(--body);letter-spacing:.12em;text-transform:uppercase;}
+.work-case h2 {margin:0;font:500 clamp(40px,4.4vw,64px)/1.02 var(--display);letter-spacing:-.045em;text-shadow:0 2px 18px rgba(8,14,26,.35);outline:none;}
+.work-case .work-tagline {margin-top:14px;max-width:52ch;color:#D6DEE8;font:450 18px/1.55 var(--body);}
+.work-meta {display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 24px;margin:28px 0 0;padding-top:22px;border-top:1px solid var(--tile-line);}
+.work-meta dt,.work-stats dd,.work-score dt {color:var(--muted);font:600 10px/1.5 var(--body);letter-spacing:.1em;text-transform:uppercase;}
+.work-meta dd {margin:5px 0 0;font:550 14.5px/1.45 var(--body);}
+
+/* Sections. */
+.work-section {margin-top:96px;}
+.work-case h3 {margin:0 0 16px;font:500 clamp(30px,3vw,44px)/1.08 var(--display);letter-spacing:-.04em;}
+.work-case .work-lead {max-width:60ch;margin-bottom:28px;color:#D6DEE8;font:450 17px/1.65 var(--body);}
+.work-section > p:not([class]) {max-width:64ch;margin-bottom:14px;color:var(--muted);font:400 15.5px/1.75 var(--body);}
+.work-card {padding:22px 24px;border-radius:18px;}
+.work-card h4 {margin:0 0 8px;font:650 17px/1.3 var(--body);}
+.work-card p,.work-card li {color:var(--muted);font:450 14.5px/1.6 var(--body);}
+.work-tag {display:flex;align-items:center;gap:8px;margin-bottom:12px !important;color:var(--ink);font:650 11px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;}
+.work-tag::before {content:"";width:7px;height:7px;border-radius:50%;background:#BFE3F5;box-shadow:0 0 8px rgba(191,227,245,.6);}
+.work-tag--warm::before {background:var(--warm);box-shadow:0 0 8px 2px rgba(255,138,76,.55);}
+.work-pair {display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.work-pair .work-card p:last-child {color:var(--ink);font:500 17px/1.55 var(--body);}
+.work-quote {margin-bottom:28px !important;font:500 clamp(22px,2.2vw,30px)/1.3 var(--display);letter-spacing:-.025em;}
+.work-quote span {display:block;margin-bottom:10px;color:var(--muted);font:600 11px/1.4 var(--body);letter-spacing:.12em;text-transform:uppercase;}
+.work-label {margin:32px 0 12px;font:650 12px/1.4 var(--body);letter-spacing:.02em;}
+.work-list {display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:work;}
+.work-list li {display:grid;grid-template-columns:36px 1fr;max-width:64ch;color:var(--muted);font:450 15px/1.6 var(--body);counter-increment:work;}
+.work-list li::before {content:counter(work,decimal-leading-zero);color:var(--warm);font:650 12px/1.9 var(--body);}
+.work-stats {display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:20px;margin:0 0 24px;}
+.work-stats div {padding-top:16px;border-top:1px solid var(--tile-line);}
+.work-stats dt {font:500 clamp(40px,4vw,56px)/1 var(--display);letter-spacing:-.04em;color:var(--warm);text-shadow:0 0 24px rgba(255,138,76,.25);}
+.work-stats dd {margin:8px 0 0;}
+/* Liminal's four tools. Each card's parts (art, name, line, How it works) sit on rows shared across
+   the grid (subgrid), so side by side the names, the lines and the footers line up (J, 2026-11-26:
+   the How it works had lost its own style to Cubby's .work-how and broke the cards). */
+.work-features {display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.work-features .work-card {display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start;}
+.work-feature-art {display:block;height:110px;width:auto;max-width:100%;margin:0 0 18px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(8,14,26,.35));}
+.work-card .work-feature-how {margin:20px -24px -22px;padding:14px 24px 18px;border-top:1px solid var(--tile-line);border-radius:0 0 18px 18px;background:rgba(8,14,26,.22);font-size:13.5px;line-height:1.6;}
+.work-feature-how span {display:block;margin-bottom:5px;color:var(--warm);font:700 10.5px/1.4 var(--body);letter-spacing:.12em;text-transform:uppercase;}
+.work-groups {display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.work-groups ul {display:grid;gap:8px;margin:0;padding-left:18px;}
+.work-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
+.work-num {margin-bottom:10px !important;color:var(--warm) !important;font:650 12px/1 var(--body) !important;letter-spacing:.08em;}
+.work-steps-row {position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:20px;margin:0;padding:0;list-style:none;}
+.work-steps-row::before {content:"";position:absolute;left:14px;right:14px;top:14px;height:2px;background:linear-gradient(90deg,var(--flame),rgba(255,179,143,.15));}
+.work-steps-row li {position:relative;}
+.work-step-dot {display:grid;place-items:center;width:30px;height:30px;margin-bottom:14px;border-radius:50%;background:#1A2434;border:2px solid var(--warm);color:var(--warm);font:700 12px/1 var(--body);box-shadow:0 0 12px rgba(255,138,76,.35);}
+.work-steps-row h4 {margin:0 0 6px;font:650 15px/1.3 var(--body);}
+.work-steps-row p {color:var(--muted);font:450 14px/1.55 var(--body);}
+/* Findings as before/after stages (assets/sc-findings.css), one to a row. */
+.work-compare {display:grid;gap:44px;margin:0;padding:0;list-style:none;}
+.work-compare h4 {margin:0 0 14px;font:650 19px/1.3 var(--body);}
+.work-compare p:last-child {margin-top:14px;color:var(--muted);font:450 15px/1.6 var(--body);}
+.work-shots {display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:16px;}
+.work-shots--wide {grid-template-columns:repeat(auto-fill,minmax(180px,1fr));}
+.work-shots figure {margin:0;}
+.work-shots img {display:block;width:100%;aspect-ratio:9/19.5;padding:5px;border-radius:22px;object-fit:cover;}
+.work-shots--wide img {aspect-ratio:1;object-fit:contain;background-color:rgba(8,14,26,.4);border-radius:18px;}
+.work-shots figcaption {margin-top:10px;color:var(--muted);font:550 12px/1.3 var(--body);text-align:center;}
+.work-figure {margin:24px 0 0;padding:12px;border-radius:24px;}
+.work-figure img {display:block;width:100%;border-radius:14px;}
+.work-note {margin-bottom:32px;padding:18px 22px;border-radius:16px;border-color:rgba(255,179,143,.4);}
+.work-note p {color:#D6DEE8;font:450 14.5px/1.6 var(--body);}
+.work-note p + p {margin-top:6px;}
+.work-score {padding:28px 30px;border-radius:22px;}
+.work-score__big {margin:6px 0 8px !important;font:500 clamp(56px,6vw,84px)/1 var(--display);letter-spacing:-.05em;color:var(--warm);text-shadow:0 0 30px rgba(255,138,76,.3);}
+.work-score > p:not([class]) {color:var(--muted);font:450 15px/1.6 var(--body);}
+.work-score dl {display:flex;flex-wrap:wrap;gap:12px 36px;margin:22px 0 0;padding-top:18px;border-top:1px solid var(--tile-line);}
+.work-score dd {margin:4px 0 0;font:500 24px/1.1 var(--display);}
+
+/* The fuller case studies (Liminal): the opening's gallery, the problem, the research board and
+   insights, a quote, the strips of wireframes, a round of testing with its results grid, the two
+   rounds side by side, a style tile in the product's own colours, and the final app flow by flow. */
+.work-section--overview .work-lead {max-width:44ch;color:var(--ink);font:500 clamp(19px,1.9vw,23px)/1.5 var(--body);}
+.work-gallery {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;}
+.work-gallery figure {margin:0;padding:10px;border-radius:24px;}
+.work-gallery img {display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;}
+.work-sr {position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+
+.work-problem {display:grid;grid-template-columns:1fr auto;align-items:center;gap:32px;padding:30px 34px;border-radius:24px;}
+.work-problem__text {color:var(--ink);font:500 clamp(21px,2.1vw,27px)/1.38 var(--display);letter-spacing:-.02em;}
+.work-problem__note {display:flex;gap:12px;margin-top:22px !important;padding-top:18px;border-top:1px solid var(--tile-line);color:#D6DEE8;font:450 15px/1.6 var(--body);}
+.work-problem__note::before {content:"";flex:none;width:7px;height:7px;margin-top:9px;border-radius:50%;background:var(--warm);box-shadow:0 0 8px 2px rgba(255,138,76,.55);}
+.work-problem__art {width:128px;height:128px;filter:drop-shadow(0 12px 28px rgba(98,86,186,.5));}
+
+.work-board {position:relative;margin:4px 0 0;overflow:hidden;border:1px solid var(--tile-line);border-radius:22px;box-shadow:0 18px 40px rgba(8,14,26,.38);}
+.work-board img {display:block;width:100%;aspect-ratio:3/1;min-height:220px;object-fit:cover;object-position:left top;}
+.work-board::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,16,28,.94),rgba(10,16,28,.8) 34%,rgba(10,16,28,.2) 72%,rgba(10,16,28,.05));}
+.work-board figcaption {position:absolute;z-index:1;left:34px;top:50%;translate:0 -50%;display:flex;flex-direction:column;max-width:250px;}
+.work-board b {color:var(--warm);font:500 clamp(68px,7.4vw,104px)/.88 var(--display);letter-spacing:-.05em;text-shadow:0 0 30px rgba(255,138,76,.35);}
+.work-board__label {margin-top:10px;color:var(--ink);font:650 12px/1.4 var(--body);letter-spacing:.12em;text-transform:uppercase;}
+.work-board figcaption span:last-child {margin-top:6px;color:#D6DEE8;font:450 14.5px/1.5 var(--body);}
+.work-case .work-eyebrow--sub {margin-top:56px;}
+.work-case .work-subhead {margin:0 0 20px;font:500 clamp(24px,2.2vw,30px)/1.15 var(--display);letter-spacing:-.03em;}
+.work-insights {display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0;padding:0;list-style:none;}
+.work-insights li {padding:10px 10px 18px;border-radius:20px;}
+.work-insights img {display:block;width:100%;aspect-ratio:1;margin-bottom:14px;object-fit:cover;border-radius:13px;}
+.work-insights .work-num {margin:0 6px 6px !important;}
+.work-insights p:last-child {margin:0 6px;color:var(--ink);font:550 14.5px/1.45 var(--body);}
+.work-pull {margin:28px 0 0;padding:30px 34px;border-radius:24px;}
+.work-pull blockquote {margin:0;color:var(--ink);font:500 clamp(23px,2.4vw,31px)/1.28 var(--display);letter-spacing:-.025em;}
+.work-pull blockquote::before {content:"“";display:block;height:.62em;color:var(--warm);font:500 72px/1 var(--display);}
+.work-pull figcaption {margin-top:16px;color:var(--muted);font:650 11px/1.4 var(--body);letter-spacing:.1em;text-transform:uppercase;}
+.work-pull__note {margin-top:18px !important;padding-top:14px;border-top:1px solid var(--tile-line);color:var(--muted);font:450 13.5px/1.6 var(--body);}
+
+/* A strip of screens drifting sideways forever, at the full case study's 40px a second: the set,
+   then the same set again, so sliding by half the track starts it over without a seam (the
+   spacing rides on each item rather than a gap, so half is exactly one set; --per is the time one
+   item takes to pass, which keeps the speed the same at every size). It runs only while on screen
+   and rests under the pointer and while focused (a click or tap on it, or Tab), with no button to
+   press (J's call); with reduced motion it's a plain sideways scroller. */
+.work-ticker {--item:220px;--space:16px;--per:5.9s;}
+.work-ticker__head {margin-bottom:14px;}
+.work-ticker__count {color:var(--muted);font:600 11px/1.4 var(--body);letter-spacing:.1em;text-transform:uppercase;}
+.work-ticker__view:focus-visible {outline:2px solid #FFD7BF;outline-offset:3px;}
+.work-ticker__view {overflow:hidden;margin:0 -6px;padding:6px 6px 26px;outline:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);}
+.work-ticker__track {display:flex;width:max-content;margin:0;padding:0;list-style:none;animation:work-ticker calc(var(--n) * var(--per)) linear infinite paused;}
+.work-ticker__track > li {flex:none;padding-right:var(--space);}
+.work-ticker.is-running .work-ticker__track {animation-play-state:running;}
+.work-ticker__view:hover .work-ticker__track,.work-ticker__view:focus .work-ticker__track {animation-play-state:paused;}
+@keyframes work-ticker {to {transform:translateX(-50%);}}
+.work-ticker img {display:block;width:var(--item);height:auto;aspect-ratio:2010/4370;border-radius:20px;background:#ECECEF;box-shadow:0 10px 22px rgba(8,14,26,.34);}
+
+/* A round of testing, one step after another: the wireframes, the sessions (photos), then the
+   tasks. A full dot is a task done with no trouble, a half dot a confused one, an empty ring one
+   not finished. */
+.work-block {margin-top:64px;}
+.work-case .work-block__sub {margin:-12px 0 20px;color:var(--muted);font:550 15px/1.5 var(--body);}
+.work-photos {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+.work-photos figure {margin:0;padding:8px;border-radius:20px;}
+.work-photos img {display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:13px;}
+.work-tasks {padding:26px 30px 24px;border-radius:24px;}
+.work-tasks__score {display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding-bottom:20px;border-bottom:1px solid var(--tile-line);}
+.work-tasks__score b {color:var(--warm);font:500 clamp(54px,5.6vw,72px)/.9 var(--display);letter-spacing:-.05em;text-shadow:0 0 30px rgba(255,138,76,.3);}
+.work-tasks__score span {color:#D6DEE8;font:550 16px/1.4 var(--body);}
+.work-results {width:100%;border-collapse:collapse;font:450 15px/1.4 var(--body);}
+.work-results th,.work-results td {padding:15px 4px;border-bottom:1px solid rgba(210,235,255,.12);text-align:center;vertical-align:middle;}
+.work-results td {width:48px;}
+.work-results thead th {padding:18px 4px 10px;color:var(--muted);font:600 10.5px/1.3 var(--body);letter-spacing:.1em;text-transform:uppercase;}
+.work-results thead th:first-child,.work-results tbody th {text-align:left;}
+.work-results tbody th {padding-right:18px;color:var(--ink);font-weight:550;}
+.work-results .work-results__n {width:104px;padding-left:12px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.work-results tbody .work-results__n {color:var(--ink);font-weight:700;}
+.work-dot {position:relative;display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle;}
+.work-results .work-dot {width:18px;height:18px;}
+.work-dot--S {background:#86E3B5;box-shadow:0 0 10px rgba(134,227,181,.45);}
+.work-dot--C {background:linear-gradient(90deg,#F5C862 50%,transparent 50%);box-shadow:inset 0 0 0 2px #F5C862;}
+.work-dot--U {box-shadow:inset 0 0 0 2px #FF8E7E;}
+.work-tasks:not(.is-in) .work-results .work-dot {opacity:0;}
+.work-tasks.is-in .work-results .work-dot {animation:dot-in var(--mo-slow) var(--mo-ease) calc(min(var(--k,0),40) * 18ms + 180ms) both;}
+@keyframes dot-in {from {opacity:0;scale:.3;}}
+.work-legend {display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px !important;color:var(--muted);font:550 12.5px/1.3 var(--body);}
+.work-legend span {display:inline-flex;align-items:center;gap:7px;}
+.work-legend .work-dot {width:12px;height:12px;}
+.work-takeaway {max-width:64ch;margin-top:20px !important;color:var(--muted);font:450 15.5px/1.7 var(--body);}
+.work-takeaway b {color:var(--ink);font-weight:650;}
+
+/* The same two tasks in both rounds. */
+.work-vs {padding:26px 28px;border-radius:24px;margin-bottom:18px;}
+.work-vs__top {display:flex;align-items:flex-end;gap:28px;padding-bottom:22px;border-bottom:1px solid var(--tile-line);}
+.work-vs__big {color:var(--muted);font:500 clamp(50px,5vw,66px)/.92 var(--display);letter-spacing:-.05em;}
+.work-vs__big--b {color:var(--warm);text-shadow:0 0 30px rgba(255,138,76,.3);}
+.work-vs__lbl {margin-top:8px !important;color:var(--muted);font:600 10.5px/1.4 var(--body);letter-spacing:.1em;text-transform:uppercase;}
+.work-vs__arrow {align-self:center;color:var(--warm);font:400 30px/1 var(--body);}
+.work-vs__rows {width:100%;margin-top:4px;border-collapse:collapse;}
+.work-vs__rows th,.work-vs__rows td {padding:15px 12px 15px 0;border-bottom:1px solid rgba(210,235,255,.12);text-align:left;vertical-align:middle;}
+.work-vs__rows thead th {padding:14px 12px 10px 0;color:var(--muted);font:600 10px/1.3 var(--body);letter-spacing:.1em;text-transform:uppercase;}
+.work-vs__rows tbody th {color:var(--ink);font:550 14.5px/1.4 var(--body);}
+.work-vs__dots {display:inline-flex;gap:5px;margin-right:12px;vertical-align:middle;}
+.work-vs__n {color:var(--ink);font:700 13.5px/1 var(--body);white-space:nowrap;}
+
+/* The style guide, on the product's own canvas. */
+.work-style {padding:30px 32px;border-radius:24px;background:var(--sg-bg);color:var(--sg-ink);box-shadow:0 18px 40px rgba(8,14,26,.38),inset 0 0 0 1px rgba(255,255,255,.7);}
+.work-style__block + .work-style__block {margin-top:26px;padding-top:26px;border-top:1px solid rgba(36,27,74,.12);}
+.work-style__label {color:var(--sg-accent);font:750 11px/1.4 var(--body);letter-spacing:.1em;text-transform:uppercase;}
+.work-style__sub {margin-top:4px !important;color:rgba(36,27,74,.7);font:500 13px/1.45 var(--body);}
+.work-style__art {display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:18px 0 0;padding:0;list-style:none;text-align:center;}
+.work-style__art img {display:block;width:auto;max-width:100%;height:124px;margin:0 auto;object-fit:contain;}
+.work-style__art b {display:block;margin-top:10px;font:650 13.5px/1.3 var(--body);}
+.work-style__colors,.work-style__type {display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+.work-style__chips {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 0;padding:0;list-style:none;}
+.work-style__chips li {color:rgba(36,27,74,.62);font:500 10.5px/1.35 var(--body);overflow-wrap:anywhere;}
+.work-style__chips i {display:block;aspect-ratio:1;margin-bottom:8px;border-radius:13px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(36,27,74,.08),0 3px 6px rgba(74,56,135,.08);}
+.work-style__chips b {display:block;color:var(--sg-ink);font:650 11.5px/1.3 var(--body);}
+.work-style__specimen {margin-top:12px !important;color:var(--sg-ink);font-family:var(--sg-font),var(--body);}
+.work-style__specimen--display {font-size:46px;font-weight:700;line-height:1.04;letter-spacing:-.02em;}
+.work-style__specimen--body {font-size:19px;font-weight:400;line-height:1.5;}
+.work-style__icons {display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:16px 0 0;padding:0;list-style:none;}
+.work-style__icons img {display:block;width:40px;height:40px;}
+.work-style__gap {width:1px;height:30px;background:rgba(36,27,74,.16);}
+/* Cubby's tile: its own ink for lines and small text, what each colour is for, the brand colours across
+   the whole tile, the logo beside the graphics, and the icons and components on white cards, the way the
+   team's style guide shows them (the components are cut from its boards, on white). */
+.work-style--cubby .work-style__block + .work-style__block {border-top-color:rgba(42,37,35,.12);}
+.work-style--cubby .work-style__sub {color:rgba(42,37,35,.7);}
+.work-style--cubby .work-style__chips li {color:rgba(42,37,35,.6);}
+.work-style--cubby .work-style__chips i {box-shadow:inset 0 0 0 1px rgba(42,37,35,.1),0 3px 6px rgba(42,37,35,.06);}
+.work-style__chips span {display:block;margin-top:3px;color:rgba(42,37,35,.72);}
+.work-style__wide {grid-column:1 / -1;}
+.work-style__wide .work-style__chips {grid-template-columns:repeat(6,minmax(0,1fr));}
+.work-style__marks {display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;}
+.work-style__marks ul {display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 16px;margin:18px 0 0;padding:0;list-style:none;}
+.work-style__marks li {text-align:center;}
+.work-style__marks img {display:block;width:auto;height:var(--h);margin:0 auto;}
+.work-style__marks b {display:block;margin-top:10px;font:650 12.5px/1.3 var(--body);}
+.work-style__specimen img {display:block;width:min(100%,var(--w));height:auto;}
+.work-style__card {margin-top:14px;padding:16px 18px;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(42,37,35,.06),0 8px 18px rgba(42,37,35,.06);}
+.work-style__card .work-style__icons {justify-content:space-between;margin:0;}
+.work-style__comps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px;}
+.work-style__comps .work-style__card {margin:0;}
+.work-style__comp + .work-style__comp {margin-top:16px;}
+.work-style__comp p {margin:0 0 8px !important;color:rgba(42,37,35,.6);font:650 11px/1.3 var(--body);letter-spacing:.02em;}
+.work-style__comp ul {display:flex;flex-wrap:wrap;gap:6px 8px;margin:0;padding:0;list-style:none;}
+.work-style__comp img {display:block;width:calc(var(--w) * .66px);max-width:100%;height:auto;}
+
+/* The final app, flow by flow: what each one does, then its screens drifting past, big enough to
+   read, each in a light frame (no frosted glass here: blurring behind moving screens is costly). */
+.work-ticker--flow {--item:300px;--space:22px;--per:8.05s;}
+.work-ticker--flow + .work-ticker--flow {margin-top:36px;padding-top:36px;border-top:1px solid var(--tile-line);}
+.work-ticker--flow .work-ticker__head {margin-bottom:18px;}
+.work-flow__copy h4 {margin:0 0 6px;font:650 20px/1.3 var(--body);}
+.work-flow__copy p {max-width:58ch;color:var(--muted);font:450 15px/1.6 var(--body);}
+.work-ticker--flow figure {margin:0;}
+.work-ticker--flow img {aspect-ratio:804/1748;padding:5px;border:1px solid var(--tile-line);border-radius:28px;background:rgba(170,205,235,.1);object-fit:cover;}
+.work-ticker--flow figcaption {display:flex;justify-content:center;gap:7px;margin-top:12px;color:var(--muted);font:550 13px/1.3 var(--body);}
+.work-ticker--flow figcaption span {color:var(--warm);font-weight:750;}
+.work-lesson {max-width:30ch;margin-bottom:22px !important;color:var(--ink);font:500 clamp(24px,2.6vw,34px)/1.25 var(--display);letter-spacing:-.03em;}
+.work-lesson span {display:block;margin-bottom:10px;color:var(--warm);font:650 11px/1.4 var(--body);letter-spacing:.12em;text-transform:uppercase;}
+
+@media (max-width:760px) {
+  .work-gallery {gap:10px;}
+  .work-gallery figure {padding:6px;border-radius:18px;}
+  .work-gallery img {border-radius:13px;}
+  .work-problem {grid-template-columns:1fr;gap:16px;padding:24px 22px;}
+  .work-problem__art {order:-1;width:80px;height:80px;}
+  .work-board figcaption {left:22px;max-width:200px;}
+  .work-insights {grid-template-columns:1fr 1fr;gap:10px;}
+  .work-insights p:last-child {font-size:13.5px;}
+  .work-pull {padding:24px 22px;}
+  .work-ticker {--item:176px;--space:12px;--per:4.7s;}
+  .work-ticker img {border-radius:16px;}
+  .work-ticker--flow {--item:236px;--space:14px;--per:6.25s;}
+  .work-ticker--flow img {border-radius:24px;}
+  .work-block {margin-top:52px;}
+  .work-photos {grid-template-columns:1fr 1fr;gap:10px;}
+  .work-photos figure {padding:6px;border-radius:16px;}
+  .work-tasks {padding:22px 16px 20px;}
+  .work-tasks__score span {font-size:14.5px;}
+  .work-results {font-size:13px;}
+  .work-results th,.work-results td {width:auto;padding:11px 2px;}
+  .work-results thead th {padding:14px 2px 8px;}
+  .work-results tbody th {padding-right:8px;}
+  .work-results .work-results__n {width:auto;padding-left:6px;}
+  .work-results .work-dot {width:14px;height:14px;}
+  .work-vs {padding:22px 18px;}
+  .work-vs__top {gap:18px;}
+  .work-vs__rows thead {display:none;}
+  .work-vs__rows tr,.work-vs__rows th,.work-vs__rows td {display:block;}
+  .work-vs__rows tr {padding:14px 0;border-bottom:1px solid rgba(210,235,255,.12);}
+  .work-vs__rows th,.work-vs__rows td {padding:4px 0;border:0;}
+  .work-vs__rows tbody th {margin-bottom:6px;}
+  .work-vs__rows td::before {content:attr(data-col);display:inline-block;width:72px;color:var(--muted);font:600 10px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;}
+  .work-style {padding:24px 20px;}
+  .work-style__art {grid-template-columns:repeat(2,1fr);}
+  .work-style__art img {height:100px;}
+  .work-style__colors,.work-style__type {grid-template-columns:1fr;gap:22px;}
+  .work-style__chips {gap:8px;}
+  .work-style__specimen--display {font-size:40px;}
+  .work-style__marks {grid-template-columns:1fr;gap:22px;}
+  .work-style__wide .work-style__chips {grid-template-columns:repeat(3,minmax(0,1fr));}
+  .work-style__comps {grid-template-columns:1fr;}
+  .work-style__card .work-style__icons {justify-content:flex-start;}
+  .work-ticker--flow + .work-ticker--flow {margin-top:28px;padding-top:28px;}
+  .work-flow__copy h4 {font-size:18px;}
+  .work-flow__copy p {font-size:14px;}
+}
+/* With reduced motion the strips hold still and scroll by hand instead (no copies). */
+@media (prefers-reduced-motion:reduce) {
+  .work-ticker__view {overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(210,235,255,.25) transparent;-webkit-mask-image:none;mask-image:none;}
+  .work-ticker__track {animation:none;}
+  .work-ticker__track > li[aria-hidden] {display:none;}
+}
+
+/* The dashboard's fuller case study: decisions beside their screens, the process loop, the tries
+   with AI against the real bike, the state machine, the score's bars and the reason it was hard. */
+.work-decisions {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 28px;padding:0;list-style:none;}
+.work-decisions li {padding:10px 10px 20px;border-radius:20px;}
+.work-decisions figure {position:relative;margin:0 0 16px;}
+.work-decisions img {display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:#0B0D12;}
+.work-decisions figcaption {position:absolute;left:10px;top:10px;padding:4px 10px;border-radius:999px;background:rgba(8,14,26,.72);color:var(--ink);font:650 10.5px/1.3 var(--body);letter-spacing:.04em;}
+.work-decisions li > div {padding:0 6px;}
+.work-decisions .work-num {margin-bottom:6px !important;}
+.work-decisions__text {color:var(--ink);font:550 15.5px/1.45 var(--body);}
+.work-decisions__text::first-letter {text-transform:uppercase;}
+.work-steps-loop {display:inline-flex;align-items:center;gap:8px;margin-top:22px !important;padding:7px 14px;border:1px dashed rgba(255,179,143,.55);border-radius:999px;color:var(--warm);font:650 12px/1.2 var(--body);letter-spacing:.04em;}
+
+/* The same frame for every try and the real bike: dark, 4 by 3, the picture fitted inside. */
+.work-frame {position:relative;display:grid;place-items:center;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--tile-line);border-radius:18px;background:#101217;}
+.work-frame img {width:100%;height:100%;object-fit:contain;}
+.work-frame__tag {position:absolute;left:12px;top:12px;padding:5px 11px;border-radius:999px;background:rgba(8,14,26,.75);color:var(--ink);font:650 11px/1.2 var(--body);letter-spacing:.04em;}
+.work-compare-grid {display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.work-compare-grid figure,.work-iter__shots figure {margin:0;}
+.work-compare-grid figcaption,.work-iter__shots figcaption {margin-top:10px;color:var(--muted);font:450 13.5px/1.5 var(--body);}
+.work-compare-grid > div:last-child .work-frame__tag {background:var(--warm);color:#1D120C;}
+.work-iters {display:grid;gap:22px;margin:56px 0 0;padding:0;list-style:none;}
+.work-iter {padding:28px 30px;border-radius:24px;}
+.work-iter__label {display:flex;align-items:center;gap:10px;margin-bottom:8px !important;color:var(--warm);font:650 11px/1.4 var(--body);letter-spacing:.1em;text-transform:uppercase;}
+.work-iter__label span {display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--warm);font-size:11px;letter-spacing:0;}
+.work-iter h4 {margin:0 0 14px;font:500 clamp(22px,2vw,27px)/1.2 var(--display);letter-spacing:-.025em;}
+.work-iter__p {max-width:66ch;margin-bottom:12px !important;color:var(--muted);font:450 15px/1.7 var(--body);}
+.work-iter__shots {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 4px;}
+.work-verdicts {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;}
+.work-verdict {padding:18px 20px;border-radius:16px;background:rgba(8,14,26,.32);border:1px solid rgba(210,235,255,.12);}
+.work-verdict__h {display:flex;align-items:center;gap:8px;margin-bottom:10px !important;color:var(--ink);font:650 12px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;}
+.work-verdict__h::before {content:"";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font:800 12px/20px var(--body);text-align:center;}
+.work-verdict--yes .work-verdict__h::before {content:"✓";background:rgba(134,227,181,.18);color:#86E3B5;}
+.work-verdict--no .work-verdict__h::before {content:"✕";background:rgba(255,142,126,.16);color:#FF8E7E;}
+.work-verdict ul {display:grid;gap:8px;margin:0;padding-left:18px;color:var(--muted);font:450 14px/1.55 var(--body);}
+.work-verdict--yes li::marker {color:#86E3B5;}
+.work-verdict--no li::marker {color:#FF8E7E;}
+.work-keyline {margin-top:18px !important;padding:16px 20px;border-left:3px solid var(--warm);border-radius:0 14px 14px 0;background:rgba(255,138,76,.08);color:var(--ink);font:500 15.5px/1.6 var(--body);}
+.work-keyline span {display:block;margin-bottom:4px;color:var(--warm);font:650 11px/1.4 var(--body);letter-spacing:.1em;text-transform:uppercase;}
+
+.work-ticker--states {--item:260px;--space:18px;--per:6.95s;}
+.work-ticker--states figure {margin:0;}
+.work-ticker--states img {aspect-ratio:1;object-fit:cover;border-radius:24px;background:#0B0D12;}
+.work-ticker--states figcaption {margin-top:12px;color:var(--muted);font:550 13px/1.3 var(--body);text-align:center;}
+
+/* The simulator (b-sim.js), from the dashboard's case study: the page's own layout and motion
+   in the room's colours (its amber is the room's warm, its alert the room's coral). */
+.work-sim {--amber:var(--warm);--amber-soft:#FFC4A6;--alert:#FF8E7E;--line:var(--tile-line);--surface:rgba(8,14,26,.38);--surface-sunk:rgba(8,14,26,.56);--ink-dim:var(--muted);
+  --space-s:16px;--space-m:24px;--space-l:36px;--radius:20px;--radius-sm:14px;--card-pad:24px;margin-top:4px;}
+.work-sim .sim {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-l);align-items:start;}
+.work-sim .cluster {position:relative;display:grid;place-items:center;aspect-ratio:1;overflow:hidden;border:1px solid var(--line);border-radius:50%;background:#05070A;box-shadow:0 18px 40px rgba(8,14,26,.45);}
+.work-sim .cluster__screen {position:absolute;inset:0;display:grid;place-items:center;}
+.work-sim .cluster__screen img {width:100%;height:100%;object-fit:contain;}
+.work-sim .controls {display:grid;gap:var(--space-s);margin-top:var(--space-m);padding:var(--space-m);border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);}
+.work-sim .controls__row {display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+.work-sim .controls__label {flex:1 0 100%;color:var(--ink-dim);font:600 12px/1 var(--body);letter-spacing:.04em;}
+.work-sim .btn {appearance:none;padding:11px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface-sunk);color:var(--ink);font:600 14px/1 var(--body);cursor:pointer;}
+.work-sim .btn:hover {border-color:var(--tile-hi);background:rgba(170,205,235,.14);}
+.work-sim .btn[aria-pressed="true"] {border-color:var(--amber);background:var(--amber);color:#1D120C;}
+.work-sim .btn--alert[aria-pressed="true"] {border-color:var(--alert);background:var(--alert);color:#1D0F0C;}
+.work-sim .btn:disabled {opacity:.6;cursor:not-allowed;}
+.work-sim .btn:focus-visible {outline:2px solid #FFD7BF;outline-offset:2px;}
+.work-sim .controls .btn {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;}
+.work-sim .controls .btn svg {width:14px;height:14px;flex:none;}
+.work-sim .controls .btn:active:not([aria-pressed="true"]) {border-color:var(--tile-hi);background:rgba(170,205,235,.22);}
+.work-sim .controls__note {color:var(--ink-dim);font:450 13px/1.5 var(--body);}
+.work-sim .controls__row .controls__note {flex:1 0 100%;}
+.work-sim .controls__foot {display:flex;flex-wrap:wrap;align-items:center;gap:8px var(--space-s);padding-top:var(--space-s);border-top:1px solid var(--line);}
+.work-sim .controls__foot .controls__note {flex:1 1 160px;}
+.work-sim .readout {padding:var(--space-m);border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-sunk);}
+.work-sim .readout + .machine {margin-top:var(--space-m);}
+.work-sim .readout dl {display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 12px;margin:0;}
+.work-sim .readout dt {color:var(--ink-dim);font:600 12px/1.5 var(--body);letter-spacing:.03em;}
+.work-sim .readout dd {margin:0;font:500 14px/1.5 var(--body);}
+.work-sim .readout .val {color:var(--amber-soft);}
+.work-sim .readout .val--none {color:var(--ink-dim);}
+.work-sim .readout__msg {min-height:calc(3 * 1.55em + var(--space-s));margin-bottom:var(--space-s);padding-bottom:var(--space-s);border-bottom:1px solid var(--line);color:var(--ink);font:500 14px/1.55 var(--body);}
+.work-sim .readout__msg[data-kind="guard"] {color:var(--amber-soft);}
+.work-sim .readout__msg[data-kind="edge"] {color:var(--alert);}
+.work-sim .machine {padding:var(--card-pad);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);}
+.work-sim .machine h4 {margin:0;font:500 17px/1.3 var(--display);}
+.work-sim .machine__hint {margin-top:6px;color:var(--ink-dim);font:450 13px/1.5 var(--body);}
+.work-sim .machine__flow {display:flex;flex-direction:column;gap:6px;margin-top:var(--space-m);}
+.work-sim .node {padding:11px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface-sunk);color:var(--ink-dim);font:600 14px/1.25 var(--body);}
+.work-sim .node[data-active="true"] {border-color:var(--amber);background:var(--amber);color:#1D120C;}
+.work-sim .node--locked {position:relative;margin-left:26px;border-style:dashed;}
+.work-sim .node--locked::before {content:"";position:absolute;left:-14px;top:-10px;bottom:50%;width:12px;border-left:1px solid var(--line);border-bottom:1px solid var(--line);border-bottom-left-radius:6px;}
+.work-sim .edge {padding-left:14px;color:#9AA6B6;font:500 13px/1 var(--body);}
+.work-sim .edge[data-active="true"] {color:var(--amber);}
+.work-sim .machine__return {margin-top:12px;color:var(--ink-dim);font:450 13px/1.5 var(--body);}
+.work-sim .machine__overlays {display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--space-m);padding-top:var(--space-m);border-top:1px solid var(--line);}
+.work-sim .chip {padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink-dim);font:600 12px/1 var(--body);}
+.work-sim .chip[data-active="true"] {border-color:var(--alert);color:var(--alert);}
+.work-sim .sim__caption {margin-top:18px;color:var(--ink-dim);font:450 13px/1.55 var(--body);}
+/* Its motion, as on the page: a press ring, the new screen fading in over the old one clipped to
+   the round screen (the bezel never moves), a shake when a guard refuses, rings for guards and
+   overlays, a dot running down the edge just taken, and readout values flipping in. */
+@media (prefers-reduced-motion:no-preference) {
+  .work-sim .btn {position:relative;transition:transform 120ms cubic-bezier(.2,.7,.3,1),background-color 160ms ease,border-color 160ms ease;}
+  .work-sim .btn:active:not(:disabled) {transform:scale(.96);}
+  .work-sim .btn::after {content:"";position:absolute;inset:-2px;border:1.5px solid var(--amber);border-radius:12px;opacity:0;pointer-events:none;}
+  .work-sim .btn.is-hit::after {animation:sim-ring 420ms cubic-bezier(.2,.7,.3,1);}
+  .work-sim .btn--alert.is-hit::after {border-color:var(--alert);}
+  .work-sim .cluster__screen {view-transition-name:cluster-screen;}
+  ::view-transition-group(cluster-screen) {animation-duration:220ms;}
+  ::view-transition-image-pair(cluster-screen) {clip-path:circle(50%);}
+  ::view-transition-old(cluster-screen),::view-transition-new(cluster-screen) {mix-blend-mode:normal;}
+  ::view-transition-old(cluster-screen) {animation:none;}
+  ::view-transition-new(cluster-screen) {animation:sim-screen-in 220ms cubic-bezier(.4,0,.2,1) both;}
+  .work-sim .cluster.is-guard {animation:sim-guard 340ms cubic-bezier(.36,.07,.19,.97);}
+  .work-sim .cluster.is-guard::after,.work-sim .cluster.is-overlay::after {content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px var(--amber);animation:sim-ring-out 600ms ease-out forwards;pointer-events:none;}
+  .work-sim .cluster.is-overlay::after {box-shadow:inset 0 0 0 2px var(--alert);animation-duration:700ms;}
+  .work-sim .node--locked[data-active="true"],.work-sim .chip[data-active="true"] {animation:sim-pop 300ms cubic-bezier(.2,.7,.3,1);}
+  .work-sim .edge {position:relative;transition:color 200ms ease;}
+  .work-sim .edge::before {content:"";position:absolute;left:3px;top:2px;width:6px;height:6px;border-radius:50%;background:var(--amber);opacity:0;}
+  .work-sim .edge.is-travel::before {animation:sim-travel 420ms cubic-bezier(.4,0,.2,1);}
+  .work-sim .val.is-updated {animation:sim-flip 260ms cubic-bezier(.2,.7,.3,1);}
+  .work-sim .readout__msg.is-updated {animation:sim-flip 300ms cubic-bezier(.2,.7,.3,1);}
+  .work-sim .node {transition:background-color 200ms ease,border-color 200ms ease,color 200ms ease;}
+}
+@keyframes sim-ring {0% {opacity:.9;transform:scale(1);} 100% {opacity:0;transform:scale(1.14);}}
+@keyframes sim-screen-in {from {opacity:0;}}
+@keyframes sim-guard {10%,90% {transform:translateX(-2px);} 30%,70% {transform:translateX(3px);} 50% {transform:translateX(-3px);}}
+@keyframes sim-ring-out {from {opacity:.95;} to {opacity:0;}}
+@keyframes sim-pop {0% {transform:scale(.94);} 60% {transform:scale(1.03);} 100% {transform:scale(1);}}
+@keyframes sim-travel {0% {opacity:0;transform:translateY(-10px);} 30% {opacity:1;} 100% {opacity:0;transform:translateY(14px);}}
+@keyframes sim-flip {from {opacity:0;transform:translateY(-4px);} to {opacity:1;transform:translateY(0);}}
+/* Only the round screen is captured for the change (never the whole lake), and the lake stays
+   clickable while it runs. */
+html {view-transition-name:none;}
+::view-transition {pointer-events:none;}
+
+/* The score's bars, and the methods above it. */
+.work-score__methods {margin-bottom:18px;}
+.work-bar {display:block;height:8px;margin:12px 0 12px;border-radius:999px;background:rgba(210,235,255,.14);overflow:hidden;}
+.work-bar span {display:block;width:calc(var(--v) * 100%);height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--flame),var(--warm));}
+.work-score dl .work-bar {width:120px;height:5px;margin:8px 0 0;}
+
+/* Why it was hard: the argument beside the real dashboard. */
+.work-harder {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start;margin-bottom:28px;}
+.work-harder__copy p {margin-bottom:14px !important;color:var(--muted);font:400 15.5px/1.75 var(--body);}
+.work-harder__fig {margin:0;padding:10px;border-radius:22px;}
+.work-harder__fig img {display:block;width:100%;border-radius:14px;}
+.work-harder__fig figcaption {margin:10px 4px 2px;color:var(--muted);font:450 13px/1.5 var(--body);}
+
+@media (max-width:760px) {
+  .work-decisions {grid-template-columns:1fr;gap:10px;}
+  .work-decisions li {display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:14px;padding:10px;}
+  .work-decisions figure {margin:0;}
+  .work-decisions figcaption {display:none;}
+  .work-decisions__text {font-size:14.5px;}
+  .work-compare-grid {display:flex;gap:12px;margin-right:-20px;padding:0 20px 8px 0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;}
+  .work-compare-grid > div {flex:0 0 78%;scroll-snap-align:start;}
+  .work-iter {padding:22px 18px;}
+  .work-iter__shots {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .work-verdicts {grid-template-columns:1fr;gap:12px;}
+  .work-ticker--states {--item:200px;--space:14px;--per:5.35s;}
+  .work-sim {--space-m:18px;--card-pad:18px;}
+  .work-sim .sim {grid-template-columns:1fr;gap:var(--space-m);}
+  .work-sim .cluster {width:min(100%,420px);margin-inline:auto;}
+  .work-harder {grid-template-columns:1fr;gap:18px;}
+}
+
+/* Cubby's blocks (a section can stack several, each in a .work-part). The warm accent is the
+   room's; Cubby's own lime marks its rings and dots so its screens read as Cubby. */
+.work-part + .work-part {margin-top:60px;}
+.work-part > p:not([class]) {max-width:64ch;margin-bottom:14px;color:var(--muted);font:400 15.5px/1.75 var(--body);}
+.work-section--intro .work-lead {max-width:52ch;color:var(--ink);font:500 clamp(18px,1.8vw,21px)/1.55 var(--body);}
+.work-caption {margin-top:14px !important;color:var(--muted);font:450 13px/1.55 var(--body);}
+.work-how {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 0;padding:0;list-style:none;}
+.work-how li {padding:16px 18px;border-radius:16px;color:var(--ink);font:600 15px/1.4 var(--body);}
+.work-how span {display:block;margin-bottom:6px;color:var(--warm);font:700 12px/1 var(--body);letter-spacing:.08em;}
+.work-team {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none;}
+.work-team li {padding:14px 16px;border-radius:14px;color:var(--muted);font:450 13.5px/1.45 var(--body);}
+.work-team b {display:block;margin-bottom:2px;color:var(--ink);font:650 16px/1.3 var(--body);}
+.work-team li.is-me {border-color:rgba(255,179,143,.65);}
+.work-statcards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none;}
+.work-statcards--2 {grid-template-columns:repeat(2,minmax(0,1fr));}
+.work-statcards li {padding:20px 22px;border-radius:18px;color:var(--muted);font:450 14px/1.5 var(--body);}
+.work-statcards b {display:block;margin-bottom:8px;color:var(--ink);font:500 clamp(28px,2.8vw,38px)/1.05 var(--display);letter-spacing:-.03em;}
+.work-statcards li.is-hot b {color:var(--warm);text-shadow:0 0 24px rgba(255,138,76,.25);}
+.work-gaps {padding:20px 22px;border-radius:20px;overflow-x:auto;}
+.work-gaps table {width:100%;border-collapse:collapse;}
+.work-gaps th,.work-gaps td {padding:14px 10px;border-bottom:1px solid rgba(210,235,255,.12);text-align:center;}
+.work-gaps thead th {padding-top:0;color:var(--ink);font:650 13px/1.3 var(--body);border-bottom:2px solid #B9DE55;}
+.work-gaps tbody th {text-align:left;color:var(--ink);font:600 15px/1.35 var(--body);}
+.work-gaps tbody tr:last-child > * {border-bottom:0;}
+.work-gap {display:inline-block;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px #B9DE55;vertical-align:middle;}
+.work-gap--full {background:#B9DE55;}
+.work-gap--half {background:linear-gradient(90deg,#B9DE55 50%,transparent 50%);}
+.work-legend .work-gap {width:13px;height:13px;}
+.work-quotes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;}
+.work-quotes blockquote {margin:0;padding-left:16px;border-left:3px solid var(--warm);color:var(--ink);font:500 17px/1.45 var(--display);letter-spacing:-.01em;}
+.work-needs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 0;padding:0;list-style:none;}
+.work-needs li {padding:18px 20px;border-radius:16px;}
+.work-needs li p:last-child {color:var(--ink);font:600 15.5px/1.45 var(--body);}
+.work-big {max-width:24ch;margin-top:30px !important;color:var(--ink);font:500 clamp(24px,2.6vw,34px)/1.2 var(--display);letter-spacing:-.03em;}
+.work-numcards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none;}
+.work-numcards li {display:flex;gap:12px;align-items:baseline;padding:18px 20px;border-radius:16px;color:var(--ink);font:600 15.5px/1.45 var(--body);}
+.work-numcards span {flex:none;color:var(--warm);font:700 12px/1 var(--body);}
+.work-hmw {padding:24px 26px;border-radius:20px;}
+.work-hmw__q {margin-top:6px !important;color:var(--ink);font:500 clamp(20px,2.1vw,26px)/1.35 var(--display);letter-spacing:-.02em;}
+.work-part--hmw .work-pair {margin-top:12px;}
+.work-cells {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:18px;overflow:hidden;}
+.work-cells > div {padding:18px 20px;border-left:1px solid rgba(210,235,255,.14);}
+.work-cells > div:first-child {border-left:0;}
+.work-cells p:last-child {color:var(--muted);font:450 14px/1.45 var(--body);}
+.work-persona {display:grid;grid-template-columns:190px minmax(0,1fr);gap:26px;align-items:start;}
+.work-persona img {display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;}
+.work-persona h4 {margin:4px 0 4px;font:500 26px/1.15 var(--display);letter-spacing:-.025em;}
+.work-persona__facts {color:var(--muted);font:500 13px/1.4 var(--body);}
+.work-persona__bio {margin-top:12px !important;color:var(--muted);font:450 14.5px/1.65 var(--body);}
+.work-persona blockquote {margin:14px 0 0;padding-left:14px;border-left:3px solid var(--warm);color:var(--ink);font:500 16px/1.45 var(--display);}
+.work-journey {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:22px 0 0;padding:0;list-style:none;}
+.work-journey li {display:flex;flex-direction:column;gap:7px;padding:12px;border-radius:14px;}
+.work-journey__n {color:var(--muted);font:700 10px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;}
+.work-journey__stage {color:var(--ink);font:650 14px/1.25 var(--body);}
+.work-journey__feel {align-self:flex-start;padding:3px 8px;border-radius:999px;background:rgba(8,14,26,.45);color:var(--ink);font:500 11px/1.3 var(--body);}
+.work-journey__pain,.work-journey__fix {padding:8px 10px;border-radius:9px;color:var(--ink);font:450 12px/1.45 var(--body);}
+.work-journey__pain {border-left:3px solid #FF8E7E;background:rgba(255,142,126,.12);}
+.work-journey__pain.is-none {border-left-color:rgba(210,235,255,.3);background:rgba(8,14,26,.35);color:var(--muted);font-weight:650;}
+.work-journey__fix {border-left:3px solid #B9DE55;background:rgba(185,222,85,.1);}
+.work-legend--journey span {display:inline-flex;align-items:center;gap:7px;}
+.work-legend--journey span::before {content:"";width:12px;height:12px;border-radius:3px;}
+.work-legend--journey .is-pain::before {background:#FF8E7E;}
+.work-legend--journey .is-fix::before {background:#B9DE55;}
+.work-changes {display:grid;gap:10px;margin:0;padding:0;list-style:none;}
+.work-changes li {display:grid;grid-template-columns:36px minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;padding:18px 20px;border-radius:16px;}
+.work-changes li > div p:not([class]) {margin-top:4px !important;color:var(--muted);font:450 13.5px/1.5 var(--body);}
+.work-changes__n {color:var(--warm);font:500 20px/1 var(--display);}
+.work-changes__h {margin-top:4px !important;color:var(--ink);font:600 15.5px/1.4 var(--body);}
+.work-changes__fix {padding-left:16px;border-left:2px solid var(--warm);}
+.work-sitemap {padding:22px 20px 20px;border-radius:20px;overflow-x:auto;}
+.work-sitemap__root {width:max-content;margin:0 auto 16px !important;padding:8px 22px;border-radius:12px;background:var(--ink);color:#0E1626;font:600 18px/1.2 var(--display);}
+.work-sitemap__cols {display:grid;grid-template-columns:repeat(var(--cols),minmax(124px,1fr));gap:10px;min-width:calc(var(--cols) * 134px);margin:0;padding:16px 0 0;list-style:none;border-top:1px solid rgba(210,235,255,.16);}
+.work-sitemap__tab {display:inline-block;margin-bottom:8px !important;padding:6px 10px;border-radius:9px;background:#B9DE55;color:#142012;font:700 12.5px/1.2 var(--body);}
+.work-sitemap__cols ul {display:grid;gap:5px;margin:0;padding:0;list-style:none;}
+.work-sitemap__cols > li > ul > li {padding:7px 9px;border-radius:8px;background:rgba(8,14,26,.45);color:var(--ink);font:600 12px/1.35 var(--body);}
+.work-sitemap__cols li ul ul {margin-top:5px;padding-left:8px;border-left:2px solid rgba(210,235,255,.2);}
+.work-sitemap__cols li ul ul li {padding:4px 7px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(210,235,255,.16);color:var(--muted);font:500 11px/1.35 var(--body);}
+.work-sitemap small {display:block;color:var(--muted);font:500 10.5px/1.3 var(--body);}
+.work-sitemap__note {margin-top:16px !important;padding-top:12px;border-top:1px solid rgba(210,235,255,.16);color:var(--muted);font:450 12.5px/1.65 var(--body);}
+.work-sitemap__note b {color:var(--ink);}
+.work-points {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px;padding:0;list-style:none;}
+.work-points li {padding:4px 0 4px 14px;border-left:2px solid var(--warm);color:var(--muted);font:450 13.5px/1.5 var(--body);}
+.work-points b {display:block;margin-bottom:3px;color:var(--ink);font:600 14.5px/1.3 var(--body);}
+.work-ticker--phones {--per:3.7s;}   /* (J, 12-01: the wireframe strips run about 1.6 times faster) */
+.work-ticker--phones img {object-fit:cover;object-position:top;}
+.work-ticker--kiosk {--item:300px;--space:16px;--per:4.9s;}
+.work-ticker--kiosk img {aspect-ratio:3/4;border-radius:16px;}
+.work-ba {display:grid;gap:44px;margin:0;padding:0;list-style:none;}
+.work-ba h4 {margin:0 0 14px;font:650 19px/1.3 var(--body);}
+.work-ba__stage .scx-stage {--scx-hi:#B9DE55;--scx-hi-soft:rgba(185,222,85,.25);--pw:300px;}   /* (236px until J found Cubby's screens too small, 2026-11-27) */
+.work-ba__stage .scx-ring {border-color:#B9DE55;box-shadow:0 0 0 2px rgba(20,96,58,.55),0 0 18px rgba(185,222,85,.55);}
+.work-ba__pair {margin-top:12px;}
+.work-ba__pair ul {display:grid;gap:5px;margin:0;padding-left:18px;color:var(--muted);font:450 13.5px/1.5 var(--body);}
+.work-ba__pair .work-card.is-after {border-color:rgba(255,179,143,.5);}
+.work-ba__stat {margin-top:12px !important;color:var(--muted) !important;font:450 13px/1.4 var(--body) !important;}
+.work-ba__stat b {display:block;margin-bottom:2px;color:var(--ink);font:500 28px/1.05 var(--display);letter-spacing:-.02em;}
+.work-ba__pair .is-after .work-ba__stat b {color:var(--warm);}
+.work-hub {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:center;}
+.work-hub > img {display:block;width:100%;padding:8px;border-radius:20px;background-color:#E9E9EA;}
+.work-hub ul {display:grid;gap:10px;margin:0;padding:0;list-style:none;}
+.work-hub li {padding:14px 18px;border-radius:14px;color:var(--muted);font:450 13.5px/1.45 var(--body);}
+.work-hub b {display:block;color:var(--ink);font:650 16px/1.3 var(--body);}
+/* The hub's turnaround (J, 2026-11-30): front, sides, back and top, crossfading every 4 s, with a
+   button for each view. */
+.work-turn {margin:0;padding:8px;border-radius:20px;}
+.work-turn__stage {position:relative;aspect-ratio:1800/1262;overflow:hidden;border-radius:14px;background:#E6DEDD;}
+.work-turn__stage img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .7s var(--mo-ease);}
+.work-turn__stage img.is-on {opacity:1;}
+.work-turn__tabs {display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px;}
+.work-turn__tabs button {min-height:32px;padding:0 12px;border:1px solid var(--tile-line);border-radius:999px;background:rgba(170,205,235,.07);color:var(--muted);font:600 12.5px/1 var(--body);cursor:pointer;transition:border-color var(--mo-fast) var(--mo-ease),background var(--mo-fast) var(--mo-ease),color var(--mo-fast) var(--mo-ease);}
+.work-turn__tabs button[aria-pressed="true"] {border-color:rgba(255,196,163,.65);background:rgba(255,196,163,.14);color:var(--ink);}
+@media (hover:hover) {.work-turn__tabs button:hover {border-color:var(--tile-hi);color:var(--ink);}}
+.work-turn__tabs button:focus-visible {outline:2px solid #FFD7BF;outline-offset:2px;}
+@media (prefers-reduced-motion:reduce) {.work-turn__stage img {transition:none;}}
+
+.work-pictures {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.work-pictures figure {margin:0;padding:8px;border-radius:18px;}
+.work-pictures img {display:block;width:100%;height:auto;border-radius:12px;}
+.work-pictures--sides {grid-template-columns:minmax(0,1.5fr) minmax(0,.55fr) minmax(0,.55fr);grid-template-rows:auto auto;}
+.work-pictures--sides figure:nth-child(1) {grid-column:1;grid-row:1;}
+.work-pictures--sides figure:nth-child(2) {grid-column:1;grid-row:2;}
+.work-pictures--sides figure:nth-child(3) {grid-column:2;grid-row:1 / span 2;}
+.work-pictures--sides figure:nth-child(4) {grid-column:3;grid-row:1 / span 2;}
+.work-pictures--sides img {height:100%;object-fit:contain;background:#E7E5E3;}
+.work-pictures--look figure:first-child {grid-column:1 / -1;}
+.work-pictures--poster {grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;}   /* (both posters are 2:3 and fill the column since J, 2026-11-30) */
+/* FINRA's Moments from the project (J, 2026-11-26, after a teammate's FINRA page J pointed to): J's
+   portrait tall on the left, three more stacked on the right in wide frames, the columns level. The
+   three set the height; the portrait fills it, losing a little wall off its sides (to about 2:3). */
+.work-pictures--moments figure:first-child {position:relative;grid-row:span 3;}
+.work-pictures--moments figure:first-child img {position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:cover;}
+.work-pictures--moments figure:not(:first-child) img {aspect-ratio:2.2;object-fit:cover;}
+.work-kshot {display:block;width:100%;height:auto;aspect-ratio:3/4;padding:4px;border-radius:16px;object-fit:cover;}
+.work-sketch {display:block;width:100%;height:auto;border-radius:10px;background:#fff;}
+.work-evolve {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:end;}
+.work-evolve figure {margin:0;}
+.work-evolve figcaption {margin-top:10px;color:var(--ink);font:600 13.5px/1.35 var(--body);}
+.work-evolve figcaption span {display:block;margin-bottom:3px;color:var(--warm);font:700 10.5px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;}
+/* J's sketched flows (2026-11-28): each sketch on paper, the phones and the kiosk at their sizes in
+   J's Figma, and the label from each of J's arrows before the screen it leads to (lifted by half a
+   caption, so the arrow points at the middle of the sketch). */
+.work-ticker--sketch {--sk-h:400px;--per:3s;}
+.work-ticker--sketch + .work-ticker--sketch {margin-top:30px;}
+.work-ticker--sketch .work-ticker__track > li {display:flex;align-items:center;padding-right:14px;}
+.work-ticker--sketch figure {margin:0;}
+.work-ticker--sketch img {width:auto;height:var(--sk-h);aspect-ratio:auto;padding:8px;border-radius:26px;background:#fff;}
+.work-ticker--sketch .is-kiosk img {height:calc((var(--sk-h) - 16px) * .5667 + 16px);border-radius:14px;}
+.work-ticker--sketch figcaption,.work-ticker--phones figcaption,.work-ticker--kiosk figcaption {display:flex;justify-content:center;align-items:center;gap:7px;margin-top:12px;color:var(--muted);font:550 13px/1.3 var(--body);}
+.work-ticker--sketch figcaption span {color:var(--warm);font-weight:750;}
+.work-ticker--sketch figcaption em {padding:3px 7px;border-radius:999px;background:rgba(185,222,85,.16);color:#CFE89A;font:700 9.5px/1 var(--body);font-style:normal;letter-spacing:.09em;text-transform:uppercase;}
+.work-sk__go {display:flex;flex-direction:column;align-items:center;gap:5px;width:76px;margin:0 2px 29px 0;color:var(--muted);}
+.work-sk__go span {font:italic 500 12px/1.25 var(--body);text-align:center;}
+.work-sk__go svg {width:44px;height:12px;fill:none;stroke:rgba(210,235,255,.6);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.work-ticker--phones figure,.work-ticker--kiosk figure {margin:0;}
+/* A flow on one device (J, 2026-11-28; Cubby's kiosk and app): the device beside the words, inside
+   the column, the heading level with its top like every section's; on a phone it comes between the tabs and the steps. The
+   step on screen is lit, and its bar fills while it waits to move on (3.4s, DWELL in b-work.js). */
+.work-player {display:grid;grid-template-columns:minmax(0,1fr) var(--pw);grid-template-rows:auto 1fr;column-gap:48px;align-items:start;}
+.work-player--kiosk {--pw:400px;--ratio:3/4;--r:16px;}
+.work-player--phone {--pw:300px;--ratio:402/874;--r:30px;}
+.work-player__copy {grid-column:1;grid-row:1;}
+.work-player__flows {grid-column:1;grid-row:2;margin-top:18px;}
+.work-player__frame {grid-column:2;grid-row:1 / -1;aspect-ratio:var(--ratio);padding:6px;border-radius:calc(var(--r) + 6px);}
+.work-player__frame > img,.work-player__frame > video {position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:cover;object-position:top;border-radius:var(--r);background:#fff;opacity:0;transition:opacity .5s var(--mo-ease);}
+.work-player__frame > .is-on {opacity:1;}
+.work-player__p {margin-top:6px !important;color:var(--muted);font:450 15px/1.6 var(--body);}
+.work-player__tabs {display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+.work-player__tabs button {display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 15px;border:1px solid var(--tile-line);border-radius:999px;background:rgba(170,205,235,.07);color:var(--muted);font:600 13.5px/1 var(--body);cursor:pointer;
+  transition:background var(--mo-fast) var(--mo-ease),border-color var(--mo-fast) var(--mo-ease),color var(--mo-fast) var(--mo-ease);}
+.work-player__tabs button span {color:var(--warm);font-weight:750;}
+.work-player__tabs button[aria-selected="true"] {border-color:rgba(255,196,163,.65);background:rgba(255,196,163,.14);color:var(--ink);}
+@media (hover:hover) {.work-player__tabs button:hover {border-color:var(--tile-hi);color:var(--ink);}}
+.work-player__tabs button:focus-visible,button.work-player__step:focus-visible {outline:2px solid #FFD7BF;outline-offset:2px;}
+.work-player__steps {display:grid;gap:4px;margin:0;padding:0;list-style:none;}
+.work-player__step {position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;width:100%;padding:12px 14px 15px;border:0;border-radius:14px;background:none;color:var(--muted);text-align:left;font:450 14px/1.55 var(--body);overflow:hidden;}
+button.work-player__step {cursor:pointer;transition:background var(--mo-fast) var(--mo-ease);}
+@media (hover:hover) {button.work-player__step:hover {background:rgba(170,205,235,.07);}}
+.work-player__step.is-on {background:rgba(170,205,235,.12);}
+.work-player__t b {display:block;margin-bottom:2px;color:var(--ink);font:600 15.5px/1.35 var(--body);}
+.work-player__n {color:var(--warm);font:750 12px/1.9 var(--body);letter-spacing:.06em;}
+.work-player__step::after {content:"";position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:2px;background:var(--warm);opacity:.85;transform:scaleX(0);transform-origin:left;}
+.work-player.is-running .work-player__step.is-on::after {animation:work-dwell 3.4s linear forwards;}
+@keyframes work-dwell {to {transform:scaleX(1);}}
+@media (prefers-reduced-motion:reduce) {.work-player__frame > img,.work-player__frame > video {transition:none;}}
+/* The coded Cubby app in a phone (J, 2026-11-29): a working prototype, centered in the column, with a
+   link to its own page under it. The app inside scales itself to the frame (its ?embed mode). */
+.work-app {display:flex;flex-direction:column;align-items:center;text-align:center;}
+.work-app__phone {--cap-x:44px;--cap-w:36%;position:relative;width:min(100%,360px);margin-top:26px;padding:6px;border-radius:36px;}   /* (the snow drift sits on the flat of the top edge, past the corner) */
+.work-app__phone iframe {display:block;width:100%;height:auto;aspect-ratio:402/874;border:0;border-radius:30px;background:#FFFEFB;color-scheme:light;}
+.work-app__open {display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:20px;padding:0 18px;border:1px solid var(--tile-line);border-radius:999px;background:rgba(170,205,235,.07);color:var(--ink);font:600 14px/1 var(--body);text-decoration:none;transition:border-color var(--mo-fast) var(--mo-ease),background var(--mo-fast) var(--mo-ease);}
+.work-app__open .room-icon {width:16px;height:16px;}
+@media (hover:hover) {.work-app__open:hover {border-color:var(--tile-hi);background:rgba(170,205,235,.12);}}
+.work-app__open:focus-visible {outline:2px solid #FFD7BF;outline-offset:2px;}
+/* Cubby's research proof (J, 2026-11-30): the survey and interview counts, big, over the team's own
+   FigJam boards (shown zoomed out, so no single answer can be read). */
+.work-statcards--big b {font-size:clamp(48px,5.6vw,76px);}
+.work-proof {display:grid;grid-template-columns:minmax(0,.875fr) minmax(0,1.451fr);gap:12px;margin-top:12px;}
+.work-proof figure {margin:0;padding:8px;border-radius:18px;}
+.work-proof img {display:block;width:100%;height:auto;border-radius:12px;background:#fff;}
+.work-proof figcaption {margin-top:10px;color:var(--muted);font:550 13px/1.4 var(--body);text-align:center;}
+/* Strips of mid-fi screens, the app's and then the kiosk's */
+.work-part--strips .work-ticker + .work-ticker {margin-top:30px;}
+/* Round 1 findings, each beside the screen where it happened */
+.work-findings {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none;}
+.work-findings > li {display:flex;flex-direction:column;}
+.work-findings__shot {align-self:center;width:66%;max-width:180px;height:auto;margin-bottom:20px;border-radius:14px;}
+/* The second iteration: the coded app doing each testing task */
+.work-recs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 20px;margin:0;padding:0;list-style:none;}
+.work-recs__phone {--cap-x:30px;--cap-w:42%;padding:5px;border-radius:26px;}
+.work-recs__phone video {display:block;width:100%;height:auto;aspect-ratio:602/1310;border-radius:21px;background:#FFFEFB;object-fit:cover;}
+.work-recs h4 {margin:14px 0 8px;font:650 15.5px/1.35 var(--body);}
+.work-recs__num {display:flex;gap:8px;align-items:baseline;margin:0 0 4px !important;color:var(--muted);font:450 13.5px/1.45 var(--body);}
+.work-recs__num span {flex:none;min-width:62px;color:var(--ink);font:650 11px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;}
+.work-recs__num.is-after {color:var(--ink);}
+.work-recs__num.is-after span {color:var(--warm);}
+.work-recs__changed {margin:0;padding-left:17px;color:var(--muted);font:450 13.5px/1.5 var(--body);}
+/* The reels (Cubby, J 2026-11-30 and 12-01): one big screen playing a prototype tapped through, the
+   flows one after another, a button for each beside it; the kiosk at 3:4 (up to 600px wide), the app in
+   a phone, each as big as the column and the window allow. The words and the buttons sit together,
+   centered beside the screen (J, 12-01: no gap between them). On a phone the screen comes between
+   the words and the buttons. Each clip fades in over the last, which stays put under it until
+   it has. */
+.work-reel {display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto 1fr;grid-template-areas:". frame" "head frame" "side frame" ". frame";column-gap:36px;}
+.work-reel__head {grid-area:head;}
+.work-reel__head > :first-child {margin-top:0;}
+.work-reel__side {grid-area:side;}
+.work-reel__frame {--cap-x:40px;--cap-w:38%;position:relative;grid-area:frame;align-self:start;width:min(616px,calc((100svh - 140px) * .75 + 16px));padding:8px;border-radius:24px;}
+.work-reel__screen {position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:16px;background:#FFFEFB;cursor:pointer;}
+.work-reel--phone .work-reel__frame {--cap-x:58px;--cap-w:32%;width:min(380px,calc((100svh - 154px) * 402 / 874 + 14px));padding:7px;border-radius:48px;}
+.work-reel--phone .work-reel__screen {aspect-ratio:402/874;border-radius:41px;}
+.work-reel__screen video {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;}
+.work-reel__screen video.is-was {z-index:1;opacity:1;}
+.work-reel__screen video.is-on {z-index:2;opacity:1;transition:opacity .45s var(--mo-ease);}
+.work-reel__chapters {display:grid;gap:8px;margin-top:22px;}
+.work-reel__chapters button {position:relative;display:flex;align-items:center;gap:12px;min-height:46px;padding:0 16px;overflow:hidden;border:1px solid var(--tile-line);border-radius:14px;background:rgba(170,205,235,.06);color:var(--muted);font:600 14.5px/1.25 var(--body);text-align:left;cursor:pointer;
+  transition:background var(--mo-fast) var(--mo-ease),border-color var(--mo-fast) var(--mo-ease),color var(--mo-fast) var(--mo-ease);}
+.work-reel__n {color:var(--warm);font:750 12px/1 var(--body);letter-spacing:.06em;}
+.work-reel__chapters button[aria-pressed="true"] {border-color:rgba(255,196,163,.65);background:rgba(255,196,163,.12);color:var(--ink);}
+.work-reel__bar {position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--warm);transform:scaleX(var(--p,0));transform-origin:left;transition:transform .3s linear;}
+@media (hover:hover) {.work-reel__chapters button:hover {border-color:var(--tile-hi);color:var(--ink);}}
+/* (the pause shows only when the keyboard reaches it; a click on the screen does the same) */
+.work-reel__pause {position:absolute;left:22px;bottom:22px;z-index:3;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 15px 0 12px;border:1px solid var(--tile-line);border-radius:999px;background:rgba(12,20,32,.86);color:var(--ink);font:600 13px/1 var(--body);cursor:pointer;opacity:0;pointer-events:none;}
+.work-reel__pause:focus-visible {opacity:1;pointer-events:auto;}
+.work-reel--phone .work-reel__pause {left:34px;bottom:30px;}
+.work-reel__pause .room-icon {width:16px;height:16px;}
+.work-reel__pause .is-play,.work-reel__pause.is-held .is-pause {display:none;}
+.work-reel__pause.is-held .is-play {display:inline;}
+@media (hover:hover) {.work-reel__pause:hover {border-color:var(--tile-hi);}}
+.work-reel__chapters button:focus-visible,.work-reel__pause:focus-visible {outline:2px solid #FFD7BF;outline-offset:2px;}
+@media (prefers-reduced-motion:reduce) {.work-reel__screen video.is-on,.work-reel__bar {transition:none;}}
+@media (max-width:760px) {
+  .work-proof {grid-template-columns:minmax(0,1fr);}
+  .work-findings {grid-template-columns:minmax(0,1fr);}
+  .work-findings > li {display:grid;grid-template-columns:92px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:16px;}
+  .work-findings__shot {grid-row:1 / -1;width:92px;margin:0;border-radius:10px;}
+  .work-recs {grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px;}
+  .work-reel {grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"head" "frame" "side";}
+  .work-reel__frame {justify-self:center;width:min(100%,calc((100svh - 120px) * .75 + 16px));margin-top:20px;}
+  .work-reel--phone .work-reel__frame {width:min(100%,calc((100svh - 134px) * 402 / 874 + 14px));}
+  .work-reel__chapters {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px;}
+  .work-reel__chapters button {gap:9px;min-height:44px;padding:0 12px;font-size:13.5px;}
+  .work-pictures--poster {grid-template-columns:minmax(0,1fr);}   /* (side by side they'd be 165px wide) */
+  .work-turn__tabs button {padding:0 9px;font-size:12px;}         /* (all five views on one row) */
+}
+
+/* How the usability tests ran (Cubby): the session facts beside two photos from the sessions, then
+   each round's notes, zoomed out so nothing in them reads. */
+.work-tested {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.6fr) minmax(0,.6fr);gap:12px;}
+.work-tested__facts {display:grid;align-content:center;gap:18px;margin:0;padding:24px 26px;border-radius:18px;}
+.work-tested__facts dt {color:var(--muted);font:650 11px/1.3 var(--body);letter-spacing:.1em;text-transform:uppercase;}
+.work-tested__facts dd {margin:5px 0 0;color:var(--ink);font:500 15.5px/1.45 var(--body);}
+.work-tested figure {display:flex;margin:0;padding:8px;border-radius:18px;}
+.work-tested figure img {display:block;flex:1;width:100%;min-height:0;height:100%;object-fit:cover;border-radius:12px;}
+.work-tested__boards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;}
+.work-tested__boards figure {margin:0;padding:8px;border-radius:18px;}
+.work-tested__boards img {display:block;width:100%;height:auto;border-radius:12px;background:#fff;}
+.work-tested__boards figcaption {margin-top:10px;color:var(--muted);font:550 13px/1.4 var(--body);text-align:center;}
+/* The final deliverables get more room between their parts (J, 2026-12-01: "too cluttered"); the
+   heading stays with the first one and the posters stay together. */
+.work-section--roomy .work-part + .work-part {margin-top:150px;}
+.work-section--roomy .work-part--text + .work-part {margin-top:36px;}
+.work-section--roomy .work-part--pictures + .work-part--pictures {margin-top:12px;}
+@media (max-width:760px) {
+  .work-tested {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .work-tested__facts {grid-column:1 / -1;}
+  .work-tested figure img {aspect-ratio:3/4;height:auto;}
+  .work-tested__boards {grid-template-columns:minmax(0,1fr);}
+  .work-section--roomy .work-part + .work-part {margin-top:90px;}
+  .work-section--roomy .work-part--text + .work-part {margin-top:28px;}
+  .work-section--roomy .work-part--pictures + .work-part--pictures {margin-top:12px;}
+}
+.work-spot {padding:26px 28px;border-radius:22px;}
+.work-spot h4 {margin:6px 0 0;font:500 26px/1.15 var(--display);letter-spacing:-.025em;}
+.work-spot__num {margin-top:12px !important;color:var(--muted);font:450 14.5px/1.4 var(--body);}
+.work-spot__num b {display:block;color:var(--warm);font:500 clamp(44px,5vw,60px)/1 var(--display);letter-spacing:-.04em;text-shadow:0 0 30px rgba(255,138,76,.3);}
+.work-spot ul {display:grid;gap:5px;margin:14px 0 0;padding-left:18px;color:var(--ink);font:450 14.5px/1.5 var(--body);}
+.work-spot__plus {margin-top:14px !important;color:var(--ink);font:600 16px/1.4 var(--body);}
+.work-todo {padding:20px 22px;border:2px dashed #F2C35B;border-radius:16px;background:rgba(242,195,91,.08);color:var(--ink);font:500 14.5px/1.5 var(--body);}
+.work-todo__label {margin-bottom:4px !important;color:#F2C35B;font:700 11px/1 var(--body);letter-spacing:.1em;}
+.work-todo--video {display:grid;place-content:center;aspect-ratio:16/9;text-align:center;}
+
+@media (max-width:760px) {
+  .work-part + .work-part {margin-top:48px;}
+  .work-how,.work-statcards,.work-statcards--2,.work-quotes,.work-needs,.work-numcards,.work-points {grid-template-columns:1fr;}
+  .work-team {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .work-cells {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .work-cells > div:nth-child(3) {border-left:0;}
+  .work-cells > div:nth-child(n+3) {border-top:1px solid rgba(210,235,255,.14);}
+  .work-persona {grid-template-columns:110px minmax(0,1fr);gap:16px;}
+  .work-persona h4 {font-size:22px;}
+  .work-journey {display:flex;gap:8px;margin-right:-20px;padding:0 20px 8px 0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;}
+  .work-journey li {flex:0 0 72%;scroll-snap-align:start;}
+  .work-changes li {grid-template-columns:28px minmax(0,1fr);gap:12px;padding:16px;}
+  .work-changes__fix {grid-column:2;padding-left:12px;}
+  .work-ticker--kiosk {--item:220px;--space:12px;--per:3.6s;}
+  .work-ticker--phones {--per:2.9s;}
+  .work-ba__stage .scx-stage {--pw:126px;}
+  .work-hub {grid-template-columns:1fr;}
+  .work-ticker--sketch {--sk-h:300px;--per:2.4s;}
+  .work-sk__go {width:60px;}
+  .work-player {grid-template-columns:minmax(0,1fr);grid-template-rows:none;}   /* (minmax: the tabs scroll sideways instead of widening the column) */
+  .work-player__copy,.work-player__flows,.work-player__frame {grid-column:1;grid-row:auto;}
+  .work-player__frame {justify-self:center;width:min(100%,var(--pw-m));margin-top:24px;}
+  .work-player--kiosk {--pw-m:340px;}
+  .work-player--phone {--pw-m:250px;}
+  .work-player__tabs {flex-wrap:nowrap;margin-right:-20px;padding:0 20px 4px 0;overflow-x:auto;scrollbar-width:none;}
+  .work-player__tabs button {flex:none;}
+  .work-pictures--sides {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;}
+  .work-pictures--sides figure:nth-child(n) {grid-column:auto;grid-row:auto;}
+  .work-pictures--sides figure:nth-child(1),.work-pictures--sides figure:nth-child(2) {grid-column:1 / -1;}
+  .work-pictures--look {grid-template-columns:1fr;}
+  /* (on a phone they stack, each one whole) */
+  .work-pictures--moments {grid-template-columns:1fr;}
+  .work-pictures--moments figure:first-child {grid-row:auto;}
+  .work-pictures--moments figure:first-child img {position:static;width:100%;height:auto;}
+  .work-pictures--moments figure:not(:first-child) img {aspect-ratio:4/3;}
+  .work-evolve {grid-template-columns:1fr 1fr;}
+  .work-evolve figure:first-child {grid-column:1 / -1;}
+  /* phones: the gaps table fits a 360px screen, and the sitemaps wrap two tabs to a row instead
+     of scrolling sideways inside their card */
+  .work-gaps {padding:16px 12px;}
+  .work-gaps th,.work-gaps td {padding:12px 3px;}
+  .work-gaps thead th {font-size:12px;}
+  .work-gaps tbody th {padding-left:0;font-size:13px;}
+  .work-gap {width:18px;height:18px;}
+  .work-sitemap__cols {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px;min-width:0;}
+}
+
+/* The end: the full case study, and the next project. */
+.work-end {display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:104px;padding-top:32px;border-top:1px solid var(--tile-line);}
+.work-cta {display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:linear-gradient(135deg,#FFC4A3,var(--flame));
+  color:#1D120C;text-decoration:none;font:700 15px/1 var(--body);box-shadow:0 10px 30px rgba(255,138,76,.3);transition:transform var(--mo-fast) var(--mo-ease),scale var(--mo-fast) var(--mo-ease);}
+@media (hover:hover) {.work-cta:hover {transform:translateY(-2px);}}
+.work-next {display:flex;align-items:center;gap:18px;margin-left:auto;padding:12px 12px 12px 22px;border-radius:18px;color:inherit;text-decoration:none;transition:transform var(--mo-fast) var(--mo-ease),scale var(--mo-fast) var(--mo-ease),border-color var(--mo-fast) var(--mo-ease);}
+@media (hover:hover) {.work-next:hover {transform:translateY(-2px);border-color:var(--tile-hi);}}
+.work-next > span {display:flex;flex-direction:column;}
+.work-next .work-eyebrow {margin:0 0 4px;}
+.work-next b {font:650 16px/1.3 var(--body);}
+.work-next img {width:56px;height:56px;border-radius:14px;object-fit:cover;}
+/* Cubby's vision video (J, 2026-11-26), in the room's frosted frame. */
+.work-video {margin:20px 0 0;padding:8px;border-radius:22px;}
+.work-video video {display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#05080F;}
+/* Other projects (J, 2026-11-26): the two that lie together on the lake, a card each. */
+.work-others {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:40px 0 0;padding:0;list-style:none;}
+.work-others__card {display:flex;flex-direction:column;gap:16px;height:100%;padding:10px 10px 18px;border-radius:22px;color:inherit;text-decoration:none;
+  transition:transform var(--mo-fast) var(--mo-ease),scale var(--mo-fast) var(--mo-ease),border-color var(--mo-fast) var(--mo-ease);}
+@media (hover:hover) {.work-others__card:hover {transform:translateY(-3px);border-color:var(--tile-hi);}}
+.work-others__card:focus-visible {outline:2px solid #FFD7BF;outline-offset:3px;}
+.work-others__art img {display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;}
+.work-others__copy {display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 10px;}
+.work-others__copy > span {display:flex;flex-direction:column;}
+.work-others__copy .work-eyebrow {margin:0 0 6px;}
+.work-others__copy b {font:500 clamp(22px,2vw,28px)/1.15 var(--display);letter-spacing:-.03em;}
+.work-others__copy .room-icon {flex:none;width:22px;height:22px;margin-bottom:4px;}
+
+/* The dock, over the strip of lake left at the side: back to the lake, and a tile per room. */
+.work-dock {position:absolute;left:0;top:0;bottom:0;width:var(--work-dock);display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 0;overflow-y:auto;scrollbar-width:none;
+  background:linear-gradient(90deg,rgba(3,7,14,.6),rgba(3,7,14,.25) 75%,transparent);opacity:0;transform:translateX(-8px);transition:opacity var(--mo-mid) var(--mo-ease),transform var(--mo-mid) var(--mo-ease);}
+html[data-room="east"] .work-dock {opacity:1;transform:none;transition-delay:calc(var(--mo-travel) * .6);}
+.work-dock__back {display:flex;flex-direction:column;align-items:center;gap:4px;min-width:56px;min-height:56px;margin-bottom:10px;padding:10px 0 0;border:1px solid rgba(225,242,255,.32);border-radius:18px;
+  background:rgba(8,14,26,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);font:650 10px/1 var(--body);cursor:pointer;transition:border-color var(--mo-fast) var(--mo-ease),scale var(--mo-fast) var(--mo-ease);}
+.work-dock__back:hover {border-color:rgba(255,179,143,.7);}
+.work-tile {display:flex;flex-direction:column;align-items:center;gap:6px;width:88px;color:var(--muted);text-decoration:none;transition:color var(--mo-fast) var(--mo-ease),scale var(--mo-fast) var(--mo-ease);}
+.work-tile__art {display:block;width:52px;height:52px;padding:3px;border-radius:16px;background:rgba(190,220,245,.14);box-shadow:inset 0 0 0 1px rgba(220,240,255,.28),0 8px 18px rgba(2,6,14,.4);
+  transition:transform var(--mo-fast) var(--mo-ease),box-shadow var(--mo-fast) var(--mo-ease);}
+.work-tile__art img {display:block;width:100%;height:100%;border-radius:13px;object-fit:cover;}
+.work-tile__name {font:600 10px/1.25 var(--body);text-align:center;}
+@media (hover:hover) {
+  .work-tile:hover {color:var(--ink);}
+  .work-tile:hover .work-tile__art {transform:translateY(-2px) scale(1.04);}
+}
+.work-tile[aria-current] {color:var(--ink);}
+.work-tile[aria-current] .work-tile__art {box-shadow:inset 0 0 0 1.5px var(--warm),0 0 0 3px rgba(255,138,76,.25),0 0 22px rgba(255,138,76,.45);}
+
+@media (max-width:1100px) {
+  .work-scroll {padding-left:calc(56px + 40px);}
+  .work-steps {display:none;}
+}
+/* Phones: the lake slides all the way off, the dock becomes a bar along the bottom, and the
+   column takes the whole width. */
+@media (max-width:760px) {
+  .work-scroll {padding:28px 20px 120px calc(56px + 20px);}
+  .work-section {margin-top:72px;}
+  .work-pair,.work-features,.work-groups,.work-others {grid-template-columns:1fr;}
+  .work-shots {grid-template-columns:repeat(2,1fr);}
+  .work-next {margin-left:0;}
+  .work-dock {top:auto;width:auto;right:0;height:84px;flex-direction:row;justify-content:space-between;gap:4px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    background:linear-gradient(0deg,rgba(3,7,14,.85),rgba(3,7,14,.5));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transform:translateY(8px);}
+  .work-dock__back {margin:0;min-width:48px;min-height:48px;}
+  .work-tile {width:auto;flex:1;}
+  .work-tile__art {width:42px;height:42px;border-radius:13px;}
+  .work-tile__name {display:none;}
+}

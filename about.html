@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050B18">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>About — Jamiyan Batnyam</title>
 <meta name="description" content="About Jamiyan Batnyam: a UX and product designer from Ulaanbaatar, Mongolia, finishing a B.F.A. in UX Design at SCAD in June 2027 and open to relocating.">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
@@ -16,7 +17,7 @@
 <meta property="og:image" content="https://jamiyanbatnyam.com/assets/img/og/about.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Jamiyan Batnyam's About page: Designer, teammate, competitor.">
+<meta property="og:image:alt" content="Jamiyan Batnyam's About page: Designer, teammate, explorer.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -278,11 +279,11 @@ html.motion-off *, html.motion-off *::before, html.motion-off *::after {
    motion is allowed. Content is visible by default.
    ========================================================================== */
 @media (prefers-reduced-motion: no-preference) {
-  .pill, .event__link .icon { transition: background-color 200ms ease, transform 180ms var(--ease); }
+  .pill, .event__link .icon { transition: background-color 160ms var(--ease), transform 160ms var(--ease); }
   .event__link:hover .icon { transform: translateX(3px); }
   .motion-ready [data-reveal] { opacity: 0; transform: translateY(14px);
-    transition: opacity 300ms var(--ease), transform 480ms var(--ease);
-    transition-delay: calc(var(--i, 0) * 70ms); }
+    transition: opacity 240ms var(--ease), transform 400ms var(--ease);
+    transition-delay: calc(var(--i, 0) * 60ms); }
   .motion-ready [data-reveal].is-in { opacity: 1; transform: none; }
 }
 
@@ -415,12 +416,13 @@ html { scroll-padding-top: var(--site-header-h); }
   html:not(.js) .site-header__spacer { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .site-header { transition: background-color 240ms ease, border-color 240ms ease; }
-  .main-nav a { transition: color 180ms ease; }
-  .main-nav a::after { transition: transform 180ms cubic-bezier(.2, .7, .2, 1); }
-  .main-nav .nav-contact { transition: background-color 180ms ease, border-color 180ms ease; }
+  /* Two speeds, one curve: 160ms answers the pointer, 240ms is for things changing state. */
+  .site-header { transition: background-color 240ms var(--nav-ease), border-color 240ms var(--nav-ease); }
+  .main-nav a { transition: color 160ms var(--nav-ease); }
+  .main-nav a::after { transition: transform 160ms var(--nav-ease); }
+  .main-nav .nav-contact { transition: background-color 160ms var(--nav-ease), border-color 160ms var(--nav-ease); }
   @media (max-width: 760px) {
-    .js .main-nav.open { animation: nav-menu-enter 320ms var(--nav-ease) both; }
+    .js .main-nav.open { animation: nav-menu-enter 240ms var(--nav-ease) both; }
   }
   @keyframes nav-menu-enter { from { opacity: 0; transform: translateY(-8px); } }
 }
@@ -432,21 +434,74 @@ html { scroll-padding-top: var(--site-header-h); }
    without cross-document view transitions simply navigate. */
 @view-transition { navigation: auto; types: page-nav; }
 .site-header { view-transition-name: site-header; }
-html:active-view-transition-type(page-nav)::view-transition-old(root) { animation: 260ms cubic-bezier(.4, 0, .2, 1) both page-out; mix-blend-mode: plus-lighter; }
-html:active-view-transition-type(page-nav)::view-transition-new(root) { animation: 260ms cubic-bezier(.4, 0, .2, 1) both page-in; mix-blend-mode: plus-lighter; }
+html:active-view-transition-type(page-nav)::view-transition-old(root) { animation: 240ms cubic-bezier(.4, 0, .2, 1) both page-out; mix-blend-mode: plus-lighter; }
+html:active-view-transition-type(page-nav)::view-transition-new(root) { animation: 240ms cubic-bezier(.4, 0, .2, 1) both page-in; mix-blend-mode: plus-lighter; }
 @keyframes page-out { to { opacity: 0; } }
 @keyframes page-in { from { opacity: 0; } }
 html.motion-off::view-transition-group(*),
 html.motion-off::view-transition-old(*),
 html.motion-off::view-transition-new(*) { animation: none !important; }
 </style>
+<link rel="stylesheet" href="assets/celestial.css">
+<style id="celestial-about-theme">
+/* The same night sky, with calm reading surfaces for the longer story. */
+body.celestial-about {
+  --bg: var(--celestial-bg); --surface: var(--celestial-surface);
+  --ink: var(--celestial-text); --ink-dim: var(--celestial-muted);
+  --line: var(--celestial-line); --accent: var(--celestial-accent);
+  --accent-text: var(--celestial-accent);
+}
+.celestial-about .intro { padding-bottom: 12px; }
+.celestial-about .intro__photo {
+  background: var(--celestial-surface); border: 1px solid var(--celestial-line);
+  border-radius: 16px;
+}
+.celestial-about .intro h1 { max-width: 11ch; }
+.celestial-about .intro p { color: var(--celestial-muted); }
+.celestial-about .eyebrow { color: var(--celestial-accent); }
+.celestial-about .quick {
+  border: 1px solid var(--celestial-line);
+  background: var(--celestial-surface); box-shadow: 0 20px 64px -40px #000;
+}
+.celestial-about .quick__grid dd { color: var(--celestial-text); }
+.celestial-about .pill {
+  color: var(--celestial-bg); background: var(--celestial-accent);
+  border: 1px solid var(--celestial-accent);
+}
+.celestial-about .pill:hover { background: #BDEFE6; }
+.celestial-about .log__badge,
+.celestial-about .event__stats li { background: var(--celestial-surface); }
+.celestial-about .event::before {
+  width: 13px; height: 13px; left: -1px; top: 6px; border-radius: 0;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+.celestial-about .event--next::before {
+  background: var(--celestial-accent); box-shadow: none; opacity: .65;
+}
+.celestial-about .personal-note { margin-top: 16px; max-width: 60ch; }
+.celestial-about .personal-note summary {
+  cursor: pointer; width: fit-content; padding-block: 8px;
+  color: var(--celestial-accent); font-size: 14px; font-weight: 600;
+}
+.celestial-about .personal-note[open] summary { margin-bottom: 8px; }
+.celestial-about .personal-note p { color: var(--celestial-muted); }
+.celestial-about .personal-note p + p { margin-top: 16px; }
+.celestial-about .personal-note > div {
+  border-left: 1px solid var(--celestial-line); padding-left: 20px;
+}
+.celestial-about ::selection { background: #305C64; color: var(--celestial-text); }
+@media (max-width: 760px) {
+  .celestial-about .intro__photo { width: min(68%, 300px); }
+  .celestial-about .intro h1 { max-width: 12ch; }
+}
+</style>
 </head>
-<body>
+<body class="celestial-site celestial-about">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header site-header--solid" data-scrolled="false">
   <a class="wordmark" href="index.html#home" aria-label="Jamiyan Batnyam, home">
-    <span class="monogram" aria-hidden="true">JB<span>·</span></span>
+    <span class="monogram" aria-hidden="true">JB<span>.</span></span>
     <span class="wordmark__copy">
       <strong>Jamiyan Batnyam</strong>
       <small>UX / Product Designer</small>
@@ -458,6 +513,7 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
     <a href="about.html" aria-current="page">About</a>
     <a href="Jamiyan_Batnyam_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
     <a href="visual.html">Gallery</a>
+    <a href="playground.html">Playground</a>
     <a href="index.html#contact">Contact</a>
     <a class="nav-contact" href="mailto:jamyanart@gmail.com">Let’s connect <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
   </nav>
@@ -520,9 +576,9 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
     </figure>
     <div>
       <p class="eyebrow">About</p>
-      <h1 id="about-title">Designer, teammate, <em>competitor.</em></h1>
-      <p>I’m originally from Ulaanbaatar, Mongolia, and I’ve developed a strong passion for basketball. Funny enough, I didn’t enjoy the game much as a kid—until my older cousins kept beating me at it. Determined to improve, I joined a local club with a group of strangers, and over time, I fell in love with the sport.</p>
-      <p>Basketball taught me more than just how to play—it taught me how to communicate, work as a team, and think strategically under pressure. Those lessons have shaped the way I approach design. My competitive nature pushes me to stay resilient, find creative solutions when challenges arise, and keep improving until things work.</p>
+      <h1 id="about-title">Designer, teammate, <em>explorer.</em></h1>
+      <p>I’m a UX / Product Designer from Ulaanbaatar, Mongolia, currently studying at SCAD in Savannah. My work spans wellness, learning, and complex digital experiences.</p>
+      <p>I bring visual design, UX thinking, and product thinking together to make experiences clearer. Teamwork, communication, and resilience shape how I approach a problem—and how I keep improving until things work.</p>
     </div>
   </section>
 
@@ -533,7 +589,7 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
       <div><dt>Studying</dt><dd>B.F.A. UX Design, SCAD</dd></div>
       <div><dt>Graduating</dt><dd>June 2027</dd></div>
       <div><dt>Looking for</dt><dd>New-grad product design roles</dd></div>
-      <div><dt>Based in</dt><dd>Savannah, GA · open to relocating</dd></div>
+      <div><dt>Based in</dt><dd>Savannah, GA, open to relocating</dd></div>
     </dl>
     <div class="quick__actions">
       <a class="pill" href="Jamiyan_Batnyam_Resume.pdf" target="_blank" rel="noopener">Résumé <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
@@ -542,11 +598,11 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
     </div>
   </section>
 
-  <!-- ============================================================= GAME LOG
+  <!-- ============================================================= JOURNEY
        Every entry comes from the résumé or a case study on this site. -->
   <section class="wrap log-section" aria-labelledby="log-title">
     <div class="log-head">
-      <p class="eyebrow">Game log</p>
+      <p class="eyebrow">The journey</p>
       <h2 id="log-title">How I got here<span class="dot">.</span></h2>
     </div>
 
@@ -558,6 +614,13 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
             <p class="event__when">Growing up</p>
             <p class="event__title">Ulaanbaatar, Mongolia</p>
             <p class="event__body">Where I grew up, and where a local club full of strangers turned me into a basketball player.</p>
+            <details class="personal-note">
+              <summary>Outside design: a love of basketball</summary>
+              <div>
+                <p>I’m originally from Ulaanbaatar, Mongolia, and I’ve developed a strong passion for basketball. Funny enough, I didn’t enjoy the game much as a kid—until my older cousins kept beating me at it. Determined to improve, I joined a local club with a group of strangers, and over time, I fell in love with the sport.</p>
+                <p>Basketball taught me more than just how to play—it taught me how to communicate, work as a team, and think strategically under pressure. Those lessons have shaped the way I approach design. My competitive nature pushes me to stay resilient, find creative solutions when challenges arise, and keep improving until things work.</p>
+              </div>
+            </details>
           </li>
         </ol>
       </li>
@@ -580,14 +643,14 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
             <p class="event__when">Mar–May 2025</p>
             <p class="event__title">Liminal</p>
             <p class="event__body">A wellness app for people with anxiety and depression. We built it as a team of three; the final redesign is mine.</p>
-            <ul class="event__stats" aria-label="Box score"><li>Team of 3</li><li>2 rounds of usability testing</li></ul>
+            <ul class="event__stats" aria-label="Project details"><li>Team of 3</li><li>2 rounds of usability testing</li></ul>
             <a class="event__link" href="projects/liminal.html"><span>Case study</span> <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           </li>
           <li class="event">
             <p class="event__when">2025</p>
             <p class="event__title">ContentPlus</p>
             <p class="event__body">Educational screen time for kids, built in 10 weeks as a team of three. I later redesigned it on my own as ContentPlus 2.0.</p>
-            <ul class="event__stats" aria-label="Box score"><li>Team of 3</li><li>10 weeks</li><li>Tested with 6 users</li></ul>
+            <ul class="event__stats" aria-label="Project details"><li>Team of 3</li><li>10 weeks</li><li>Tested with 6 users</li></ul>
             <a class="event__link" href="projects/content-plus.html"><span>Case study</span> <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           </li>
         </ol>
@@ -600,27 +663,27 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
             <p class="event__when">Jan–Mar 2026</p>
             <p class="event__title">FINRA x SCADpro</p>
             <p class="event__body">Research and early concepts for a unified, role-based login and dashboard, with a 22-person SCADpro team.</p>
-            <ul class="event__stats" aria-label="Box score"><li>Team of 22</li><li>Under NDA</li></ul>
+            <ul class="event__stats" aria-label="Project details"><li>Team of 22</li><li>Under NDA</li></ul>
             <a class="event__link" href="projects/finra-scadpro.html"><span>Summary</span> <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           </li>
           <li class="event">
             <p class="event__when">May 2026</p>
             <p class="event__title">Harley-Davidson Sportster S dashboard</p>
             <p class="event__body">A 4-inch embedded dashboard: states, riding guard rules and alert priority, prototyped in code with AI.</p>
-            <ul class="event__stats" aria-label="Box score"><li>88 / 90 checks passed</li><li>AI-assisted prototyping</li></ul>
+            <ul class="event__stats" aria-label="Project details"><li>88 / 90 checks passed</li><li>AI-assisted prototyping</li></ul>
             <a class="event__link" href="projects/vibe-coding.html"><span>Case study</span> <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           </li>
           <li class="event">
             <p class="event__when">2026</p>
             <p class="event__title">Freelance marketing designer, Amante Pizza &amp; Pasta</p>
             <p class="event__body">Posters, Instagram posts, Reels and menu graphics, plus website updates, for a restaurant in Kirkland, WA.</p>
-            <ul class="event__stats" aria-label="Box score"><li>Freelance</li></ul>
+            <ul class="event__stats" aria-label="Experience details"><li>Freelance</li></ul>
           </li>
           <li class="event">
             <p class="event__when">Aug 2026</p>
             <p class="event__title">UNCCD COP17, back in Ulaanbaatar</p>
             <p class="event__body">Contract support staff in the Venue Command Operation Center at COP17 of the UN Convention to Combat Desertification: process maps, workflows and staffing plans.</p>
-            <ul class="event__stats" aria-label="Box score"><li>Contract</li><li>Ulaanbaatar</li></ul>
+            <ul class="event__stats" aria-label="Experience details"><li>Contract</li><li>Ulaanbaatar</li></ul>
           </li>
         </ol>
       </li>
@@ -744,5 +807,6 @@ html.motion-off::view-transition-new(*) { animation: none !important; }
 
 })();
 </script>
+<script type="module" src="assets/celestial.js"></script>
 </body>
 </html>

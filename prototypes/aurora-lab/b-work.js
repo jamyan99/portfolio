@@ -27,6 +27,10 @@ const LIM_WIRES_MID=['tvJEHsWpIy28glFKNjbIOKsY','DEbsPBp7POgZIHmw0Ma8o5clYM','8g
 const HMI_SHOT=Object.fromEntries(Object.entries({home:'FA93dZWX2qzBLxaxiBtOEZEhS4',navigation:'v7w46X3zvLmSbXIkf7olDMDJ9ZI',media:'0xyovrNo0JXYCMg7gqkwvpLJkxw',
   vehicle:'YsxhpexWaHX4O6D4DRppW5bKik',locked:'Ax1azBDK0017Gsw5LHANDDfM7w',lowfuel:'bmkRzhiyMa233e0QFomXPp6yCkw',call:'Ch4MS7jPQoCOVy160kMcF7n6LHQ'})
   .map(([k,id])=>[k,`framer/${id}-1024.webp`]));
+// How Cubby's usability sessions ran, the same in both rounds (the team's moderator guides for Round 1
+// and Round 2, FigJam User Testing page, sections 1777:2090 and 2116:7509).
+const CUBBY_FACTS=[['Method','Moderated usability test of the Figma prototype'],['Each session','15 minutes, thinking out loud, with a moderator and a note-taker'],
+  ['Tasks','7 in the app and 3 at the kiosk, capped at 2 minutes each'],['After each session','SUS and NPS questions']];
 
 const WORK=[
   // Liminal carries its whole case study, laid out to scan: every section of the page is here,
@@ -267,35 +271,48 @@ const WORK=[
               ['Status badge',[['cubby/brand/badge-ready.webp','Status badge: Ready',76],['cubby/brand/badge-checked.webp','Status badge: Checked today',132],['cubby/brand/badge-attention.webp','Status badge: Needs attention',140]]]],
             [['Item card',[['cubby/brand/item-card.webp','Item card: Sourdough loaf, Cubby 12, ready after 5 pm, with a Food chip',370]]],
               ['Bottom tab bar',[['cubby/brand/tabbar.webp','Bottom tab bar: Home, Explore, List, Messages and Profile, with Home active',382]]]]]]}]},
-      // (J, 2026-11-30: Round 1 testing on the first hi-fi, then the coded version for the second
-      // iteration, since Round 1 and Round 2 screens side by side made the changes look small. Each
-      // clip is the coded app (prototypes/cubby-app) doing a task from the team's Round 2 testing
-      // guide, with the deck's Round 1 and Round 2 result for that task where the deck has one.)
-      {nav:'Testing',parts:[
-        {kind:'text',eyebrow:'User Testing',title:'Round 1 testing, then a second hi-fi iteration',lead:'10 users tested.'},
+      // (J, 2026-12-01: "the user testing should be separate": Round 1 first, then the refined version
+      // and its test. So each round is a section of its own, laid out the same way: how we tested, with
+      // photos and that round's FigJam board, then what the round found. Round 2 ends with the result.)
+      {nav:'Round 1 Test',parts:[
+        {kind:'text',eyebrow:'User Testing',title:'Round 1 testing',lead:'10 users tested.'},
         // (J, 2026-12-01: "put what kind of testing we did in round 1 and round 2 and show them some
         // visuals". From the team's moderator guides for both rounds (FigJam User Testing page, sections
         // 1777:2090 and 2116:7509), their session boards (ROUND 1 1858:4016 and ROUND 2 2066:4264, 10
         // sessions each with an SUS and NPS sheet per participant) and the photos on the deck's User
-        // Testing slide (234:30). The boards are exported small, so no name in them reads.)
+        // Testing slide (234:30). The boards are exported small, so no name in them reads. Both photos
+        // are Round 1 sessions: they're on its board. Each board's two rows of five sessions are laid
+        // side by side in the -strip copy, so a round fits across the column; phones get the board.)
         {kind:'tested',sub:1,title:'How we tested',lead:'The same test in both rounds: Round 1 on the first hi-fi prototype, Round 2 on the second.',
-          facts:[['Method','Moderated usability test of the Figma prototype'],['Each session','15 minutes, thinking out loud, with a moderator and a note-taker'],
-            ['Tasks','7 in the app and 3 at the kiosk, capped at 2 minutes each'],['After each session','SUS and NPS questions']],
+          facts:CUBBY_FACTS,
           photos:[['cubby/testing/phone.webp','A participant trying the Cubby prototype on a phone at a kitchen counter'],['cubby/testing/laptop.webp','A participant trying the Cubby prototype on a laptop']],
-          boards:[['cubby/testing/round1.webp','The team’s FigJam notes from the 10 Round 1 sessions, a notes table and an SUS and NPS sheet for each participant, shown too small to read','Round 1, 10 sessions'],
-            ['cubby/testing/round2.webp','The team’s FigJam notes from the 10 Round 2 sessions, a notes table and an SUS and NPS sheet for each participant, shown too small to read','Round 2, 10 sessions']]},
+          boards:[['cubby/testing/round1-strip.webp','The team’s FigJam notes from the 10 Round 1 sessions, a notes table and an SUS and NPS sheet for each participant, shown too small to read','Round 1, 10 sessions','cubby/testing/round1.webp']]},
         {kind:'findings',sub:1,title:'First hi-fi iteration',lead:'Round 1 prototype, the version we tested.',
           items:[['Checkout felt confusing','Reserve, message and checkout used mismatched status labels, and people didn’t know why they had to message the seller.',['cubby/app/r1-basket.webp','Round 1 basket: a bag of apples marked Accepted, with Message and Checkout buttons side by side']],
             ['Posting was hidden','The community board’s add button sat inside the prompts, so people couldn’t tell where to post.',['cubby/app/r1-board.webp','Round 1 community board: this week’s prompt and the latest posts, with no button to add your own']],
-            ['Free and donated got mixed up','Free sales and donations blurred together, which caused confusion at kiosk drop-off.',['cubby/app/r1-list.webp','Round 1 List an item: photos, a name, then Free or Sell it chips halfway down the form']]]},
-        {kind:'recordings',sub:1,title:'Second hi-fi iteration',lead:'Round 2 prototype, after testing.',caption:'Each clip is the coded app doing that testing task.',
-          clips:[['find','Find something for sale near you',['8 of 10 found it easily','10 of 10 found it easily']],
-            ['review','Find a review',['2 of 10 found it easily','9 of 10 found it easily']],
-            ['checkout','Check out and get pickup instructions'],
-            ['report','Check an expiration date, then report a concern',null,['Expiration has a days-left chip','Allergens have their own row']],
-            ['list','List or donate an item',['3 of 10 mixed up Free and Sell','10 of 10 listed it easily']],
-            ['board','Explore community board and post a recipe',['4 of 10 posted easily','9 of 10 posted easily']]]},
-        {kind:'statcards',sub:1,title:'Validation',cols:2,stats:[['83 → 90.75','SUS score, Round 1 vs Round 2',1],['60 → 80','NPS score, Round 1 vs Round 2',1]]}]},
+            ['Free and donated got mixed up','Free sales and donations blurred together, which caused confusion at kiosk drop-off.',['cubby/app/r1-list.webp','Round 1 List an item: photos, a name, then Free or Sell it chips halfway down the form']]]}]},
+      // (J, 2026-12-01, later: Round 2 laid out like Round 1, without the recordings of the coded app: how
+      // we tested with photos from the Round 2 sessions, what the round found, then the result. The
+      // photos are P01 and P05 on the team's ROUND 2 board (neither shows a face; P01 is cropped below
+      // the TV). The three cards are the deck's Round 2 Insights (slide 94), each with the detail the
+      // team's Round 2 Insights board (FigJam 2252:6397) gives for it, beside the Round 2 screen.)
+      {nav:'Round 2 Test',parts:[
+        {kind:'text',eyebrow:'User Testing',title:'Round 2 testing',lead:'10 users tested.'},
+        {kind:'tested',sub:1,title:'How we tested',
+          facts:CUBBY_FACTS,
+          photos:[['cubby/testing/r2-couch.webp','A participant on a couch trying the Cubby prototype on a phone, seen from behind'],['cubby/testing/r2-table.webp','A participant trying the Cubby prototype on a phone lying on a table']],
+          boards:[['cubby/testing/round2-strip.webp','The team’s FigJam notes from the 10 Round 2 sessions, a notes table and an SUS and NPS sheet for each participant, shown too small to read','Round 2, 10 sessions','cubby/testing/round2.webp']]},
+        {kind:'findings',sub:1,title:'Second hi-fi iteration',lead:'Round 2 prototype, after testing.',
+          items:[['Checkout is clear when messaging the seller is not required','Participants correctly named the pickup code, Cubby, and steps.',['cubby/app/basket.webp','Round 2 basket: Blueberry muffins with a Check out button, and Chat to make an offer under it']],
+            ['The community board’s add action is easier to find','Most participants reached Add yours from the Home card or the board without searching, and one said it was easier than before.',['cubby/app/board.webp','Round 2 community board: this week’s prompt, Share your favorite fall recipe, with an Add yours button']],
+            ['Reviews are easy to reach from the listing preview, seller rating, seller name, or basket','Nine of ten found the review without difficulty.',['cubby/app/listing.webp','Round 2 listing for Blueberry muffins: Expires by Fri, Nov 6, and the seller row, whose rating opens the reviews']]]},
+        // The deck's Round 1 and Round 2 numbers for the tasks it measured, then SUS and NPS (slide 95).
+        {kind:'results',sub:1,title:'Validation',
+          rows:[['Find something for sale near you','8 of 10 found it easily','10 of 10 found it easily'],
+            ['Find a review','2 of 10 found it easily','9 of 10 found it easily'],
+            ['List or donate an item','3 of 10 mixed up Free and Sell','10 of 10 listed it easily'],
+            ['Explore community board and post a recipe','4 of 10 posted easily','9 of 10 posted easily']]},
+        {kind:'statcards',cols:2,stats:[['83 → 90.75','SUS score, Round 1 vs Round 2',1],['60 → 80','NPS score, Round 1 vs Round 2',1]]}]},
       {nav:'Impact',parts:[
         {kind:'statcards',cols:2,eyebrow:'Social Impact',title:'Our goal: a 10-Cubby pilot',lead:'10 neighborhoods, 1 Cubby each.',
           stats:[['about 15 t','of food saved a year (projected), about what an average UK community fridge saves in a year',1],['about 67 t','of CO₂ avoided a year (projected)',1]],
@@ -537,6 +554,10 @@ const stage=phones=>`<div class="scx-stage${phones.length>2?' scx-stage--3':''}"
   return `<figure class="scx-ph${good?' scx-ph--good':''}${L?(L.side==='left'?' scx-ph--lens-left':' scx-ph--lens'):''}"${L?` style="--mw:${L.mw}"`:''}><span class="scx-tag">${esc(p.tag)}</span><span class="scx-frame">${img(p.src,p.alt)}${p.rings.map(r=>ring(r,good)).join('')}${lens}</span><figcaption class="scx-label">${esc(p.label)}</figcaption></figure>`;
 }).join('')}</div>`;
 
+// A testing round's sessions board with its caption; an optional fourth value is the version phones get
+// (Cubby's boards: one row of ten sessions across the column, the board's own two rows on a phone).
+const boardHTML=([src,alt,cap,narrow],i)=>`<figure class="ice room-unit" style="--d:${i}">${narrow?`<picture><source media="(max-width:760px)" srcset="${IMG}${narrow}">${img(src,alt)}</picture>`:img(src,alt)}<figcaption>${esc(cap)}</figcaption></figure>`;
+
 // One section of a case study, by kind.
 const SECTION={
   text:s=>`${s.note?`<div class="work-note ice">${s.note.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`:''}${head(s)}${(s.body||[]).map(t=>`<p>${esc(t)}</p>`).join('')}${s.list?list(s.list):''}`,
@@ -739,7 +760,8 @@ const SECTION={
   // Findings, each beside the screen where it happened (Cubby's Round 1 testing).
   findings:s=>`${head(s)}<ol class="work-findings">${s.items.map(([name,text,shot],i)=>`<li class="work-card ice room-unit" style="--d:${i%3}">${img(shot[0],shot[1],'work-findings__shot')}<p class="work-num">${num(i)}</p><h4>${esc(name)}</h4><p>${esc(text)}</p></li>`).join('')}</ol>`,
   // Recordings of the coded Cubby app (assets/video/cubby-app), a testing task each, with the deck's
-  // Round 1 and Round 2 result for it. workRoom plays each one, muted and looping, while it's on screen.
+  // Round 1 and Round 2 result for it when given. workRoom plays each one, muted and looping, while
+  // it's on screen. (Unused since 2026-12-01: J took them out of Cubby's Round 2.)
   recordings:s=>`${head(s)}<ul class="work-recs">${s.clips.map(([id,name,nums,changed],i)=>`<li class="room-unit" style="--d:${i%3}">
     <div class="work-recs__phone ice"><video data-rec muted loop playsinline preload="none" poster="${IMG}cubby/app/rec-${id}.webp" aria-label="${esc(name)}: a recording of the coded app"><source src="${ROOT}assets/video/cubby-app/${id}.mp4" type="video/mp4"></video></div>
     <h4>${esc(name)}</h4>${nums?`<p class="work-recs__num"><span>Round 1</span>${esc(nums[0])}</p><p class="work-recs__num is-after"><span>Round 2</span>${esc(nums[1])}</p>`:''}${changed?`<ul class="work-recs__changed">${changed.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</li>`).join('')}</ul>${s.caption?`<p class="work-caption">${esc(s.caption)}</p>`:''}`,
@@ -755,7 +777,10 @@ const SECTION={
   tested:s=>`${head(s)}<div class="work-tested">
     <dl class="work-tested__facts ice room-unit">${s.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
     ${s.photos.map(([src,alt],i)=>`<figure class="ice room-unit" style="--d:${i+1}">${img(src,alt)}</figure>`).join('')}</div>
-    ${s.boards?`<div class="work-tested__boards">${s.boards.map(([src,alt,cap],i)=>`<figure class="ice room-unit" style="--d:${i}">${img(src,alt)}<figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>`:''}`,
+    ${s.boards?`<div class="work-tested__boards">${s.boards.map((b,i)=>boardHTML(b,i)).join('')}</div>`:''}`,
+  // Results by task (Cubby's Validation): each task with its Round 1 and Round 2 result, in cards.
+  results:s=>`${head(s)}<ul class="work-results">${s.rows.map(([name,a,b],i)=>`<li class="work-card ice room-unit" style="--d:${i%2}"><h4>${esc(name)}</h4>
+      <p class="work-recs__num"><span>Round 1</span>${esc(a)}</p><p class="work-recs__num is-after"><span>Round 2</span>${esc(b)}</p></li>`).join('')}</ul>`,
   // Something J will add (a visible placeholder).
   todo:s=>`${head(s)}<div class="work-todo${s.video?' work-todo--video':''} room-unit"><p class="work-todo__label">TODO</p><p>${esc(s.text)}</p></div>`,
   // A flow on one device (J, 2026-11-28): the screen shows each step in turn with the steps listed

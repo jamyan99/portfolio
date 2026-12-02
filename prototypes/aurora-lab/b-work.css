@@ -753,6 +753,13 @@ button.work-player__step {cursor:pointer;transition:background var(--mo-fast) va
 .work-tested__boards figure {margin:0;padding:8px;border-radius:18px;}
 .work-tested__boards img {display:block;width:100%;height:auto;border-radius:12px;background:#fff;}
 .work-tested__boards figcaption {margin-top:10px;color:var(--muted);font:550 13px/1.4 var(--body);text-align:center;}
+/* Each round on its own (J, 2026-12-01): its board shows all ten sessions in a row across the column.
+   Round 2 ends with each task's two results, then the SUS and NPS cards. */
+.work-tested__boards figure:only-child {grid-column:1 / -1;}
+.work-tested__boards picture {display:block;}
+.work-results {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 0;padding:0;list-style:none;}
+.work-results h4 {margin-bottom:12px;}
+.work-section .work-part--results + .work-part--statcards {margin-top:12px;}   /* (beats the phone gap too) */
 /* The final deliverables get more room between their parts (J, 2026-12-01: "too cluttered"); the
    heading stays with the first one and the posters stay together. */
 .work-section--roomy .work-part + .work-part {margin-top:150px;}
@@ -763,6 +770,7 @@ button.work-player__step {cursor:pointer;transition:background var(--mo-fast) va
   .work-tested__facts {grid-column:1 / -1;}
   .work-tested figure img {aspect-ratio:3/4;height:auto;}
   .work-tested__boards {grid-template-columns:minmax(0,1fr);}
+  .work-results {grid-template-columns:minmax(0,1fr);}
   .work-section--roomy .work-part + .work-part {margin-top:90px;}
   .work-section--roomy .work-part--text + .work-part {margin-top:28px;}
   .work-section--roomy .work-part--pictures + .work-part--pictures {margin-top:12px;}

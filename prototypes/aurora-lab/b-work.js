@@ -9,7 +9,7 @@
 import { paintCrawler } from '../crawler/crawler.js';
 import { SIM_HTML, initSim } from './b-sim.js';
 
-const ROOT='../../';
+const ROOT=new URL('../../',import.meta.url).href; // the site root, from this file (the lake is index.html)
 const IMG=ROOT+'assets/img/';
 const arrow='<svg class="room-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
 

@@ -1,15 +1,18 @@
 // The dashboard's "Try the logic" simulator, copied from projects/vibe-coding.html so it runs
 // right in the lake's dashboard room: the page's markup (its .sim block and caption) and its logic
 // (the script between the "the simulator" and "iteration comparison" comments), unchanged except
-// for the image paths, which sit two folders deeper here. States, guard rules, overlays and
-// messages must stay exactly the page's; only presentation may differ (b-work.css styles it for
-// the room). Keep the two in step: change the page, then copy both parts again.
+// for the image paths, which start from SIM_IMG here (the site's assets/img, found from this file,
+// so they work on the home page at the root too). States, guard rules, overlays and messages must
+// stay exactly the page's; only presentation may differ (b-work.css styles it for the room). Keep
+// the two in step: change the page, then copy both parts again.
+
+const SIM_IMG = new URL('../../assets/img/', import.meta.url).href;
 
 export const SIM_HTML = `<div class="sim">
   <div>
     <div class="cluster" id="cluster">
       <div class="cluster__screen" id="cluster-screen">
-        <img id="cluster-img" src="../../assets/img/framer/FA93dZWX2qzBLxaxiBtOEZEhS4-1024.webp" alt="" width="817" height="831">
+        <img id="cluster-img" src="${SIM_IMG}framer/FA93dZWX2qzBLxaxiBtOEZEhS4-1024.webp" alt="" width="817" height="831">
       </div>
     </div>
 
@@ -85,14 +88,14 @@ export function initSim() {
   /* ----------------------------------------------------------- the simulator
      States, transitions, guards and overlays all come from the case study's
      own text; nothing here is invented. */
-  var CDN = "../../assets/img/framer/";
+  var CDN = SIM_IMG + "framer/";
   function framer(id) { return CDN + id + "-1024.webp"; }
   var SHOT = {
     home: framer("FA93dZWX2qzBLxaxiBtOEZEhS4"),
     navigation: framer("v7w46X3zvLmSbXIkf7olDMDJ9ZI"),
     media: framer("0xyovrNo0JXYCMg7gqkwvpLJkxw"),
     vehicle: framer("YsxhpexWaHX4O6D4DRppW5bKik"),
-    settings: "../../assets/img/vibe-coding/screens/settings.png",
+    settings: SIM_IMG + "vibe-coding/screens/settings.png",
     locked: framer("Ax1azBDK0017Gsw5LHANDDfM7w"),
     lowfuel: framer("bmkRzhiyMa233e0QFomXPp6yCkw"),
     call: framer("Ch4MS7jPQoCOVy160kMcF7n6LHQ")

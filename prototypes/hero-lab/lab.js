@@ -15,8 +15,10 @@ export const CONCEPTS = [
 ];
 
 export const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-export const ASSETS = '../../assets/';
-export const PROJECTS = '../../projects/';
+// Absolute, from this file's own place, so pages anywhere can use them: the lake is the site's
+// home page (index.html at the root) since 2026-12-01.
+export const ASSETS = new URL('../../assets/', import.meta.url).href;
+export const PROJECTS = new URL('../../projects/', import.meta.url).href;
 
 // The homepage's copy (the intro cut to one sentence, as J asked on 2026-11-24, from the same facts:
 // UX / product designer, graduating June 2027, new-grad roles, open to relocating). The headline is
@@ -31,8 +33,8 @@ export function mountHeroCopy({ onDark = false } = {}) {
     <p class="todo">Headline: J to write</p>
     <p class="intro">I’m a UX / product designer graduating in June 2027, looking for new-grad roles and open to relocating.</p>
     <div class="actions">
-      <a class="pill" href="../../index.html#projects">See case studies →</a>
-      <a class="pill pill--ghost" href="../../Jamiyan_Batnyam_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+      <a class="pill" href="${new URL('../../index.html#projects', import.meta.url).href}">See case studies →</a>
+      <a class="pill pill--ghost" href="${new URL('../../Jamiyan_Batnyam_Resume.pdf', import.meta.url).href}" target="_blank" rel="noopener">Résumé ↗</a>
     </div>`;
   document.body.append(el);
   return el;

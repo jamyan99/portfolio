@@ -6,7 +6,7 @@
 // way J asked on 2026-11-23: the journey one beat per year; Experience; basketball kept to its
 // story; music on a cassette deck and movies on a VHS shelf. Whatever J hasn't sent yet (photos,
 // stories, songs, movies) waits in a TODO box.
-const ROOT='../../';
+const ROOT=new URL('../../',import.meta.url).href; // the site root, from this file (the lake is index.html)
 const ROUTE='#/about';
 const arrow='<svg class="room-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
 const next='<svg class="room-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';

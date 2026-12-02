@@ -12,7 +12,7 @@
 // leaving stops its frames, physics and input, and coming back finds everything where it was.
 import { mountCrawler } from '../crawler/crawler.js';
 
-const ROOT = '../../';
+const ROOT = new URL('../../', import.meta.url).href; // the site root, from this file (the lake is index.html)
 const SCENE = '../hero-lab/7-character.js?v=lake2';
 // What the scene will ask for, fetched quietly while the visitor is still on the lake.
 const WARM = ['studio.glb?v=10', 'character.glb?v=8', 'ball.glb?v=9', 'character-events.json?v=8'];

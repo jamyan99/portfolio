@@ -40,7 +40,9 @@ export const WORK = [
 ];
 // The court lives on the Playground page ("Room to explore." is that page's existing heading).
 export const PLAYGROUND = { title: 'Playground', sub: 'Room to explore.', href: '../../playground.html' };
-export const workHref = (w) => (w.href.startsWith('http') || w.href.startsWith('../') ? w.href : PROJECTS + w.href);
+// ('../' paths are from this folder; resolving them here keeps them right on pages elsewhere,
+// like the home page, which is the lake at the site's root.)
+export const workHref = (w) => (w.href.startsWith('http') ? w.href : w.href.startsWith('../') ? new URL(w.href, import.meta.url).href : PROJECTS + w.href);
 
 // ---------- GLSL ----------
 // Directions are world-space with +Y up; the curtains hang in front of the viewer (−Z),
@@ -261,8 +263,9 @@ export function mountPage(hint) {
   after.innerHTML = `<p>Scrolling turns the night into morning, then the site’s existing sections continue here, unchanged.</p>`;
   document.body.append(after);
 
-  // Earlier versions kept for comparison aren't in CONCEPTS; they keep their own title.
-  const here = location.pathname.split('/').pop();
+  // Earlier versions kept for comparison aren't in CONCEPTS; they keep their own title. A page
+  // living elsewhere names its concept on <html data-concept> (the lake is the site's index.html).
+  const here = document.documentElement.dataset.concept || location.pathname.split('/').pop();
   const found = CONCEPTS.findIndex((c) => c.file === here);
   const i = Math.max(0, found);
   const prev = CONCEPTS[(i + CONCEPTS.length - 1) % CONCEPTS.length];
@@ -272,10 +275,10 @@ export function mountPage(hint) {
   bar.className = 'labbar';
   bar.setAttribute('aria-label', 'Aurora lab');
   bar.innerHTML = `
-    <a href="index.html">All concepts</a>
-    <a href="${prev.file}" aria-label="Previous concept">←</a>
+    <a href="${new URL('index.html', import.meta.url).href}">All concepts</a>
+    <a href="${new URL(prev.file, import.meta.url).href}" aria-label="Previous concept">←</a>
     <span>${name}</span>
-    <a href="${next.file}" aria-label="Next concept">→</a>
+    <a href="${new URL(next.file, import.meta.url).href}" aria-label="Next concept">→</a>
     ${hint ? `<span class="hint">${hint}</span>` : ''}`;
   document.body.append(bar);
   if (found >= 0) document.title = `${CONCEPTS[i].name} (Aurora lab)`;

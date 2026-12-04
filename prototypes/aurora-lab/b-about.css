@@ -5,10 +5,12 @@
 .lake-about {position:absolute;z-index:12;left:clamp(16px,5vw,72px);top:16px;display:flex;flex-direction:column;align-items:center;gap:8px;
   color:#F3F2EE;text-decoration:none;transform:rotate(-5deg);transition:transform var(--mo-mid) var(--mo-ease),scale var(--mo-fast) var(--mo-ease),opacity var(--mo-mid) var(--mo-ease);}
 /* (sized by the screen's height, so it stays clear of the copy below it: J asked for it larger on
-   2026-11-23, when it was 60px wide, and again on 2026-12-04, "hard to see" at up to 100px. Now 76px
-   at 600px tall as before, 96px at 720, 126px at 900 and 136px from 960 up. Phones keep 56px: there
-   it sits just above the name.) */
-.lake-about__photo {position:relative;display:block;width:clamp(76px,calc(16.67vh - 24px),136px);aspect-ratio:4/5;padding:5px;border-radius:14px;background:rgba(190,220,245,.16);
+   2026-11-23, when it was 60px wide, and twice on 2026-12-04, first "hard to see" at up to 100px, then
+   "I want this one to be larger" at 101px on a window about 750px tall. Filling the room above the
+   eyebrow (125px there, 184px from 900 tall) was "not that big", and halfway (114px there) was still
+   "a bit" much, so: 101px at 720 tall, 108px at 750, 114px at 780, 140px at 900 and 146px from 930
+   up. Short windows (600px tall) keep 76px. Phones keep 56px: there it sits just above the name.) */
+.lake-about__photo {position:relative;display:block;width:clamp(76px,calc(21.3vh - 52px),146px);aspect-ratio:4/5;padding:5px;border-radius:14px;background:rgba(190,220,245,.16);
   box-shadow:inset 0 0 0 1px rgba(220,240,255,.32),0 10px 24px rgba(2,6,14,.45);backdrop-filter:blur(6px);}
 .lake-about__photo img {display:block;width:100%;height:100%;border-radius:10px;object-fit:cover;object-position:50% 30%;}
 .lake-about__photo::before {content:"";position:absolute;z-index:1;left:5px;right:12px;top:-4px;height:8px;border-radius:8px 10px 4px 4px;

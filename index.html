@@ -8,11 +8,11 @@
      files from there), and prototypes/aurora-lab/b-frozen-lake.html now sends old links here.
      The test site's build adds noindex to every page of its copy. -->
 <title>Jamiyan Batnyam — UX / Product Designer, SCAD 2027</title>
-<meta name="description" content="Jamiyan Batnyam is a UX and product designer finishing a B.F.A. in UX Design at SCAD in June 2027, looking for new-grad product design roles. Case studies: a wellness app tested with users, an embedded motorcycle dashboard prototyped in code with AI, and educational screen time for kids.">
+<meta name="description" content="Jamiyan Batnyam is a UX and product designer finishing a B.F.A. in UX Design at SCAD in June 2027, looking for new-grad product design roles. Case studies: a community-sharing app and locker system, a SoundCloud UX research study, an embedded motorcycle dashboard prototyped in code with AI, and a wellness app tested with users.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jamiyan Batnyam">
 <meta property="og:title" content="Jamiyan Batnyam — UX / Product Designer, SCAD 2027">
-<meta property="og:description" content="Jamiyan Batnyam is a UX and product designer finishing a B.F.A. in UX Design at SCAD in June 2027, looking for new-grad product design roles. Case studies: a wellness app tested with users, an embedded motorcycle dashboard prototyped in code with AI, and educational screen time for kids.">
+<meta property="og:description" content="Jamiyan Batnyam is a UX and product designer finishing a B.F.A. in UX Design at SCAD in June 2027, looking for new-grad product design roles. Case studies: a community-sharing app and locker system, a SoundCloud UX research study, an embedded motorcycle dashboard prototyped in code with AI, and a wellness app tested with users.">
 <meta property="og:url" content="https://jamiyanbatnyam.com/">
 <link rel="canonical" href="https://jamiyanbatnyam.com/">
 <meta property="og:image" content="https://jamiyanbatnyam.com/assets/img/og/home.jpg">
@@ -34,9 +34,10 @@
 <script>
   // Links to the old home page's sections (index.html#projects, #contact, #home) land in their
   // rooms, or on the lake. Room routes such as #/work/cubby are the lake's own. "index.html" is
-  // dropped too, so the address bar shows just the domain.
+  // dropped too, so the address bar shows just the domain. (#projects opens the first project:
+  // Cubby since 2026-12-03, when the newest work moved to the front.)
   (function () {
-    var rooms = { '#projects': '#/work/liminal', '#contact': '#/about' };
+    var rooms = { '#projects': '#/work/cubby', '#contact': '#/about' };
     var h = location.hash, p = location.pathname.replace(/index\.html$/, '');
     if (h && h.indexOf('#/') !== 0) h = rooms[h] || '';
     if (p !== location.pathname || h !== location.hash) history.replaceState(null, '', p + location.search + h);
@@ -107,6 +108,25 @@
      rooms' text stays selectable. */
   .aurora-hero .hero-copy, .aurora-hero .hero-copy > * { pointer-events: none; }
   :is(.aurora-hero, .labbar, .tag) { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  /* The Résumé button under the role (J, 2026-12-03): the one thing in the copy that takes a click.
+     Smaller than the shared pill, and lit on hover, since the flame stands in for the cursor here. */
+  .aurora-hero .hero-copy .actions { margin-top: 22px; }
+  .aurora-hero .hero-copy .actions .pill {
+    pointer-events: auto; padding: 10px 17px; font-size: 14px; color: #F3F2EE;
+    box-shadow: inset 0 0 0 1.5px rgba(243, 242, 238, .42);
+    transition: background-color var(--mo-fast) var(--mo-ease), box-shadow var(--mo-fast) var(--mo-ease);
+  }
+  .aurora-hero .hero-copy .actions .pill:hover { background: rgba(243, 242, 238, .12); box-shadow: inset 0 0 0 1.5px rgba(243, 242, 238, .7); }
+  .aurora-hero .hero-copy .actions .pill:focus-visible { outline: 2px solid #FFD7BF; outline-offset: 3px; }
+  /* (on phones it sits beside the role instead, so the copy is no taller than before and the boxes'
+     rows keep their room: under the role it closed the rows up until a two-line name touched the box
+     above it on a 375×667 phone) */
+  @media (max-width: 760px) {
+    .aurora-hero .hero-copy { display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; }
+    .aurora-hero .hero-copy > :is(.eyebrow, .name) { flex-basis: 100%; }
+    .aurora-hero .hero-copy .actions { margin-top: 14px; }
+    .aurora-hero .hero-copy .actions .pill { padding: 6px 13px; font-size: 13px; }
+  }
 </style>
 </head>
 <body>
@@ -142,7 +162,11 @@ document.querySelector('.aurora-after').remove(); // (one screen: nothing to scr
 copy.querySelector('.eyebrow').textContent = 'B.F.A. UX Design, SCAD';
 copy.querySelector('.name').textContent = 'Jamiyan Batnyam';
 copy.querySelector('.intro').textContent = 'UX/Product Designer';
-copy.querySelectorAll('.todo, .actions').forEach((el) => el.remove());
+copy.querySelectorAll('.todo').forEach((el) => el.remove());
+// The résumé one click from the lake (J, 2026-12-03, after Figma's early-career panels: a reviewer
+// gives the site 10 to 30 seconds): the old Résumé button comes back on its own. See case studies
+// stays out, as the projects are on the lake.
+copy.querySelector('.actions .pill:not(.pill--ghost)')?.remove();
 [...copy.childNodes].forEach((n) => { if (n.nodeType === Node.COMMENT_NODE) n.remove(); });
 // The lab tools are J's: they show locally (or with ?lab). People trying the page get a one-line
 // hint. (?public previews that locally.)
@@ -809,6 +833,8 @@ CARDS.forEach((c) => {
   c.link = a;
   underNav.append(a);
 });
+// Tabbing goes through the projects in the grid's order (newest first, 2026-12-03), then the rest.
+['liminal', 'hmi', 'soundcloud', 'cubby'].forEach((id) => { const c = CARDS.find((k) => k.key === id); if (c) underNav.prepend(c.link); });
 
 // The boxes' grid on a wide screen (see boxGrid): on a screen too small for it, it returns null
 // and the boxes take fixed places instead.
@@ -863,11 +889,14 @@ function boxGrid() {
   const sw = STACK * bw, sh = sw / OTHER_ASPECT, gridW = 2 * bw + gapX, gridH = 2 * (bh + label) + gapY;
   const gridL = left + Math.max(0, (right - inset - sw - beside - left - gridW) / 2);
   const y0 = top + Math.max(0, (avail - gridH) / 2), out = [];
-  // Liminal, SoundCloud over Cubby, the dashboard (the rooms' dock order), each tilted a touch.
-  [0, 6, 7, 2].forEach((i, k) => {
+  // Cubby, SoundCloud over the dashboard, Liminal (the rooms' dock order), each tilted a touch. (J,
+  // 2026-12-03: the newest work first, as the first project reads as "this is me". It was Liminal,
+  // SoundCloud over Cubby, the dashboard.)
+  const order = [7, 6, 2, 0];
+  order.forEach((i, k) => {
     out[i] = [(gridL + (k % 2) * (bw + gapX) + bw / 2) / W, (y0 + Math.floor(k / 2) * (bh + label + gapY) + label + bh / 2) / H, bw / H, [-0.05, 0.04, -0.03, 0.04][k]];
   });
-  const lowMid = out[7][1] * H;
+  const lowMid = out[order[2]][1] * H;
   out[1] = [(right - inset - sw / 2) / W, lowMid / H, sh / H, 0.02];
   out[5] = [(right - crawlerW / 2) / W, crawlerY / H, crawlerW / (2 * H), -0.06];
   // The basketball between the crawler and the stack (J, 2026-11-27), with its name: halfway down
@@ -893,16 +922,17 @@ function layout() {
   const pr = detailScale;
   u.uView.value.set(W, H);
   // [x, y (fractions of the screen), size (fraction of the height; a box's width on phones), angle].
-  // Boxes: Liminal, SoundCloud over Cubby, the dashboard (the rooms' dock order), each tilted a touch
-  // as if frozen where it fell; below them the other projects' stack, the basketball and the crawler.
+  // Boxes: Cubby, SoundCloud over the dashboard, Liminal (the rooms' dock order, newest first since
+  // 2026-12-03), each tilted a touch as if frozen where it fell; below them the other projects'
+  // stack, the basketball and the crawler.
   // (On phones: two rows of boxes, then the stack beside the crawler, and the basketball under them.
   // The stack is as wide as a box; its size is its height, so it's worked out here.)
   const grid = objectSet === 'boxes' && !narrow ? boxGrid() : null;
   const phoneStack = (0.36 * W) / OTHER_ASPECT / H;
   const spots = objectSet === 'boxes'
     ? narrow
-      ? [[0.29, 0.385, 0.36, -0.04], [0.29, 0.735, phoneStack, 0.02], [0.71, 0.565, 0.36, -0.03], PUT_AWAY, [0.62, 0.875, 0.035, 0], [0.71, 0.735, 0.09, -0.03], [0.71, 0.385, 0.36, 0.04], [0.29, 0.565, 0.36, 0.03]]
-      : grid || [[0.62, 0.36, 0.24, -0.05], [0.72, 0.84, 0.12, 0.02], [0.84, 0.62, 0.24, 0.04], PUT_AWAY, [0.52, 0.86, 0.045, 0], [0.9, 0.87, 0.08, -0.06], [0.84, 0.36, 0.24, 0.04], [0.62, 0.62, 0.24, -0.03]]
+      ? [[0.71, 0.565, 0.36, -0.03], [0.29, 0.735, phoneStack, 0.02], [0.29, 0.565, 0.36, 0.03], PUT_AWAY, [0.62, 0.875, 0.035, 0], [0.71, 0.735, 0.09, -0.03], [0.71, 0.385, 0.36, 0.04], [0.29, 0.385, 0.36, -0.04]]
+      : grid || [[0.84, 0.62, 0.24, 0.04], [0.72, 0.84, 0.12, 0.02], [0.62, 0.62, 0.24, -0.03], PUT_AWAY, [0.52, 0.86, 0.045, 0], [0.9, 0.87, 0.08, -0.06], [0.84, 0.36, 0.24, 0.04], [0.62, 0.36, 0.24, -0.05]]
     : narrow
       ? [[0.27, 0.57, 0.24, -0.1], [0.73, 0.55, 0.24, 0.1], [0.3, 0.82, 0.14, 0.3], [0.72, 0.82, 0.3, -0.06], [0.52, 0.69, 0.035, 0], [0.55, 0.915, 0.09, 0.05], [0.74, 0.36, 0.13, -0.08], [0.32, 0.36, 0.12, 0]]
       : [[0.53, 0.36, 0.34, -0.1], [0.86, 0.3, 0.34, 0.12], [0.63, 0.7, 0.27, 0.35], [0.84, 0.73, 0.38, -0.08], [0.43, 0.8, 0.045, 0], [0.69, 0.27, 0.125, -0.12], [0.736, 0.458, 0.21, 0.1], [0.455, 0.62, 0.14, 0]];

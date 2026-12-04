@@ -36,6 +36,20 @@ html[data-room="east"] .work-room__field {transform:none;}
 .work-meta {display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 24px;margin:28px 0 0;padding-top:22px;border-top:1px solid var(--tile-line);}
 .work-meta dt,.work-stats dd,.work-score dt {color:var(--muted);font:600 10px/1.5 var(--body);letter-spacing:.1em;text-transform:uppercase;}
 .work-meta dd {margin:5px 0 0;font:550 14.5px/1.45 var(--body);}
+/* The 30-second top (J, 2026-12-03): the problem, who it's for, my role and the result, two by two
+   on one tile under the opening (one column on phones), the result's dot in the warm accent. */
+.work-glance {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:40px 0 0;border-radius:18px;}
+.work-glance > div {padding:20px 24px 22px;}
+.work-glance > div:nth-child(n+3) {border-top:1px solid rgba(210,235,255,.14);}
+.work-glance > div:nth-child(2n) {border-left:1px solid rgba(210,235,255,.14);}
+.work-glance dt.work-tag {margin-bottom:10px !important;}
+.work-glance dd {margin:0;color:#D6DEE8;font:450 15px/1.6 var(--body);}
+@media (max-width:760px) {
+  .work-glance {grid-template-columns:minmax(0,1fr);margin-top:28px;}
+  .work-glance > div {padding:16px 18px 18px;}
+  .work-glance > div + div {border-top:1px solid rgba(210,235,255,.14);}
+  .work-glance > div:nth-child(2n) {border-left:0;}
+}
 
 /* Sections. */
 .work-section {margin-top:96px;}
@@ -168,7 +182,9 @@ html[data-room="east"] .work-room__field {transform:none;}
 .work-results {width:100%;border-collapse:collapse;font:450 15px/1.4 var(--body);}
 .work-results th,.work-results td {padding:15px 4px;border-bottom:1px solid rgba(210,235,255,.12);text-align:center;vertical-align:middle;}
 .work-results td {width:48px;}
-.work-results thead th {padding:18px 4px 10px;color:var(--muted);font:600 10.5px/1.3 var(--body);letter-spacing:.1em;text-transform:uppercase;}
+/* (no visible column headings: J, 2026-12-03, "remove the 12345 no trouble". Screen readers still get
+   "Participant 1" and "No trouble" for each column.) */
+.work-results thead th {padding:0;border:0;}
 .work-results thead th:first-child,.work-results tbody th {text-align:left;}
 .work-results tbody th {padding-right:18px;color:var(--ink);font-weight:550;}
 .work-results .work-results__n {width:104px;padding-left:12px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
@@ -280,7 +296,6 @@ html[data-room="east"] .work-room__field {transform:none;}
   .work-tasks__score span {font-size:14.5px;}
   .work-results {font-size:13px;}
   .work-results th,.work-results td {width:auto;padding:11px 2px;}
-  .work-results thead th {padding:14px 2px 8px;}
   .work-results tbody th {padding-right:8px;}
   .work-results .work-results__n {width:auto;padding-left:6px;}
   .work-results .work-dot {width:14px;height:14px;}
@@ -556,6 +571,27 @@ html {view-transition-name:none;}
 .work-sitemap small {display:block;color:var(--muted);font:500 10.5px/1.3 var(--body);}
 .work-sitemap__note {margin-top:16px !important;padding-top:12px;border-top:1px solid rgba(210,235,255,.16);color:var(--muted);font:450 12.5px/1.65 var(--body);}
 .work-sitemap__note b {color:var(--ink);}
+/* Personas and sitemaps back in Cubby's room (J, 2026-12-02): each persona's concerns beside its needs,
+   the thought at each stage of the journey (the stage cards line up row by row on wide screens), and
+   the finished sitemaps behind a button each, the kiosk's with the deck's screen and step key. */
+.work-concerns {display:grid;gap:6px;margin-top:22px;}
+.work-concerns > div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.work-concerns__c,.work-concerns__n {padding:9px 12px;border-radius:10px;color:var(--ink);font:450 13.5px/1.45 var(--body);}
+.work-concerns__c {border-left:3px solid #FF8E7E;background:rgba(255,142,126,.12);}
+.work-concerns__n {border-left:3px solid #B9DE55;background:rgba(185,222,85,.1);}
+.work-concerns__n span {display:block;}
+.work-concerns__n span + span {margin-top:4px;}
+.work-journey__thought {color:var(--muted);font:italic 450 12px/1.45 var(--body);}
+@media (min-width:761px) {
+  .work-journey li {display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:7px;align-content:start;}
+  .work-journey__feel {justify-self:start;}
+}
+.work-maps__tabs {margin-bottom:12px;}   /* (centered over the map, like the hub's view buttons) */
+.work-sitemap__legend {display:flex;justify-content:flex-end;gap:14px;margin:0 0 4px !important;color:var(--muted);font:500 12px/1.3 var(--body);}
+.work-sitemap__legend span {display:inline-flex;align-items:center;gap:6px;}
+.work-sitemap__legend span::before {content:"";width:12px;height:12px;border-radius:3px;}
+.work-sitemap__legend .is-screen::before {background:rgba(8,14,26,.45);}
+.work-sitemap__legend .is-step::before {box-shadow:inset 0 0 0 1px rgba(210,235,255,.3);}
 .work-points {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px;padding:0;list-style:none;}
 .work-points li {padding:4px 0 4px 14px;border-left:2px solid var(--warm);color:var(--muted);font:450 13.5px/1.5 var(--body);}
 .work-points b {display:block;margin-bottom:3px;color:var(--ink);font:600 14.5px/1.3 var(--body);}
@@ -737,6 +773,7 @@ button.work-player__step {cursor:pointer;transition:background var(--mo-fast) va
   .work-reel--phone .work-reel__frame {width:min(100%,calc((100svh - 134px) * 402 / 874 + 14px));}
   .work-reel__chapters {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px;}
   .work-reel__chapters button {gap:9px;min-height:44px;padding:0 12px;font-size:13.5px;}
+  .work-reel__chapters button:last-child:nth-child(odd) {grid-column:1 / -1;}   /* (an odd last flow, like Liminal's fifth, takes the row) */
   .work-pictures--poster {grid-template-columns:minmax(0,1fr);}   /* (side by side they'd be 165px wide) */
   .work-turn__tabs button {padding:0 9px;font-size:12px;}         /* (all five views on one row) */
 }
@@ -757,8 +794,9 @@ button.work-player__step {cursor:pointer;transition:background var(--mo-fast) va
    Round 2 ends with each task's two results, then the SUS and NPS cards. */
 .work-tested__boards figure:only-child {grid-column:1 / -1;}
 .work-tested__boards picture {display:block;}
-.work-results {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 0;padding:0;list-style:none;}
-.work-results h4 {margin-bottom:12px;}
+/* (ul only: Liminal's task tables share the class, and the grid split them in two) */
+ul.work-results {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 0;padding:0;list-style:none;}
+ul.work-results h4 {margin-bottom:12px;}
 .work-section .work-part--results + .work-part--statcards {margin-top:12px;}   /* (beats the phone gap too) */
 /* The final deliverables get more room between their parts (J, 2026-12-01: "too cluttered"); the
    heading stays with the first one and the posters stay together. */
@@ -770,7 +808,7 @@ button.work-player__step {cursor:pointer;transition:background var(--mo-fast) va
   .work-tested__facts {grid-column:1 / -1;}
   .work-tested figure img {aspect-ratio:3/4;height:auto;}
   .work-tested__boards {grid-template-columns:minmax(0,1fr);}
-  .work-results {grid-template-columns:minmax(0,1fr);}
+  ul.work-results {grid-template-columns:minmax(0,1fr);}
   .work-section--roomy .work-part + .work-part {margin-top:90px;}
   .work-section--roomy .work-part--text + .work-part {margin-top:28px;}
   .work-section--roomy .work-part--pictures + .work-part--pictures {margin-top:12px;}

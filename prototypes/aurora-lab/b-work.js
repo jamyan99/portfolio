@@ -39,6 +39,13 @@ const WORK=[
     kicker:'Student Team Project',title:'Liminal',tagline:'your space to breathe, reflect, and grow',
     hero:['liminal/mockup-trio.jpg','Three lavender phones on a pastel set, showing the Sublab, Home and Journal screens'],
     meta:[['Year','2025'],['Duration','10 Weeks'],['Team','3 people'],['My Roles','UI Design, UX Research, Visual Design']],
+    // The 30-second top (J approved 2026-12-03, after Figma's early-career panels: a reviewer gives a
+    // project about 30 seconds). Each line is taken from this room's own copy (Problem Space, Overview,
+    // My contribution, Round 2 and Reflection); the four main rooms have one, shown under the opening.
+    glance:[['Problem','Many young adults want real connection, but anxiety and depression make reaching out feel impossible.'],
+      ['Who it’s for','People with anxiety and depression who feel stuck, caught in overthinking and pulling away from others.'],
+      ['My role','A team of 3 did the research, wireframes and both rounds of testing together. The final redesign is mine.'],
+      ['Result','Creating a track was the hardest task in both rounds, so the final onboarding teaches SubLab step by step.']],
     sections:[
       {nav:'Overview',kind:'overview',title:'Overview',
         lead:'Liminal is a wellness app for people with anxiety and depression who feel stuck, caught in overthinking and pulling away from others.',
@@ -102,7 +109,20 @@ const WORK=[
         icons:['Icons','Navigation, and the mood scale used for check-ins',
           [['liminal/nav-home.png','Home'],['liminal/nav-sublab.png','SubLab'],['liminal/nav-meditation.png','Meditate'],['liminal/nav-journal.png','Journal'],['liminal/nav-library.png','Library'],['liminal/nav-community.png','Community'],['liminal/nav-profile.png','Profile']],
           [['liminal/mood-1-very-low.png','Mood: very low'],['liminal/mood-2-low.png','Mood: low'],['liminal/mood-3-neutral.png','Mood: neutral'],['liminal/mood-4-good.png','Mood: good'],['liminal/mood-5-great.png','Mood: great']]]},
-      {nav:'Final Delivery',kind:'flows',eyebrow:'Final Delivery',title:'Introducing Liminal',dir:'liminal/screens/',
+      // (J, 2026-12-04: the working coded app goes in the final delivery, the way Cubby shows its App
+      // flow: a phone playing it tapped through, a flow per clip, under the section's heading, then the
+      // final design's screens as before. No line under the title (J). The clips are the coded app,
+      // prototypes/liminal-app, recorded by scratchpad rec/rec.mjs; the buttons are the flow names used
+      // below, and the only words typed are the Figma's own.)
+      {nav:'Final Delivery',cls:'work-section--roomy',parts:[
+        {kind:'text',eyebrow:'Final Delivery',title:'Introducing Liminal'},
+        {kind:'reel',device:'phone',dir:'assets/video/liminal-app/',eyebrow:'Liminal app',title:'Working prototype',poster:'liminal/app-flow/onboarding.webp',
+          clips:[['onboarding','Onboarding','Onboarding in the Liminal app: the splash, Log in, then Create new, and the eight welcome pages: Welcome to Liminal, making a habit, finding your way around, the Sublab, the tutorial, the Sublab’s two choices, Start Meditation, and That’s it for now. Get started opens Home.','liminal/app-flow/onboarding.webp'],
+            ['sublab','SubLab','Making a subliminal in the Liminal app: Create New Subliminal, then the tutorial. Alpha as the frequency base, the title Pathway to Success, and Gentle Rainfall as the background sound. Final touch, with Convert to ultrasound on, then Generate. It joins the Library, plays, and opens in the full player.','liminal/app-flow/sublab.webp'],
+            ['meditation','Meditation','A solo session in the Liminal app: Solo, with Pathway to Success, Gentle Rainfall, Alpha, affirmations below threshold and a timer. Begin session opens the player. Repeat goes off and the track moves to its last seconds. Finished: That’s one minute.','liminal/app-flow/meditation.webp'],
+            ['journal','Journal','The Journal in the Liminal app: today’s mood set to Good, Thursday’s diary entry, then Statistics, with an 8 day streak, the mood over the week and the most frequent moods.','liminal/app-flow/journal.webp'],
+            ['community','Profile & Community','Posting in the Liminal app: from a new profile to Community, then a new post, “Lately, I’ve been recording affirmations in my own voice and wow, the impact is different.”, with the affirmation I am enough, just as I am. It tops the feed and shows on the profile.','liminal/app-flow/community.webp']]},
+        {kind:'flows',dir:'liminal/screens/',
         items:[
           ['Onboarding','Onboarding introduces the home screen and habit setup, then focuses on SubLab, the feature testers found most confusing, with a step-by-step tutorial.',
             [['onboarding-welcome','Welcome'],['onboarding-habits','Habits'],['onboarding-sublab','SubLab'],['onboarding-tutorial','Tutorial']]],
@@ -113,7 +133,7 @@ const WORK=[
           ['Journal','Pick habits from templates, log your mood, see your streaks and progress, and write your daily diary.',
             [['habit-templates','Habit templates'],['journal-mood','Mood'],['habit-statistics','Statistics'],['journal-write','Diary']]],
           ['Profile & Community','See your streaks and achievements, post your own affirmations or save others’, and search posts by topic.',
-            [['profile','Profile'],['community','Community'],['community-post','New post'],['community-search','Search']]]]},
+            [['profile','Profile'],['community','Community'],['community-post','New post'],['community-search','Search']]]]}]},
       {nav:'Reflection',kind:'reflect',title:'Reflection',
         pull:['The biggest lesson for me','when a feature is unfamiliar, the design has to explain it, not just display it.'],
         body:'Testing early showed us where people got lost. In both rounds, creating a track in SubLab was the hardest task. The redesign helped: 2 of 6 people finished it with no trouble in round 2, against none of 5 in round 1. But it was still the weakest task, and that remaining confusion shaped the final onboarding, which now walks people through SubLab step by step.'},
@@ -122,6 +142,11 @@ const WORK=[
     kicker:'Student Team Project, UX Research',title:'SoundCloud',tagline:'Spotify habits don’t work on SoundCloud',
     hero:['soundcloud/cover.jpg','Four phones showing our SoundCloud redesign: the full player with back, pause and next buttons, an artist page, Saved songs, and an ad playing in the mini player'],
     meta:[['Year','2026'],['Duration','10 Weeks'],['Team','3 people'],['My Roles','UX Research, Prototyping']],
+    // (the 30-second top, from the Overview, the Challenge, My contribution and Impact)
+    glance:[['Problem','Spotify users who try SoundCloud get stuck on things they do without thinking: skipping a song, saving one, getting past an ad.'],
+      ['Who it’s for','Spotify users opening SoundCloud for the first time.'],
+      ['My role','I designed and coded the prototype we tested in both unmoderated rounds, and moderated 2 of our 5 sessions.'],
+      ['Result','Waiting out an ad: 5 of 5 got stuck on the real app, 0 of 4 with our redesign.']],
     sections:[
       {nav:'Overview',kind:'text',title:'Overview',body:[
         'Spotify users who try SoundCloud get stuck on things they do without thinking: skipping a song, saving one, getting past an ad. Over 10 weeks, our team of three tested SoundCloud with 14 Spotify users, redesigned the moments that broke, and tested the redesign twice.',
@@ -159,6 +184,11 @@ const WORK=[
     kicker:'Student Team Project',title:'Cubby',tagline:'Nourish your community, one neighbor at a time.',
     hero:['cubby/hub/hero-wide.webp','The Cubby hub outside an apartment building: dark green lockers, a kiosk screen, open pantry shelves of food and a glass-door fridge'],
     meta:[['Year','2026'],['Duration','10 Weeks'],['Team','6 people'],['My Role','UI/Visual Design Lead']],
+    // (the 30-second top, from the Problem, the Personas cells, My contribution and Validation)
+    glance:[['Problem','It’s not that there isn’t enough food. It’s that people can’t reach it.'],
+      ['Who it’s for','Neighbors who donate or sell, and neighbors who receive or buy.'],
+      ['My role','UI/Visual Design Lead on a team of 6. I designed the Cubby kiosk, from lo-fi sketches to the final hi-fi kiosk.'],
+      ['Result','Finding a review went from 2 of 10 to 9 of 10, and the SUS score from 83 to 90.75.']],
     sections:[
       {nav:'Overview',kind:'intro',title:'Overview',
         lead:'Cubby is a community-sharing app and neighborhood locker system designed to make giving food and everyday items accessible, easy, and safe.',
@@ -178,15 +208,67 @@ const WORK=[
       {nav:'Problem',parts:[
         {kind:'statcards',eyebrow:'The Problem',title:'It’s not that there isn’t enough food. It’s that people can’t reach it.',
           stats:[['1 in 7','households in America experienced food insecurity in 2024'],['60 million tons','of food waste is generated by the U.S. every year'],['130 billion meals','worth of food, thrown away',1]],
-          caption:'Food Research And Action Center, 2026; Recycle Track Systems, 2026'},
+          caption:'Food Research & Action Center, 2026; Recycle Track Systems, 2026'},
         // (J, 2026-11-30: the 72 survey responses and 11 interviews were too small to notice; now big, over
         // the team's FigJam boards of the survey answers and the affinity map, zoomed out so no answer reads.)
         {kind:'voices',sub:1,title:'We asked neighbors what they needed.',stats:[['72','survey responses'],['11','interviews']],
           proof:[['cubby/research/survey-points.webp','The team’s FigJam board of survey answers: hundreds of sticky notes in columns, with 72 Responses and 514 data points written beside them','Survey data points'],
             ['cubby/research/affinity.webp','The team’s FigJam affinity map of the survey and interview notes, grouped under themes such as Food Trust, Convenience and Stranger Anxiety, with 72 Responses, 11 Interviews, 17 Themes and 719 data points written beside them','Surveys and interviews, affinitized']],
-          needs:[['Reachable','Neighbors need something close by and judgement free.'],['Effortless','Neighbors need sharing to feel effortless.'],['Trusted','Neighbors need to know it’s safe to use.']]},
+          needs:[['Reachable','Neighbors need something close by and judgment-free.'],['Effortless','Neighbors need sharing to feel effortless.'],['Trusted','Neighbors need to know it’s safe to use.']]},
         {kind:'hmw',hmw:['How might we','Create a way for neighbors to share goods without feeling awkward or uneasy so less goes to waste and fewer go hungry.'],
           cards:[['Social impact','Less waste, neighbors helping neighbors'],['What users told us','Easy, trusted, safe, accessible']]}]},
+      // (J, 2026-12-02: "put our sitemap development like testing and finished sitemap and user persona
+      // and journeys" back in, approved as proposed. Every word is the final deck's: the archetypes
+      // (slides 37-38), the personas with their concerns and needs (41, 54), the journeys (43-66: the
+      // thoughts from the journey maps, the rest from the stage slides), the card sort (69-71) and the
+      // finished app and kiosk sitemaps (72, 78), rebuilt as text. The journeys leave out the deck's
+      // touchpoint row, since the stage names say what happens.)
+      {nav:'Personas',parts:[
+        {kind:'cells',eyebrow:'Personas + Journeys',title:'Who we are designing for',cells:[['Contributors','Those who donate or sell'],['Patrons','Those who receive or buy'],['Online','Via the Cubby app'],['In-person','At the cubby hub']]},
+        {kind:'persona',photo:['cubby/personas/denise.webp','Persona photo for Denise: a smiling woman with grey curly hair checking her phone on a sofa'],
+          tag:'Persona 1: Online contributor → In-person patron',name:'Denise Hills',facts:'Age 58, office manager, home cubby: Goodfortune Market',
+          bio:'Denise loves baking and lists her extra items on Cubby, some for free and some for a price. When it comes to community sharing apps, she wants a quick item drop-off process and no scheduling meetups with strangers at her home. While dropping off an item at the Cubby hub, she takes a look at the free pantry, but isn’t sure she’s allowed to take anything or if the food is really safe.',
+          quote:'“I think the combination of convenience and you know helping people is important for me.”',
+          needs:[['Unsure when she will get paid','Clear payment + pickup confirmation'],['Nervous about scheduling meetups with strangers','Quick drop-off, no meetups'],
+            ['Hesitant to take food from the pantry','Reassurance that she can use the free pantry','Visible food safety info']],
+          journey:[['Item sold','Neutral, optimistic','“I’d rather not have a stranger come to my house. A locker handoff sounds safer.”','Scheduling item drop-off meetups, potentially at her home','Cubby hub system provides a neutral drop-off or pick-up location'],
+            ['Cubby arrival','Hopeful, lost','“I hope the Cubby is easy to find and close to parking.”','Concern over how accessible the Cubbies are to her','Cubby hub locations chosen based on community accessibility'],
+            ['Item drop-off','Anxious, unsure','“I dropped off the item...but how will I know when the buyer gets it?”','Worried the item could be taken or go bad before the buyer arrives','Confirmation notification sent to sellers after an item is picked up'],
+            ['Browsing donations','Curious','“I could really use that. Is this meant for me, or only people in need?”','Feels as though free items are only for people in need','Show food safety guidelines. Show community impact to normalize taking donations'],
+            ['Pantry pick-up','Satisfied, excited, motivated','“This will be perfect for dinner tonight. I’ll bring something next time.”',null,'Personal impact screen on the Cubby hub kiosk and app to incentivize her to sell or donate again']]},
+        {kind:'persona',key:1,photo:['cubby/personas/elena.webp','Persona photo for Elena: a smiling woman in a kitchen holding two bowls of fresh vegetables'],
+          tag:'Persona 2: In-person contributor → Online patron',name:'Elena Witt',facts:'Age 34, elementary school teacher, home cubby: Elm St Library',
+          bio:'Elena hates wasting food and thinks neighbors should share more. She drops off her extra groceries at the Cubby on her way home. While there she learns neighbors can sell things through Cubby too, so she makes an account. She wants to save money without meeting strangers, like on Marketplace.',
+          quote:'“I would need more information on how secure the lockers are and how I know for sure I am going to get my item.”',
+          needs:[['Complicated drop-off process','Quick drop-off on her way home'],['Can’t tell if a seller is trustworthy','Reviews for sellers and items'],['Worried the item won’t be as pictured','Accurate item images and descriptions']],
+          journey:[['Cubby arrival','Content, interested','“Oh, there’s a spot nearby where I can quickly drop off extra food.”','Inaccessible or inconvenient location makes donating difficult','Place Cubbies in accessible or high-traffic spots'],
+            ['Donation drop-off','Relieved, happy','“That was so easy. I’m glad all that food won’t go to waste.”','Complicated drop-off process','Guided drop-off process on a few short screens'],
+            ['App exploration','Curious','“Wait, I can buy things online here too? What else is in these lockers?”','Has to create an account before browsing items','Concise and engaging onboarding. Show impact to inspire interaction with the app'],
+            ['Item bought','Hesitant, interested','“I hope this item matches the photo, and that the seller is trustworthy.”','Can’t verify if the seller is trustworthy and if the item will be as described','Visible seller ratings and reviews. Require a photo of the item at drop-off'],
+            ['Item pick-up','Delighted','“Worth the wait. I’ll check back to see what else shows up.”','Has to wait for item to be dropped-off','Suggest similar items nearby to keep people engaged while they wait']]}]},
+      {nav:'Sitemap',parts:[
+        {kind:'statcards',eyebrow:'Card Sort + Sitemap',title:'Building the foundation',lead:'A closed card sort on the Cubby sitemap, run twice, with the tabs revised between rounds.',
+          stats:[['30','feature cards',1],['5','navigation bar tabs + “I’m not sure”',1],['12','participants in total, 6 per round, different participants each round',1]]},
+        {kind:'changes',labels:['What we found','What we changed'],items:[
+          ['Browsing needed its own tab','Cards under Explore doubled from 21 to 47','Added an Explore tab'],
+          ['People were split on how to sort items for sale vs donated items','“Add” sounded like selling only, so donations scattered','List screen holds both free and priced items'],
+          ['Pay & report felt lost','These kept drifting to Explore or “not sure”','Pay & report moved to item and cubby screens'],
+          ['Account settings in Profile','Profile became a catch-all, about 11 of 30 cards','Profile stays as the account hub']]},
+        {kind:'sitemaps',sub:1,title:'Finished sitemaps',maps:[
+          {label:'Cubby App',root:'Cubby App',branches:[
+            ['Home',[['Shopping basket',['Pickup instructions','Report an issue']],['My cubby hub location',['Report an issue']],'Local cubby hub inventory',['Cubby hub updates',[],'Being cleaned or serviced'],['Community board',['Interact with a thread','Recipe card'],'Message threads, local events, recipes']]],
+            ['Explore',[['My cubby hub location',['Choose new location']],['Basket',['Current item requests']],['Search bar',['Filters']],'Free or for sale toggle','Item cards']],
+            ['List',['New listing']],
+            ['Messages',[['Conversations',['Item requests','Pickup instructions','Leave a review','Report an issue']]]],
+            ['Profile',[['Edit profile',['Change role','Change name','Change location']],'Your impact (food saved)','Reviews and rating',['Your listings',['Item cards']]]]]},
+          {label:'Cubby Kiosk',root:'Cubby Kiosk',legend:['Screen','Step / state'],branches:[
+            ['Donate an item',[['Add item details',['All cubbies are full',['Item is expired',[],'donation is blocked'],['Confirm item details',[],'cubby opens'],'Thanks for your impact!']]]],
+            ['Browse fridge + pantry',[['How it works',[],'steps'],['Browse donations',['Select item',['Confirm pickup',[],'pantry / fridge opens'],'Bon appétit, neighbor!']]]],
+            ['Pick up an order',[['Enter code',[['Pickup complete',[],'cubby locks'],['Report a concern',[],'or rate your Cubby']]]]],
+            ['Drop off a sale item',['Enter drop-off code',['Photo proof + upload',[],'cubby opens']]],
+            ['Volunteer check-in',['Enter code','Cubbies to check',['Cubby opens',[],'volunteer'],'Log temp and photo']],
+            ['Report a problem',[['Report form',[],'cubby mode']]]],
+            note:[['On every screen:','Help, Door didn’t open, New here?, Still there?'],['Shared screen:','Pickups, drop-offs and check-ins use one Enter code screen.']]}]}]},
       // (J, 2026-11-30: "lo-fi sketches", not "my lo-fi sketches", and all of them, the app's apart from
       // the kiosk's; the team's lo-fi screens were all different, so the mid-fi screens replace them.
       // The sketches are J's section of the Prototypes file's Lo Fi page, captioned with their frame
@@ -376,15 +458,15 @@ const WORK=[
         'Parents use technology to babysit their kids while doing chores and activities. Because educational content doesn\'t capture their children\'s attention, parents often feel guilty about giving their children screen time. ContentPlus is a platform with vetted educational videos, games, and activities that children want to play with. It includes key features like parental controls, a connection to your child\'s schoolwork, and a secure way for them to play with friends. It\'s the ideal solution for guilt-free screen time.'],
         list:['My contribution',['The original project was a team of three: we did the research, sketches, wireframes and user testing together.','ContentPlus 2.0 is my own redesign. The screens under Introducing ContentPlus and the style guide are from it.']]},
       {nav:'Discovery',kind:'pair',quote:['Our Strategy','How might we make children\'s TV interactive and educational?'],cards:[
-        ['Problem Space','Screen time, specifically YouTube, is a significant part of modern life. But excessive screen time comes with consequences'],
+        ['Problem Space','Screen time, specifically YouTube, is a significant part of modern life. But excessive screen time comes with consequences.'],
         ['The Proposal','An educational app that keeps kids engaged through a variety of media, including videos, games, and interactive activities']]},
       {nav:'Research',kind:'groups',eyebrow:'Research',title:'Understanding The Problem',
-        lead:'We sent out cultural probe kits, conducted observational studies, and held interviews with parents, grandparents, and aunts to better understand children’s screen time usage and how parents use technology in their daily lives',
-        groups:[['Interviews',['Devices are often used as a babysitter','TV is the most used device','Technology is essential in 2025','Chores done in short amount of time']],
-          ['Observation Studies',['Less features than YouTube','Most videos are reviewed by AI','Minimal parental controls','Large variety of content']],
+        lead:'We sent out cultural probe kits, conducted observational studies, and held interviews with parents, grandparents, and aunts to better understand children’s screen time usage and how parents use technology in their daily lives.',
+        groups:[['Interviews',['Devices are often used as a babysitter','TV is the most used device','Technology is essential in 2025','Chores done in a short amount of time']],
+          ['Observation Studies',['Fewer features than YouTube','Most videos are reviewed by AI','Minimal parental controls','Large variety of content']],
           ['Cultural Probe',['Screens are used while doing chores','Location affects screen use','Less screen time away from family','Screens are used to occupy children']]]},
       {nav:'User Testing',kind:'grid',eyebrow:'User Testing',title:'User Testing Results',
-        lead:'We tested our mid-fidelity wireframes with six users to check the navigation and main user flow',
+        lead:'We tested our mid-fidelity wireframes with six users to check the navigation and main user flow.',
         items:[['Content','Expanding video, activity, and game options'],['Onboarding Experience','Providing a smooth introduction for new users'],['Navigation','Ensuring consistent and easy navigation'],
           ['Parental Controls','Offering clear and detailed options for parents'],['Profile Section','Simplifying the profile with an active status']]},
       {nav:'Final Delivery',kind:'screens',eyebrow:'Final Delivery',title:'Introducing ContentPlus',shots:[
@@ -402,6 +484,11 @@ const WORK=[
     tagline:'Glanceable hierarchy, riding guard rules and alert priority for a 4-inch Harley-Davidson Sportster S display, prototyped in code with AI',
     hero:['framer/3WinJVulNQwWIQ1isblfTQpUG5k-2048.webp','The prototype dashboard: a round instrument cluster reading 0 MPH'],
     meta:[['Role','UX Designer / AI-assisted prototyper'],['Tools','Claude, Codex, ChatGPT'],['Focus','Embedded UI, state machines, interaction logic']],
+    // (the 30-second top, from the Overview and the tagline)
+    glance:[['Problem','A rider can only spare this 4-inch screen a glance.'],
+      ['Who it’s for','Riders of the Harley-Davidson Sportster S.'],
+      ['My role','I defined the states, guard rules and overlay priorities, then used AI coding tools to build them into a working prototype.'],
+      ['Result','The final build passed 88 of 90 manual checks.']],
     sections:[
       {nav:'Overview',kind:'decisions',title:'Overview',
         lead:'A rider can only spare this 4-inch screen a glance, so the project came down to three design decisions:',
@@ -516,9 +603,10 @@ const WORK=[
 export const WORK_IDS=WORK.map(w=>w.id);
 const byWork=Object.fromEntries(WORK.map(w=>[w.id,w]));
 // The dock: the four projects, then the group. "Next project" goes through every case study (the
-// group's two after the four) and comes back round.
-const DOCK=['liminal','soundcloud','cubby','hmi','other'];
-const NEXT=['liminal','soundcloud','cubby','hmi','content-plus','finra'];
+// group's two after the four) and comes back round. Newest first since 2026-12-03 (it was Liminal,
+// SoundCloud, Cubby, the dashboard), the same order as the lake's grid.
+const DOCK=['cubby','soundcloud','hmi','liminal','other'];
+const NEXT=['cubby','soundcloud','hmi','liminal','content-plus','finra'];
 
 const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const img=(src,alt,cls='',extra='')=>`<img class="${cls}" src="${IMG}${src}" alt="${esc(alt)}" loading="lazy" decoding="async"${extra}>`;
@@ -601,7 +689,7 @@ const SECTION={
       <div class="work-tasks ice room-unit">
         <p class="work-tasks__score"><b>${esc(s.score[0])}</b><span>${esc(s.score[1])}</span></p>
         <table class="work-results"><caption class="work-sr">Each dot is one participant’s result on one task.</caption>
-          <thead><tr><th scope="col"><span class="work-sr">Task</span></th>${s.grid.map((_,p)=>`<th scope="col"><span class="work-sr">Participant </span>${p+1}</th>`).join('')}<th scope="col" class="work-results__n">No trouble</th></tr></thead>
+          <thead><tr><th scope="col"><span class="work-sr">Task</span></th>${s.grid.map((_,p)=>`<th scope="col"><span class="work-sr">Participant ${p+1}</span></th>`).join('')}<th scope="col" class="work-results__n"><span class="work-sr">No trouble</span></th></tr></thead>
           <tbody>${rows}</tbody></table>${legend()}
       </div>
       <p class="work-takeaway"><b>${esc(s.takeaway)}</b> ${esc(s.body)}</p>
@@ -703,11 +791,15 @@ const SECTION={
     ${s.cards?`<div class="work-pair">${s.cards.map(([l,t],i)=>`<div class="work-card ice room-unit" style="--d:${i}"><p class="work-tag${i?' work-tag--warm':''}">${esc(l)}</p><p>${esc(t)}</p></div>`).join('')}</div>`:''}`,
   // Labelled cells in one tile.
   cells:s=>`${head(s)}<div class="work-cells ice room-unit">${s.cells.map(([l,t])=>`<div><p class="work-tag">${esc(l)}</p><p>${esc(t)}</p></div>`).join('')}</div>`,
-  // A persona, then their journey stage by stage: how it feels, the pain point, the fix.
+  // A persona, what worries them beside what they need ([concern, need, more needs]), then their
+  // journey stage by stage: how it feels, what they think, the pain point and the solution
+  // ([stage, feeling, thought, pain, fix]; no pain point shows the deck's "Additional feature").
   persona:s=>`<article class="work-persona room-unit">${img(s.photo[0],s.photo[1])}<div><p class="work-tag">${esc(s.tag)}</p><h4>${esc(s.name)}</h4>
       <p class="work-persona__facts">${esc(s.facts)}</p><p class="work-persona__bio">${esc(s.bio)}</p><blockquote>${esc(s.quote)}</blockquote></div></article>
-    <ol class="work-journey" aria-label="${esc(s.name)}’s journey">${s.journey.map(([st,feel,pain,fix],i)=>`<li class="ice room-unit" style="--d:${i}"><p class="work-journey__n">Stage ${i+1}</p>
-      <p class="work-journey__stage">${esc(st)}</p><p class="work-journey__feel">${esc(feel)}</p><p class="work-journey__pain${pain?'':' is-none'}">${esc(pain||'Additional feature')}</p><p class="work-journey__fix">${esc(fix)}</p></li>`).join('')}</ol>
+    ${s.needs?`<div class="work-concerns room-unit" role="table" aria-label="${esc(s.name)}’s concerns and needs"><div role="row"><p class="work-tag" role="columnheader">Concerns</p><p class="work-tag work-tag--warm" role="columnheader">Needs</p></div>
+      ${s.needs.map(([c,...n])=>`<div role="row"><p class="work-concerns__c" role="cell">${esc(c)}</p><p class="work-concerns__n" role="cell">${n.map(t=>`<span>${esc(t)}</span>`).join('')}</p></div>`).join('')}</div>`:''}
+    <ol class="work-journey" aria-label="${esc(s.name)}’s journey">${s.journey.map(([st,feel,thought,pain,fix],i)=>`<li class="ice room-unit" style="--d:${i}"><p class="work-journey__n">Stage ${i+1}</p>
+      <p class="work-journey__stage">${esc(st)}</p><p class="work-journey__feel">${esc(feel)}</p><p class="work-journey__thought">${esc(thought)}</p><p class="work-journey__pain${pain?'':' is-none'}">${esc(pain||'Additional feature')}</p><p class="work-journey__fix">${esc(fix)}</p></li>`).join('')}</ol>
     ${s.key?`<p class="work-legend work-legend--journey" aria-hidden="true"><span class="is-pain">Pain point</span><span class="is-fix">Solution</span></p>`:''}`,
   // What a study found, and what changed because of it.
   changes:s=>`${head(s)}<ol class="work-changes">${s.items.map(([found,detail,changed],i)=>`<li class="ice room-unit" style="--d:${i%2}"><span class="work-changes__n">${num(i)}</span>
@@ -716,10 +808,14 @@ const SECTION={
   // A sitemap as a tree: the root, its branches, and what sits under each ([label, children, note]).
   sitemap:s=>{
     const node=n=>Array.isArray(n)?`<li>${esc(n[0])}${n[2]?`<small>${esc(n[2])}</small>`:''}${n[1]&&n[1].length?`<ul>${n[1].map(node).join('')}</ul>`:''}</li>`:`<li>${esc(n)}</li>`;
-    return `${head(s)}<div class="work-sitemap ice room-unit"><p class="work-sitemap__root">${esc(s.root)}</p>
+    return `${head(s)}<div class="work-sitemap ice room-unit">${s.legend?`<p class="work-sitemap__legend"><span class="is-screen">${esc(s.legend[0])}</span><span class="is-step">${esc(s.legend[1])}</span></p>`:''}<p class="work-sitemap__root">${esc(s.root)}</p>
       <ul class="work-sitemap__cols" style="--cols:${s.branches.length}">${s.branches.map(([b,kids])=>`<li><p class="work-sitemap__tab">${esc(b)}</p><ul>${kids.map(node).join('')}</ul></li>`).join('')}</ul>
       ${s.note?`<p class="work-sitemap__note">${s.note.map(([b,t])=>`<b>${esc(b)}</b> ${esc(t)}`).join('<br>')}</p>`:''}</div>`;
   },
+  // Several sitemaps, one shown at a time, with a button for each (Cubby's app and kiosk); workRoom
+  // switches them.
+  sitemaps:s=>`${head(s)}<div class="work-maps" data-maps><div class="work-turn__tabs work-maps__tabs" role="group" aria-label="${esc(s.title)}">${s.maps.map((m,i)=>`<button type="button" aria-pressed="${!i}" data-map="${i}">${esc(m.label)}</button>`).join('')}</div>
+    ${s.maps.map((m,i)=>`<div class="work-maps__map" data-map-panel${i?' hidden':''}>${SECTION.sitemap(m)}</div>`).join('')}</div>`,
   // A strip of screens drifting past, with points above it (and a caption under each screen that
   // has one).
   strip:s=>`${head(s)}${s.points?`<ul class="work-points">${s.points.map(([b,t],i)=>`<li class="room-unit" style="--d:${i}"><b>${esc(b)}</b>${esc(t)}</li>`).join('')}</ul>`:''}
@@ -830,6 +926,7 @@ function caseHTML(w) {
         <dl class="work-meta">${w.meta.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
       </div>
     </header>
+    ${w.glance?`<dl class="work-glance ice room-unit" style="--d:2">${w.glance.map(([k,v],i)=>`<div><dt class="work-tag${i===w.glance.length-1?' work-tag--warm':''}">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:''}
     ${w.sections.map((s,j)=>`<section class="work-section work-section--${s.kind||'parts'}${s.cls?` ${s.cls}`:''} room-unit" data-nav="${esc(s.nav)}" id="work-${w.id}-${j}">${!s.kind&&s.parts?s.parts.map(p=>`<div class="work-part work-part--${p.kind}">${SECTION[p.kind](p)}</div>`).join(''):SECTION[s.kind](s)}</section>`).join('')}
     <footer class="work-end room-unit">
       ${w.page?`<a class="work-cta" href="${ROOT}${w.page[1]}">${esc(w.page[0])}${arrow}</a>`:''}
@@ -952,7 +1049,12 @@ export function workRoom({reduced,home,travel}) {
     new IntersectionObserver(([e])=>{ seen=e.isIntersecting; if (seen) pics.forEach(p=>{ p.loading='eager'; }); go(); },{root:scroller,threshold:.4}).observe(el);
     document.addEventListener('visibilitychange',go);
   });
-  // The reels (Cubby's app and kiosk): while one is on screen its flows play one after another, from
+  // Sitemaps with a button each (Cubby's app and kiosk): a button shows its map.
+  room.querySelectorAll('[data-maps]').forEach(el=>{
+    const btns=[...el.querySelectorAll('[data-map]')], maps=[...el.querySelectorAll('[data-map-panel]')];
+    btns.forEach((b,j)=>b.addEventListener('click',()=>{ btns.forEach((x,k)=>x.setAttribute('aria-pressed',String(k===j))); maps.forEach((m,k)=>{ m.hidden=k!==j; }); }));
+  });
+  // The reels (Cubby's app and kiosk, Liminal's app): while one is on screen its flows play one after another, from
   // the first, each fading in over the last; a button plays that flow, and the one playing fills a bar
   // on its button. Clicking or tapping the screen holds it until it's clicked again or a flow is picked
   // (J, 2026-12-01: no Pause button; the one in the frame shows only when the keyboard reaches it).

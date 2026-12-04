@@ -90,6 +90,28 @@
   /* For people trying the page: a one-line hint, no lab tools. */
   .no-lab .labbar > :not(.hint) { display: none; }
   .no-lab .labbar .hint { display: block; white-space: normal; text-align: center; }
+  /* (J, 2026-12-04: "just put double click to flare", on the lake's ice: a pane of ice like the
+     rooms' tiles, snow settled along its top edge, icy text with only "flare" lit warm.) */
+  .no-lab .labbar {
+    padding: 0; border: 1px solid rgba(210, 235, 255, .3);
+    background: linear-gradient(180deg, rgba(205, 230, 250, .17), rgba(150, 190, 225, .07));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 14px 32px rgba(8, 14, 26, .45);
+    backdrop-filter: blur(10px) saturate(1.15); -webkit-backdrop-filter: blur(10px) saturate(1.15);
+  }
+  .no-lab .labbar::before {
+    content: ""; position: absolute; left: 20px; top: -6px; width: 46%; height: 10px; pointer-events: none;
+    background: radial-gradient(9px 7px at 50% 100%, #F4F8FC 92%, transparent) 0 100% / 17px 8px repeat-x,
+      radial-gradient(13px 9px at 50% 100%, #EAF1F8 92%, transparent) 7px 100% / 31px 10px repeat-x,
+      linear-gradient(#EEF4F9, #D8E4EF) 0 100% / 100% 4px no-repeat;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 18px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 18px), transparent);
+    filter: drop-shadow(0 2px 2px rgba(10, 20, 40, .3));
+  }
+  .no-lab .labbar .hint {
+    padding: 11px 20px; color: #EAF4FC; font: 600 13px/1.2 var(--body); letter-spacing: .02em;
+    text-shadow: 0 1px 6px rgba(2, 6, 14, .55);
+  }
+  .no-lab .labbar .hint b { font-weight: 700; color: #FFB38F; text-shadow: 0 0 10px rgba(255, 138, 76, .6), 0 1px 6px rgba(2, 6, 14, .55); }
   /* (the intro shows on phones too now: with no buttons under it there's room, J 2026-11-27) */
   @media (max-width: 760px) { .hero-copy .intro { display: block; margin-top: 14px; } }
   /* (its lines even, so a single word never sits alone on the last one) */
@@ -152,7 +174,7 @@ import { paintCrawler } from './prototypes/crawler/crawler.js';
 //      water and the projects only where the ice is open.
 // The ice itself (clear, with snow at the shore and the projects blurred under it) is drawn
 // once at full sharpness whenever the window changes size.
-const { hero, copy } = mountPage('Melt the ice or the name, double-click to flare, click a project');
+const { hero, copy } = mountPage('Double-click to flare');
 document.querySelector('.aurora-after').remove(); // (one screen: nothing to scroll down to)
 // The lake's own copy (J, 2026-11-27), on the left as it was before: the degree and school, the
 // name, and the role, in J's words. No headline TODO and no buttons: the projects are on the lake,
@@ -177,7 +199,12 @@ if (!lab) {
   document.title = 'Jamiyan Batnyam — UX / Product Designer, SCAD 2027';
   // The lab bar's links go to the lab's other concepts, which aren't on the live site.
   document.querySelectorAll('.labbar > a').forEach((a) => a.remove());
-  if (matchMedia('(pointer: coarse)').matches) document.querySelector('.labbar .hint').textContent = 'Tap to melt, tap again to open, double-tap to flare';
+  // One line (J, 2026-12-04: "just put double click to flare"; it was "Melt the ice or the name,
+  // double-click to flare, click a project", and on phones "Tap to melt, tap again to open,
+  // double-tap to flare"), with the flare lit warm on its pane of ice (styles above).
+  const flare = document.createElement('b');
+  flare.textContent = 'flare';
+  document.querySelector('.labbar .hint').replaceChildren(matchMedia('(pointer: coarse)').matches ? 'Double-tap to ' : 'Double-click to ', flare);
 }
 const stageEl = document.getElementById('stage');
 const tag = makeTag();

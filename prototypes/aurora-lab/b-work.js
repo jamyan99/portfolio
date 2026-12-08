@@ -45,7 +45,7 @@ const WORK=[
     glance:[['Problem','Many young adults want real connection, but anxiety and depression make reaching out feel impossible.'],
       ['Who it’s for','People with anxiety and depression who feel stuck, caught in overthinking and pulling away from others.'],
       ['My role','A team of 3 did the research, wireframes and both rounds of testing together. The final redesign is mine.'],
-      ['Result','Creating a track was the hardest task in both rounds, so the final onboarding teaches SubLab step by step.']],
+      ['Result','Creating a track went from 0 of 5 to 2 of 6 with no trouble. It was still the weakest task, so the final onboarding walks people through SubLab step by step.']],
     sections:[
       {nav:'Overview',kind:'overview',title:'Overview',
         lead:'Liminal is a wellness app for people with anxiety and depression who feel stuck, caught in overthinking and pulling away from others.',
@@ -62,7 +62,7 @@ const WORK=[
         note:'Anxiety and depression have become a deeper, more complex crisis since the pandemic.'},
       {nav:'Research',kind:'research',eyebrow:'Research',title:'Understanding The Problem',
         lead:'We surveyed and interviewed young adults to learn how anxiety and depression affect their daily habits, their relationships, and how they look for relief.',
-        stats:[['23','Survey questions'],['32','Survey responses'],['3','Question types'],['7','Interviews']],
+        stats:[['32','Survey responses'],['7','Interviews']],
         board:['liminal/research-board.webp','Part of our research summary board: rows of pink sticky notes','189','Data points','Collected from the survey and the interviews'],
         insights:['Interviews','Key Insights',[
           ['liminal/insight-1-anxiety.jpg','A purple figure holding a mug under a small cloud, in front of a calendar of clouds','Anxiety is constant, so people treat it as normal'],
@@ -171,8 +171,19 @@ const WORK=[
       {nav:'Impact',kind:'stats',eyebrow:'Impact',title:'Same tasks, far fewer people stuck',
         stats:[['2/5 → 0/4','couldn’t change songs on their own'],['4/5 → 0/4','weren’t sure their song had saved'],['5/5 → 0/4','got stuck waiting out an ad']],
         body:'The real app compared with our final redesign. These are small groups, so we treat them as strong signals, not final proof.'},
-      {nav:'Final Delivery',kind:'screens',eyebrow:'Final Delivery',title:'The redesign we tested',shots:[
-        ['soundcloud/screens/player.jpg','Player'],['soundcloud/screens/saved-songs.jpg','Saved songs'],['soundcloud/screens/ad-mini-player.jpg','Ad in the mini player'],['soundcloud/screens/artist.jpg','Artist page']]},
+      // (2026-12-07, J: "start fixing them". The panel said motion shows the work better than still
+      // screens, so the prototype J coded plays here, one clip per finding: the README's task links on
+      // jamyan99.github.io/soundcloud-prototype with &capture, tapped through in headless Chrome
+      // (scratchpad story/rec-sc.mjs). The labels are the findings' own "Our redesign" tags.)
+      {nav:'Final Delivery',cls:'work-section--roomy',parts:[
+        {kind:'text',eyebrow:'Final Delivery',title:'The redesign we tested'},
+        {kind:'reel',device:'phone',dir:'assets/video/soundcloud-proto/',eyebrow:'Coded prototype',title:'The prototype I coded',poster:'soundcloud/proto/skip.webp',
+          clips:[['skip','Back, pause and next row','The redesigned SoundCloud player: tap the mini player to open Headlines by Drake, tap next to skip to NOKIA, then back to return to Headlines.','soundcloud/proto/skip.webp'],
+            ['save','One Save button','Night Drive by Kairo in the redesigned player: tap Save, it turns into an orange Saved, and Saved to your Library appears with View.','soundcloud/proto/save.webp'],
+            ['ad','The ad moves to the mini player','An ad for Brightside Coffee plays in the mini player with its countdown while Search, Library and Home all still open.','soundcloud/proto/ad.webp'],
+            ['artist','About section with links','From the player, tap Kairo’s name to open the artist page, then scroll to the About section and its Instagram, TikTok and YouTube links.','soundcloud/proto/artist.webp']]},
+        {kind:'screens',shots:[
+          ['soundcloud/screens/player.jpg','Player'],['soundcloud/screens/saved-songs.jpg','Saved songs'],['soundcloud/screens/ad-mini-player.jpg','Ad in the mini player'],['soundcloud/screens/artist.jpg','Artist page']]}]},
       {nav:'Reflection',kind:'text',title:'Reflection',body:[
         'Easy wasn’t enough. By Round 2, all 4 testers called our redesign easy, but their interest in switching from Spotify averaged 5 on a scale of 1 to 11, mostly because of price and their music library.',
         'The biggest lesson for me: a fix isn’t done until people can use it without help. The Save button only worked once we took the heart away.']},
@@ -184,21 +195,15 @@ const WORK=[
     kicker:'Student Team Project',title:'Cubby',tagline:'Nourish your community, one neighbor at a time.',
     hero:['cubby/hub/hero-wide.webp','The Cubby hub outside an apartment building: dark green lockers, a kiosk screen, open pantry shelves of food and a glass-door fridge'],
     meta:[['Year','2026'],['Duration','10 Weeks'],['Team','6 people'],['My Role','UI/Visual Design Lead']],
-    // (the 30-second top, from the Problem, the Personas cells, My contribution and Validation)
-    glance:[['Problem','It’s not that there isn’t enough food. It’s that people can’t reach it.'],
-      ['Who it’s for','Neighbors who donate or sell, and neighbors who receive or buy.'],
-      ['My role','UI/Visual Design Lead on a team of 6. I designed the Cubby kiosk, from lo-fi sketches to the final hi-fi kiosk.'],
-      ['Result','Finding a review went from 2 of 10 to 9 of 10, and the SUS score from 83 to 90.75.']],
+    // (no 30-second top here since J, 2026-12-07: "it's kind of repetitive")
     sections:[
+      // (J, 2026-12-07: My contribution first, above the overview, with no team list or app picture.)
       {nav:'Overview',kind:'intro',title:'Overview',
-        lead:'Cubby is a community-sharing app and neighborhood locker system designed to make giving food and everyday items accessible, easy, and safe.',
-        how:['Share it in the app or at the kiosk','Drop it off at the hub','A neighbor picks it up'],
-        team:['Team Cubby',[['Rachel','Project Lead, UI + Visual Design'],['Grant','UX/Interaction Design Lead'],['J (me)','UI/Visual Design Lead',true],
-          ['Kayla','Branding/Promotion Lead, Data Analyst'],['Ruth','Contents Lead, Physical Prototype Lead'],['Janya','User Research Lead, Physical Prototype Lead']]],
         list:['My contribution',['Led UI and visual design, and led the visuals of our check-in decks with Rachel.',
           'Designed the Cubby kiosk, from my lo-fi sketches to the mid-fi locker screens to the final hi-fi kiosk.',
           'Presented the Cubby hub in our final pitch.','Made the ecosystem map with Grant, and interviewed participants with him.']],
-        image:['cubby/look/app.webp','Three phones showing the Cubby app: browsing items, a pickup code and an order, on a green background']},
+        lead:'Cubby is a community-sharing app and neighborhood locker system designed to make giving food and everyday items accessible, easy, and safe.',
+        how:['Share it in the app or at the kiosk','Drop it off at the hub','A neighbor picks it up']},
       // (trimmed 2026-11-27, J: "too much information", and the screens too small to see. Cut: the
       // market gaps, the research cards and hesitations, both personas and their journeys, the card
       // sort and both sitemaps, the moving strips of screens, the hub's side views, the worldwide
@@ -208,7 +213,7 @@ const WORK=[
       {nav:'Problem',parts:[
         {kind:'statcards',eyebrow:'The Problem',title:'It’s not that there isn’t enough food. It’s that people can’t reach it.',
           stats:[['1 in 7','households in America experienced food insecurity in 2024'],['60 million tons','of food waste is generated by the U.S. every year'],['130 billion meals','worth of food, thrown away',1]],
-          caption:'Food Research & Action Center, 2026; Recycle Track Systems, 2026'},
+          caption:'Food Research & Action Center (2026) and Recycle Track Systems (2026)'},
         // (J, 2026-11-30: the 72 survey responses and 11 interviews were too small to notice; now big, over
         // the team's FigJam boards of the survey answers and the affinity map, zoomed out so no answer reads.)
         {kind:'voices',sub:1,title:'We asked neighbors what they needed.',stats:[['72','survey responses'],['11','interviews']],
@@ -223,37 +228,37 @@ const WORK=[
       // thoughts from the journey maps, the rest from the stage slides), the card sort (69-71) and the
       // finished app and kiosk sitemaps (72, 78), rebuilt as text. The journeys leave out the deck's
       // touchpoint row, since the stage names say what happens.)
+      // (J, 2026-12-07: "just the persona and the struggles". The archetype cells went, and each bio is cut
+      // to two sentences of its own words. Later that day: the struggles beside the needs, lined up, in
+      // the deck's style, and under them the deck's own journey map (slides 43 and 56, nodes 258:1481
+      // and 99:510, exported 2x and cut to the map; the "-large" copies are the same cut from a 4x
+      // export, for the zoom view). The struggles are the deck's concerns (slides 41 and 54); Denise's
+      // last one answers two of her needs.)
       {nav:'Personas',parts:[
-        {kind:'cells',eyebrow:'Personas + Journeys',title:'Who we are designing for',cells:[['Contributors','Those who donate or sell'],['Patrons','Those who receive or buy'],['Online','Via the Cubby app'],['In-person','At the cubby hub']]},
-        {kind:'persona',photo:['cubby/personas/denise.webp','Persona photo for Denise: a smiling woman with grey curly hair checking her phone on a sofa'],
-          tag:'Persona 1: Online contributor → In-person patron',name:'Denise Hills',facts:'Age 58, office manager, home cubby: Goodfortune Market',
-          bio:'Denise loves baking and lists her extra items on Cubby, some for free and some for a price. When it comes to community sharing apps, she wants a quick item drop-off process and no scheduling meetups with strangers at her home. While dropping off an item at the Cubby hub, she takes a look at the free pantry, but isn’t sure she’s allowed to take anything or if the food is really safe.',
+        {kind:'persona',eyebrow:'Personas',title:'Who we are designing for',
+          photo:['cubby/personas/denise.webp','Persona photo for Denise: a smiling woman with grey curly hair checking her phone on a sofa'],
+          tag:'Online contributor → In-person patron',name:'Denise Hills',facts:'Age 58, office manager, home cubby at Goodfortune Market',
+          bio:'Denise loves baking and lists her extra items on Cubby, some for free and some for a price. While dropping one off at the Cubby hub, she takes a look at the free pantry.',
           quote:'“I think the combination of convenience and you know helping people is important for me.”',
           needs:[['Unsure when she will get paid','Clear payment + pickup confirmation'],['Nervous about scheduling meetups with strangers','Quick drop-off, no meetups'],
             ['Hesitant to take food from the pantry','Reassurance that she can use the free pantry','Visible food safety info']],
-          journey:[['Item sold','Neutral, optimistic','“I’d rather not have a stranger come to my house. A locker handoff sounds safer.”','Scheduling item drop-off meetups, potentially at her home','Cubby hub system provides a neutral drop-off or pick-up location'],
-            ['Cubby arrival','Hopeful, lost','“I hope the Cubby is easy to find and close to parking.”','Concern over how accessible the Cubbies are to her','Cubby hub locations chosen based on community accessibility'],
-            ['Item drop-off','Anxious, unsure','“I dropped off the item...but how will I know when the buyer gets it?”','Worried the item could be taken or go bad before the buyer arrives','Confirmation notification sent to sellers after an item is picked up'],
-            ['Browsing donations','Curious','“I could really use that. Is this meant for me, or only people in need?”','Feels as though free items are only for people in need','Show food safety guidelines. Show community impact to normalize taking donations'],
-            ['Pantry pick-up','Satisfied, excited, motivated','“This will be perfect for dinner tonight. I’ll bring something next time.”',null,'Personal impact screen on the Cubby hub kiosk and app to incentivize her to sell or donate again']]},
-        {kind:'persona',key:1,photo:['cubby/personas/elena.webp','Persona photo for Elena: a smiling woman in a kitchen holding two bowls of fresh vegetables'],
-          tag:'Persona 2: In-person contributor → Online patron',name:'Elena Witt',facts:'Age 34, elementary school teacher, home cubby: Elm St Library',
-          bio:'Elena hates wasting food and thinks neighbors should share more. She drops off her extra groceries at the Cubby on her way home. While there she learns neighbors can sell things through Cubby too, so she makes an account. She wants to save money without meeting strangers, like on Marketplace.',
+          map:['cubby/personas/journey-denise.webp','Denise’s journey map from the team’s deck, in five stages, Item Sold, Cubby Arrival, Item Drop-Off, Browsing Donations and Pantry Pick-Up, with her touchpoints, emotions, thoughts, pain points and the features that answer them','cubby/personas/journey-denise-large.webp']},
+        {kind:'persona',photo:['cubby/personas/elena.webp','Persona photo for Elena: a smiling woman in a kitchen holding two bowls of fresh vegetables'],
+          tag:'In-person contributor → Online patron',name:'Elena Witt',facts:'Age 34, elementary school teacher, home cubby at Elm St Library',
+          bio:'Elena hates wasting food and drops off her extra groceries at the Cubby on her way home. There she learns neighbors sell things through Cubby too, so she makes an account.',
           quote:'“I would need more information on how secure the lockers are and how I know for sure I am going to get my item.”',
           needs:[['Complicated drop-off process','Quick drop-off on her way home'],['Can’t tell if a seller is trustworthy','Reviews for sellers and items'],['Worried the item won’t be as pictured','Accurate item images and descriptions']],
-          journey:[['Cubby arrival','Content, interested','“Oh, there’s a spot nearby where I can quickly drop off extra food.”','Inaccessible or inconvenient location makes donating difficult','Place Cubbies in accessible or high-traffic spots'],
-            ['Donation drop-off','Relieved, happy','“That was so easy. I’m glad all that food won’t go to waste.”','Complicated drop-off process','Guided drop-off process on a few short screens'],
-            ['App exploration','Curious','“Wait, I can buy things online here too? What else is in these lockers?”','Has to create an account before browsing items','Concise and engaging onboarding. Show impact to inspire interaction with the app'],
-            ['Item bought','Hesitant, interested','“I hope this item matches the photo, and that the seller is trustworthy.”','Can’t verify if the seller is trustworthy and if the item will be as described','Visible seller ratings and reviews. Require a photo of the item at drop-off'],
-            ['Item pick-up','Delighted','“Worth the wait. I’ll check back to see what else shows up.”','Has to wait for item to be dropped-off','Suggest similar items nearby to keep people engaged while they wait']]}]},
+          map:['cubby/personas/journey-elena.webp','Elena’s journey map from the team’s deck, in five stages, Cubby Arrival, Donation Drop-Off, App Exploration, Item Bought and Item Pick-Up, with her touchpoints, emotions, thoughts, pain points and the opportunities they open','cubby/personas/journey-elena-large.webp']}]},
       {nav:'Sitemap',parts:[
         {kind:'statcards',eyebrow:'Card Sort + Sitemap',title:'Building the foundation',lead:'A closed card sort on the Cubby sitemap, run twice, with the tabs revised between rounds.',
           stats:[['30','feature cards',1],['5','navigation bar tabs + “I’m not sure”',1],['12','participants in total, 6 per round, different participants each round',1]]},
-        {kind:'changes',labels:['What we found','What we changed'],items:[
+        // (J, 2026-12-07: make the four the same shape, a short finding, why, then what we did, under the
+        // deck's lime labels in place of the dotted ones. The labels are the deck's, slides 70 and 71.)
+        {kind:'changes',labels:['What We Found','What We Changed'],items:[
           ['Browsing needed its own tab','Cards under Explore doubled from 21 to 47','Added an Explore tab'],
-          ['People were split on how to sort items for sale vs donated items','“Add” sounded like selling only, so donations scattered','List screen holds both free and priced items'],
-          ['Pay & report felt lost','These kept drifting to Explore or “not sure”','Pay & report moved to item and cubby screens'],
-          ['Account settings in Profile','Profile became a catch-all, about 11 of 30 cards','Profile stays as the account hub']]},
+          ['Donations scattered across tabs','“Add” sounded like selling only','Put free and priced items on one List screen'],
+          ['Pay & report felt lost','Those cards kept drifting to Explore or “not sure”','Moved Pay & report to the item and cubby screens'],
+          ['Profile became a catch-all','About 11 of 30 cards ended up there','Kept Profile as the account hub']]},
         {kind:'sitemaps',sub:1,title:'Finished sitemaps',maps:[
           {label:'Cubby App',root:'Cubby App',branches:[
             ['Home',[['Shopping basket',['Pickup instructions','Report an issue']],['My cubby hub location',['Report an issue']],'Local cubby hub inventory',['Cubby hub updates',[],'Being cleaned or serviced'],['Community board',['Interact with a thread','Recipe card'],'Message threads, local events, recipes']]],
@@ -268,7 +273,7 @@ const WORK=[
             ['Drop off a sale item',['Enter drop-off code',['Photo proof + upload',[],'cubby opens']]],
             ['Volunteer check-in',['Enter code','Cubbies to check',['Cubby opens',[],'volunteer'],'Log temp and photo']],
             ['Report a problem',[['Report form',[],'cubby mode']]]],
-            note:[['On every screen:','Help, Door didn’t open, New here?, Still there?'],['Shared screen:','Pickups, drop-offs and check-ins use one Enter code screen.']]}]}]},
+            note:[['On every screen','Help, Door didn’t open, New here?, Still there?'],['Shared screen','Pickups, drop-offs and check-ins use one Enter code screen.']]}]}]},
       // (J, 2026-11-30: "lo-fi sketches", not "my lo-fi sketches", and all of them, the app's apart from
       // the kiosk's; the team's lo-fi screens were all different, so the mid-fi screens replace them.
       // The sketches are J's section of the Prototypes file's Lo Fi page, captioned with their frame
@@ -306,23 +311,8 @@ const WORK=[
               ['cubby/sketch/pick-4-kiosk-browse.webp','Kiosk sketch: Free right now, a list of items with a Take it button on each','Browse donations','view donations',1],
               ['cubby/sketch/pick-5-kiosk-opens.webp','Kiosk sketch: 05 is open, take your sourdough and close the door','Cubby opens','take it',1],
               ['cubby/sketch/pick-6-kiosk-thanks.webp','Kiosk sketch: Picked up! Enjoy, neighbor, with three ways to say thanks','Say thanks','closes door',1],
-              ['cubby/sketch/drop-5-kiosk-opens.webp','Kiosk sketch: 05 is open, place your sourdough inside and close the door','Cubby opens (drop off)',undefined,1]]]]},
-        {kind:'strips',sub:1,title:'Mid-fidelity wireframes',strips:[
-          ['App',[['cubby/mid/m-onb-welcome.webp','Mid-fidelity wireframe: Welcome','Welcome'],['cubby/mid/m-onb-how.webp','Mid-fidelity wireframe: How Cubby works','How Cubby works'],
-            ['cubby/mid/m-onb-phone.webp','Mid-fidelity wireframe: Phone number','Phone number'],['cubby/mid/m-onb-home.webp','Mid-fidelity wireframe: Pick your home Cubby','Pick your home Cubby'],
-            ['cubby/mid/m-onb-in.webp','Mid-fidelity wireframe: You’re in','You’re in'],['cubby/mid/m-explore.webp','Mid-fidelity wireframe: Explore','Explore'],
-            ['cubby/mid/m-search.webp','Mid-fidelity wireframe: Search tapped','Search tapped'],['cubby/mid/m-results.webp','Mid-fidelity wireframe: Results','Results'],
-            ['cubby/mid/m-filters.webp','Mid-fidelity wireframe: Filters','Filters'],['cubby/mid/m-bag.webp','Mid-fidelity wireframe: Shopping bag','Shopping bag'],
-            ['cubby/mid/m-pickup.webp','Mid-fidelity wireframe: Pickup details','Pickup details'],['cubby/mid/m-neighbor.webp','Mid-fidelity wireframe: a neighbor’s profile, with their listings','Neighbor profile'],
-            ['cubby/mid/m-listing.webp','Mid-fidelity wireframe: Listing detail','Listing detail'],['cubby/mid/m-reviews.webp','Mid-fidelity wireframe: All reviews','All reviews'],
-            ['cubby/mid/m-report.webp','Mid-fidelity wireframe: Report sheet','Report sheet'],['cubby/mid/m-review.webp','Mid-fidelity wireframe: Leave a review','Leave a review']]],
-          ['Kiosk',[['cubby/mid/k-idle.webp','Mid-fidelity kiosk wireframe: Idle screen','Idle screen'],['cubby/mid/k-home.webp','Mid-fidelity kiosk wireframe: Locker home','Locker home'],
-            ['cubby/mid/k-details.webp','Mid-fidelity kiosk wireframe: Add item details','Add item details'],['cubby/mid/k-opens-drop.webp','Mid-fidelity kiosk wireframe: Cubby opens for a drop off','Cubby opens (drop off)'],
-            ['cubby/mid/k-thanks.webp','Mid-fidelity kiosk wireframe: Thanks, neighbor','Thanks, neighbor'],['cubby/mid/k-browse.webp','Mid-fidelity kiosk wireframe: Browse donations','Browse donations'],
-            ['cubby/mid/k-say-thanks.webp','Mid-fidelity kiosk wireframe: Say thanks','Say thanks'],['cubby/mid/k-code.webp','Mid-fidelity kiosk wireframe: Enter code','Enter code'],
-            ['cubby/mid/k-photo-proof.webp','Mid-fidelity kiosk wireframe: Photo proof','Photo proof'],['cubby/mid/k-check.webp','Mid-fidelity kiosk wireframe: Cubbies to check','Cubbies to check'],
-            ['cubby/mid/k-log.webp','Mid-fidelity kiosk wireframe: Log temp and photo','Log temp and photo'],['cubby/mid/k-help.webp','Mid-fidelity kiosk wireframe: Help','Help'],
-            ['cubby/mid/k-door.webp','Mid-fidelity kiosk wireframe: Door didn’t open','Door didn’t open'],['cubby/mid/k-new-here.webp','Mid-fidelity kiosk wireframe: New here?','New here?']],1]]}]},
+              ['cubby/sketch/drop-5-kiosk-opens.webp','Kiosk sketch: 05 is open, place your sourdough inside and close the door','Cubby opens (drop off)',undefined,1]]]]}]},
+        // (The mid-fi app and kiosk strips that followed went at J's request, 2026-12-07.)
       // (J, 2026-12-01: "introduce our branding, like the brand color, typography, like design system",
       // before the testing, so the jump from the gray mid-fi to the green hi-fi screens is explained.
       // Every name, value and line is the team's: the style guide frames on the Prototypes file's Visual
@@ -365,14 +355,15 @@ const WORK=[
         // Testing slide (234:30). The boards are exported small, so no name in them reads. Both photos
         // are Round 1 sessions: they're on its board. Each board's two rows of five sessions are laid
         // side by side in the -strip copy, so a round fits across the column; phones get the board.)
-        {kind:'tested',sub:1,title:'How we tested',lead:'The same test in both rounds: Round 1 on the first hi-fi prototype, Round 2 on the second.',
+        {kind:'tested',sub:1,title:'How we tested',lead:'The same test in both rounds, on the first hi-fi prototype and then the second.',
           facts:CUBBY_FACTS,
           photos:[['cubby/testing/phone.webp','A participant trying the Cubby prototype on a phone at a kitchen counter'],['cubby/testing/laptop.webp','A participant trying the Cubby prototype on a laptop']],
           boards:[['cubby/testing/round1-strip.webp','The team’s FigJam notes from the 10 Round 1 sessions, a notes table and an SUS and NPS sheet for each participant, shown too small to read','Round 1, 10 sessions','cubby/testing/round1.webp']]},
-        {kind:'findings',sub:1,title:'First hi-fi iteration',lead:'Round 1 prototype, the version we tested.',
-          items:[['Checkout felt confusing','Reserve, message and checkout used mismatched status labels, and people didn’t know why they had to message the seller.',['cubby/app/r1-basket.webp','Round 1 basket: a bag of apples marked Accepted, with Message and Checkout buttons side by side']],
-            ['Posting was hidden','The community board’s add button sat inside the prompts, so people couldn’t tell where to post.',['cubby/app/r1-board.webp','Round 1 community board: this week’s prompt and the latest posts, with no button to add your own']],
-            ['Free and donated got mixed up','Free sales and donations blurred together, which caused confusion at kiosk drop-off.',['cubby/app/r1-list.webp','Round 1 List an item: photos, a name, then Free or Sell it chips halfway down the form']]]}]},
+        // (J, 2026-12-07: simpler text on both rounds' cards, one short line under each finding.)
+        {kind:'findings',sub:1,title:'First hi-fi iteration',
+          items:[['Checkout felt confusing','People didn’t know why they had to message the seller.',['cubby/app/r1-basket.webp','Round 1 basket: a bag of apples marked Accepted, with Message and Checkout buttons side by side']],
+            ['Posting was hidden','The add button sat inside the board’s prompts.',['cubby/app/r1-board.webp','Round 1 community board: this week’s prompt and the latest posts, with no button to add your own']],
+            ['Free and donated got mixed up','That caused confusion at kiosk drop-off.',['cubby/app/r1-list.webp','Round 1 List an item: photos, a name, then Free or Sell it chips halfway down the form']]]}]},
       // (J, 2026-12-01, later: Round 2 laid out like Round 1, without the recordings of the coded app: how
       // we tested with photos from the Round 2 sessions, what the round found, then the result. The
       // photos are P01 and P05 on the team's ROUND 2 board (neither shows a face; P01 is cropped below
@@ -384,21 +375,19 @@ const WORK=[
           facts:CUBBY_FACTS,
           photos:[['cubby/testing/r2-couch.webp','A participant on a couch trying the Cubby prototype on a phone, seen from behind'],['cubby/testing/r2-table.webp','A participant trying the Cubby prototype on a phone lying on a table']],
           boards:[['cubby/testing/round2-strip.webp','The team’s FigJam notes from the 10 Round 2 sessions, a notes table and an SUS and NPS sheet for each participant, shown too small to read','Round 2, 10 sessions','cubby/testing/round2.webp']]},
-        {kind:'findings',sub:1,title:'Second hi-fi iteration',lead:'Round 2 prototype, after testing.',
-          items:[['Checkout is clear when messaging the seller is not required','Participants correctly named the pickup code, Cubby, and steps.',['cubby/app/basket.webp','Round 2 basket: Blueberry muffins with a Check out button, and Chat to make an offer under it']],
-            ['The community board’s add action is easier to find','Most participants reached Add yours from the Home card or the board without searching, and one said it was easier than before.',['cubby/app/board.webp','Round 2 community board: this week’s prompt, Share your favorite fall recipe, with an Add yours button']],
-            ['Reviews are easy to reach from the listing preview, seller rating, seller name, or basket','Nine of ten found the review without difficulty.',['cubby/app/listing.webp','Round 2 listing for Blueberry muffins: Expires by Fri, Nov 6, and the seller row, whose rating opens the reviews']]]},
+        {kind:'findings',sub:1,title:'Second hi-fi iteration',
+          items:[['Checkout is clear','Messaging the seller became optional, and people knew their pickup code, Cubby and steps.',['cubby/app/basket.webp','Round 2 basket: Blueberry muffins with a Check out button, and Chat to make an offer under it']],
+            ['Posting is easier to find','Most people reached Add yours without searching.',['cubby/app/board.webp','Round 2 community board: this week’s prompt, Share your favorite fall recipe, with an Add yours button']],
+            ['Reviews are easy to reach','They open from the listing, the seller or the basket.',['cubby/app/listing.webp','Round 2 listing for Blueberry muffins: Expires by Fri, Nov 6, and the seller row, whose rating opens the reviews']]]},
         // The deck's Round 1 and Round 2 numbers for the tasks it measured, then SUS and NPS (slide 95).
         {kind:'results',sub:1,title:'Validation',
           rows:[['Find something for sale near you','8 of 10 found it easily','10 of 10 found it easily'],
             ['Find a review','2 of 10 found it easily','9 of 10 found it easily'],
             ['List or donate an item','3 of 10 mixed up Free and Sell','10 of 10 listed it easily'],
             ['Explore community board and post a recipe','4 of 10 posted easily','9 of 10 posted easily']]},
-        {kind:'statcards',cols:2,stats:[['83 → 90.75','SUS score, Round 1 vs Round 2',1],['60 → 80','NPS score, Round 1 vs Round 2',1]]}]},
-      {nav:'Impact',parts:[
-        {kind:'statcards',cols:2,eyebrow:'Social Impact',title:'Our goal: a 10-Cubby pilot',lead:'10 neighborhoods, 1 Cubby each.',
-          stats:[['about 15 t','of food saved a year (projected), about what an average UK community fridge saves in a year',1],['about 67 t','of CO₂ avoided a year (projected)',1]],
-          caption:'Projected: 10 Cubbies × about 4 kg of food a day × 365 ≈ 14.6 t a year. Carbon uses EPA WARM v16: 4.59 kg CO₂e per kg of food. UK average: 10,438 t across 700+ fridges, just under 15 t each (Hubbub, 2024).'}]},
+        // (J, 2026-12-07: say what each score is. These are the scales' standard ranges.)
+        {kind:'statcards',cols:2,stats:[['83 → 90.75','How easy it was to use. System Usability Scale (SUS) score out of 100, Round 1 vs Round 2',1],
+          ['60 → 80','How likely people were to recommend it. Net Promoter Score (NPS) from −100 to 100, Round 1 vs Round 2',1]]}]},
       // (J, 2026-12-01: the final iteration belongs in the deliverables: "put final deliverables and then
       // show the high fidelity, like the flow of the app, and then introduce the Cubby hub, and then the
       // Cubby kiosk flow". The coded app that played here before is gone: "we don't need to show it".)
@@ -440,14 +429,20 @@ const WORK=[
         // (J, 2026-11-30: the green poster cropped to the white one's 2:3 so they line up, both filling the
         // column, then one wide poster; the other four and the "Also delivered" line went)
         {kind:'pictures',cls:'work-pictures--look',images:[['cubby/look/share.webp','A wide poster: Cubby helps neighbors share extra food and goods through lockers on their block, with two phones and Oats the bird']]}]},
+      // (J, 2026-12-07: the social impact moved here from its own section after Round 2, in place of the
+      // three next-step cards; "Make it work" went, since the app is already built, and Expand the
+      // network and Scale stay under it.)
       {nav:'Next & Reflection',parts:[
-        {kind:'grid',numbered:true,eyebrow:'Next Steps',title:'What’s next for Cubby?',items:[['Make it work','Vibe code the app and test it with physical Cubbies'],['Expand the network','Partner with local food banks, markets, bakeries and volunteers'],['Scale','Open Cubby locations across the country']]},
-        // J asked for the reflection to be written for them (2026-11-26). Drafted only from what this
-        // case study shows: J's kiosk, the Free and Sell mix-up and its Round 2 numbers. J to check it.
+        {kind:'statcards',cols:2,eyebrow:'Next Steps',title:'What’s next for Cubby?',lead:'Our goal is a 10-Cubby pilot, 1 Cubby in each of 10 neighborhoods.',
+          stats:[['about 15 t','of food saved a year (projected), about what an average UK community fridge saves in a year',1],['about 67 t','of CO₂ avoided a year (projected)',1]],
+          caption:'Projected from 10 Cubbies × about 4 kg of food a day × 365 ≈ 14.6 t a year. Carbon uses EPA WARM v16, 4.59 kg CO₂e per kg of food. The UK average is 10,438 t across 700+ fridges, just under 15 t each (Hubbub, 2024).'},
+        {kind:'grid',items:[['Expand the network','Partner with local food banks, markets, bakeries and volunteers'],['Scale','Open Cubby locations across the country']]},
+        // J asked for the reflection to be written for them (2026-11-26), and on 2026-12-07 for what J
+        // learned and what was hard, with no testing in it. Drafted only from what this case study
+        // shows (three places for one service, a walk-up kiosk with no account). J to check it.
         {kind:'text',sub:1,title:'Reflection',body:[
-          'I designed the Cubby kiosk from my first lo-fi sketches to the final hi-fi screens, and kept it to four big choices, with no account needed and the same help on every screen.',
-          'Testing showed how much one choice can matter. In Round 1, free items and donations blurred together, which caused confusion at kiosk drop-off, and 3 of 10 testers mixed up Free and Sell. Once Give or sell became the first question, all 10 listed easily.',
-          'The biggest lesson for me: an app, a hub and a kiosk only feel like one product when every choice means the same thing in all three.']}]},
+          'The hardest part was making one service work across an app, a locker hub and a kiosk. A choice like giving something away had to look and work the same in all three. The kiosk was hard in its own way. People walk up with no account and little time, so every screen had to make sense at a glance.',
+          'I learned that an app, a hub and a kiosk only feel like one product when every choice means the same thing in all three. I also learned to design for the moment. At the kiosk, that meant four big choices and the same help on every screen.']}]},
     ]},
   {id:'content-plus',name:'ContentPlus',icon:'content-plus/thumb.jpg',page:['Case study','projects/content-plus.html'],
     kicker:'Student Team Project',title:'ContentPlus',
@@ -509,14 +504,6 @@ const WORK=[
           ['Build','I used AI to create working HTML, CSS, and JavaScript prototypes.'],['Test','I tested the output with checklist criteria instead of trusting the visual result.'],
           ['Repeat','I updated prompts and prototype logic based on what failed.']],
         loop:'back to analyze'},
-      {nav:'System Logic',kind:'grid',eyebrow:'System Logic Under The Surface',title:'The hard part was what the screen had to remember.',
-        lead:'Once the prototype became interactive, I had to define the invisible rules behind the interface. These were the concepts that made the project more like an embedded HMI than a normal website.',
-        items:[['State','A state is where the system currently is, like Home, Navigation, Media, Vehicle, Settings, or Settings Locked.'],
-          ['Transition','A transition is the move from one state to another, such as pressing Page to move from Home to Navigation.'],
-          ['Trigger','A trigger is what causes the system to change, like a button press, a low-fuel event, or an incoming call.'],
-          ['Guard rule','A guard rule decides whether a change is allowed, like blocking Settings while the motorcycle is moving.'],
-          ['Overlay','An overlay interrupts the normal screen when something important happens, such as Low Fuel or Incoming Call.'],
-          ['Edge case','An edge case is the situation that breaks the simple version of the design, like receiving a call while another prompt is active.']]},
       {nav:'Iterations',kind:'iterations',eyebrow:'Iteration Process',title:'From prompting to system thinking.',
         lead:'At the beginning of this project, I thought the hardest part would be building the dashboard interface. After three iterations, I realized the bigger challenge was learning how to communicate system logic clearly enough for AI to build it without guessing.',
         body:'Each iteration taught me something different. The first showed me the limits of a generic prompt. The second helped me understand the cost of long chats, token limits, and visual replication problems. The final iteration with Codex gave me the strongest result, but it also proved that AI still needs detailed guidance, testing, and human decision-making.',
@@ -527,48 +514,31 @@ const WORK=[
           ['Real Sportster S','framer/D8lnO25Pv5egG1p5e3wVPiQpt2M-1024.webp','Photo of the real Harley-Davidson dashboard','Actual Sportster S reference image used to judge shape, hierarchy, and visual accuracy.']]],
         items:[
           {label:'Iteration 1 / Claude Sonnet 4.6',title:'Starting with the logic',
-            body:['For the first iteration, I gave Claude all of my motorcycle dashboard logic documents and asked it to create a prototype. My main mistake was making the prompt too general and expecting the AI to understand the full system at once. Claude understood some of the logic, but the visual design was weak. The result felt more like a logic test than a realistic Harley-Davidson dashboard prototype.'],
-            worked:['The prototype started to follow the system logic from my documents.','Claude understood some of the dashboard structure.','The process showed me that detailed documentation matters.','It gave me a starting point for testing embedded UI logic.'],
-            didnt:['The prompt was too broad and not specific enough.','Claude made assumptions instead of asking questions.','The visual design did not look close to the actual dashboard.','I treated the AI like it could solve the whole project at once.'],
             takeaway:'Prompting is part of the design process. I should have asked Claude to plan first, break the project into smaller parts, and ask me questions before making decisions.'},
           {label:'Iteration 2 / Claude Opus 4.7',title:'Trying to improve the visual design',
-            body:['For the second iteration, I tried to make the dashboard look closer to the real Harley-Davidson Sportster S display. At first, I continued from the previous Claude chat, but the chat had become too long, so Claude started losing context and using tokens quickly. I then started a fresh chat with Opus and worked more step by step. The result improved and felt more like a circular motorcycle dashboard, but it still did not fully match the reference.'],
-            shots:[['framer/Ci0Uc7sCcrFZINOPD9y9HeSC6Yc-1024.webp','Cleaned-up reference image','Cleaned reference image used later to guide the final Codex build.'],
-              ['framer/pEu8rqpmeXya9DLouL8Lz93Z2w-1024.webp','A further iteration 2 screen',''],['framer/ScuZrwHb0pwG4dgiTMexiCRY1IA-1024.webp','A further reference image','']],
-            worked:['Starting a fresh chat improved the results.','Breaking the work into smaller steps helped Claude perform better.','The dashboard became more circular and more motorcycle-like.','The logic still worked fairly well because the original documents were detailed.','I learned how important model choice is for complex design tasks.'],
-            didnt:['Continuing the old chat caused context and token problems.','Claude struggled to replicate the dashboard accurately from reference images.','The bottom curved notch was especially difficult to recreate.','Some visual fixes broke other parts of the design.','Token limits slowed the process and made experimentation harder.'],
             takeaway:'AI is not always good at visual precision, especially when the design depends on specific shapes, spacing, and proportions. A fresh chat, a clear plan, and smaller prompts produced better results than one long overloaded conversation.'},
           {label:'Iteration 3 / Codex GPT-5.5',title:'Building the strongest prototype',
-            body:['For the third and final iteration, I switched from Claude to Codex, which made the process smoother and gave me more room to experiment. This time, I started with a clearer process. Before adding all the logic, I focused on replicating the home screen as closely as possible.',
-              'The first result was better than earlier versions, but it still needed refinement. I realized my reference image was a low-quality YouTube screenshot, so I used Gemini to clean it up and remove the background. After giving Codex the improved reference, the design became much closer.',
-              'A method that helped a lot was drawing on screenshots to mark problem areas. When I did not know how to describe a shape, I asked AI what to call it, then used that wording to write more specific prompts.'],
-            shots:[['framer/58ioPSq9GfaPyLCCr3XzftgSJw-1024.webp','Iteration 3 home page','Iteration 3: Home page']],
-            worked:['Codex handled the project more smoothly than Claude.','It was better at recreating the dashboard from reference images.','Token limits were less disruptive.','Starting with the home screen helped control the design.','Using a cleaned-up reference image improved the visual result.','Screenshot markup helped me explain specific design problems more clearly.'],
-            didnt:['The bottom curved notch still required many prompts to fix.','Adding the same visual system to every page caused layout issues.','Some shapes overlapped when new design elements were added.','A few logic items still did not work perfectly.','Bottom information icons like fuel, time, and other indicators needed more polish.','When I tried to add too many visual details, parts of the design broke.'],
             takeaway:'Codex gave me the strongest result, but it still required constant direction. The biggest improvement came from combining clear system documents, better reference images, smaller tasks, and visual markup.'}]},
-      {nav:'Final Prototype',kind:'prototype',eyebrow:'Final Prototype',title:'Stage 29 tested the full system, not only one screen',
-        lead:'The final prototype included multiple sections, locked states, and prompt overlays. These screenshots show the kinds of states I checked during manual testing.',
-        sim:['Try the logic','Press Page to step through the five sections, then switch between Riding and Parked to see the guard rule lock or unlock Settings. Raise Low Fuel or Incoming Call to interrupt the screen with an overlay, or raise both to find an edge case.'],
-        states:['The states I checked',[[HMI_SHOT.home,'Home','Stage 29 prototype, Home state'],[HMI_SHOT.navigation,'Navigation','Stage 29 prototype, Navigation state'],
-          [HMI_SHOT.media,'Media','Stage 29 prototype, Media state'],[HMI_SHOT.vehicle,'Vehicle','Stage 29 prototype, Vehicle state'],
-          [HMI_SHOT.locked,'Settings locked','Stage 29 prototype, Settings locked state'],[HMI_SHOT.lowfuel,'Low Fuel overlay','Stage 29 prototype, Low Fuel overlay state'],
-          [HMI_SHOT.call,'Incoming Call overlay','Stage 29 prototype, Incoming Call overlay state']]]},
       {nav:'Measured',kind:'score',eyebrow:'How I Measured The Prototype',title:'AI checklist plus manual testing.',
         lead:'To measure the prototype, I used two types of testing: an AI-assisted checklist and my own manual review. The checklist helped me evaluate structure and logic, while manual testing helped me catch visual and interaction problems that were easier to notice by actually using the prototype.',
         methods:[['AI checklist testing','The checklist turned the prototype into measurable criteria instead of relying only on opinion. It helped me check expected logic, states, guard rules, overlays, and page structure.'],
           ['Manual testing','Manual testing helped me evaluate the prototype like a designer. I could see when shapes overlapped, when the hierarchy felt off, or when something technically worked but did not feel polished.'],
           ['What I learned from both','The checklist was best for structure and logic. Manual testing was best for visual quality, interaction feel, and whether the design matched my intention.']],
         score:['FINAL MANUAL SCORE','88 / 90','97.78% passed on the Stage 29 manual checklist.'],parts:[['Appearance','20 / 21'],['Manual logic','68 / 69'],['Failed','2'],['Untestable','0']]},
-      {nav:'Why It Was Harder',kind:'harder',eyebrow:'Why Vibe Coding Was Harder Here',title:'Visual similarity was not enough',
-        body:['AI tools perform well with common requests like “build me an app” or “make a landing page.” There are millions of those examples in their training data. An embedded motorcycle dashboard is not one of those things.',
-          'Claude, Codex, or Figma Make could draw a screen that looked close. What they struggled with was the logic underneath the screen: the rules that decide what should happen when the rider presses the Page button while a Low Fuel warning is active, the vehicle is moving, and the headset is disconnected.',
-          'Figma can hide that complexity, because static screens never have to answer “what happens next.” HTML has to. That forced me to think like an engineer as much as a designer.'],
-        img:['framer/D8lnO25Pv5egG1p5e3wVPiQpt2M-1024.webp','Photo of the real Harley-Davidson dashboard','Actual Sportster S reference image used to judge shape, hierarchy, and visual accuracy.'],
-        pull:['The realization','Visual similarity was not enough. The prototype also needed correct logic, and that is where AI needed the most direction from me.']},
-      {nav:'Reflection',kind:'text',eyebrow:'Final Reflection',title:'This project changed how I think about UX screens',
-        lead:'This project helped me see that UX design is not only about screens. It is also about the logic underneath the screens.',
-        body:['Working with AI pushed me closer to how designers and engineers communicate, because I had to describe states, triggers, guard rules, overlays, and edge cases instead of only describing how the UI should look.',
-          'I also learned that creative ownership matters more when AI is involved. AI helped me build faster, but I still had to decide what counted as good, what counted as unsafe, what needed to be tested, and what failures should stay visible in the final story.']},
+      // (2026-12-07, J: "put the final prototype under final manual score". It had come right after the
+      // three decisions; now the score says how it did and the simulator lets you try it. Its old title
+      // and lead, "Stage 29 tested the full system…", went at J's request, so "Try the logic" leads.)
+      {nav:'Final Prototype',kind:'prototype',eyebrow:'Final Prototype',title:'Try the logic',
+        lead:'Press Page to step through the five sections, then switch between Riding and Parked to see the guard rule lock or unlock Settings. Raise Low Fuel or Incoming Call to interrupt the screen with an overlay, or raise both to find an edge case.',
+        states:['The states I checked',[[HMI_SHOT.home,'Home','Stage 29 prototype, Home state'],[HMI_SHOT.navigation,'Navigation','Stage 29 prototype, Navigation state'],
+          [HMI_SHOT.media,'Media','Stage 29 prototype, Media state'],[HMI_SHOT.vehicle,'Vehicle','Stage 29 prototype, Vehicle state'],
+          [HMI_SHOT.locked,'Settings locked','Stage 29 prototype, Settings locked state'],[HMI_SHOT.lowfuel,'Low Fuel overlay','Stage 29 prototype, Low Fuel overlay state'],
+          [HMI_SHOT.call,'Incoming Call overlay','Stage 29 prototype, Incoming Call overlay state']]]},
+      // (2026-12-07, J: "Why vibe coding was harder" and "The realization" said what the reflection said,
+      // so the three are one, cut down to J's own points. The Sportster photo they had is in Iterations.)
+      {nav:'Reflection',kind:'text',eyebrow:'Final Reflection',title:'Visual similarity was not enough',
+        body:['AI tools are good at common requests like an app or a landing page, and an embedded motorcycle dashboard is not one of those. Claude, Codex and Figma Make could draw a screen that looked close. What they struggled with was the logic underneath, like what should happen when the rider presses Page during a Low Fuel warning while the bike is moving.',
+          'That changed how I think about UX screens. Static screens never have to answer what happens next, but code does. I had to think like an engineer as much as a designer and describe states, guard rules and overlays, not only how the UI looks. AI helped me build faster, but I still decided what counted as good, what was unsafe and what needed testing.']},
     ]},
   {id:'finra',name:'FINRA x SCADpro',icon:'framer/j90JLu2USyq46GRLYCzX1TgsCc-1024.webp',page:['Summary','projects/finra-scadpro.html'],
     kicker:'Sponsored student team project, NDA summary',title:'FINRA x SCADpro',
@@ -747,15 +717,15 @@ const SECTION={
       <div class="work-compare-grid">${shots.map(([tag,src,alt,cap],i)=>`<div class="room-unit" style="--d:${i}">${frame([src,alt,cap],tag)}</div>`).join('')}</div></div>
     <ol class="work-iters">${s.items.map((it,i)=>`<li class="work-iter ice room-unit">
       <p class="work-iter__label"><span>${num(i)}</span>${esc(it.label)}</p><h4>${esc(it.title)}</h4>
-      ${it.body.map(t=>`<p class="work-iter__p">${esc(t)}</p>`).join('')}
+      ${(it.body||[]).map(t=>`<p class="work-iter__p">${esc(t)}</p>`).join('')}
       ${it.shots?`<div class="work-iter__shots">${it.shots.map(sh=>frame(sh)).join('')}</div>`:''}
-      <div class="work-verdicts">${list('yes','What worked',it.worked)}${list('no','What did not work',it.didnt)}</div>
+      ${it.worked?`<div class="work-verdicts">${list('yes','What worked',it.worked)}${list('no','What did not work',it.didnt)}</div>`:''}
       <p class="work-keyline"><span>Key takeaway</span>${esc(it.takeaway)}</p>
     </li>`).join('')}</ol>`;
   },
   // The final build: the simulator from its case study, right here (b-sim.js: the page's own
   // markup and logic, state machine included), then the states I checked drifting past.
-  prototype:s=>`${head(s)}<h4 class="work-subhead">${esc(s.sim[0])}</h4><p class="work-block__sub">${esc(s.sim[1])}</p>
+  prototype:s=>`${head(s)}${s.sim?`<h4 class="work-subhead">${esc(s.sim[0])}</h4><p class="work-block__sub">${esc(s.sim[1])}</p>`:''}
     <div class="work-sim room-unit">${SIM_HTML}</div>
     <div class="work-block"><h4 class="work-subhead">${esc(s.states[0])}</h4>
       ${ticker(s.states[0],'',s.states[1].length,(k,clone)=>`<figure>${img(s.states[1][k][0],clone?'':s.states[1][k][2])}<figcaption>${esc(s.states[1][k][1])}</figcaption></figure>`,' work-ticker--states')}</div>`,
@@ -765,10 +735,10 @@ const SECTION={
     <p class="work-lesson room-unit"><span>${esc(s.pull[0])}</span> ${esc(s.pull[1])}</p>`,
   // ---- Blocks for the fuller case studies (Cubby); a section can stack several with `parts`. ----
   // The opening: the pitch, how it works, the team, my part, and the product on its set.
-  intro:s=>`${head(s)}${(s.body||[]).map(t=>`<p>${esc(t)}</p>`).join('')}
+  // (My contribution comes first since J, 2026-12-07, above the section's title.)
+  intro:s=>`${s.list?list(s.list):''}${head(s)}${(s.body||[]).map(t=>`<p>${esc(t)}</p>`).join('')}
     ${s.how?`<ol class="work-how">${s.how.map((t,i)=>`<li class="ice room-unit" style="--d:${i}"><span>${num(i)}</span>${esc(t)}</li>`).join('')}</ol>`:''}
     ${s.team?`<h4 class="work-label">${esc(s.team[0])}</h4><ul class="work-team">${s.team[1].map(([n,r,me],i)=>`<li class="ice room-unit${me?' is-me':''}" style="--d:${i%3}"><b>${esc(n)}</b>${esc(r)}</li>`).join('')}</ul>`:''}
-    ${s.list?list(s.list):''}
     ${s.image?`<figure class="work-figure ice room-unit">${img(s.image[0],s.image[1])}</figure>`:''}`,
   // Big numbers as cards (the ones marked hot in the warm accent).
   statcards:s=>`${head(s)}<ul class="work-statcards work-statcards--${s.cols||3}">${s.stats.map(([n,l,hot],i)=>`<li class="ice room-unit${hot?' is-hot':''}" style="--d:${i%3}"><b>${esc(n)}</b>${esc(l)}</li>`).join('')}</ul>${s.caption?`<p class="work-caption">${esc(s.caption)}</p>`:''}`,
@@ -791,20 +761,26 @@ const SECTION={
     ${s.cards?`<div class="work-pair">${s.cards.map(([l,t],i)=>`<div class="work-card ice room-unit" style="--d:${i}"><p class="work-tag${i?' work-tag--warm':''}">${esc(l)}</p><p>${esc(t)}</p></div>`).join('')}</div>`:''}`,
   // Labelled cells in one tile.
   cells:s=>`${head(s)}<div class="work-cells ice room-unit">${s.cells.map(([l,t])=>`<div><p class="work-tag">${esc(l)}</p><p>${esc(t)}</p></div>`).join('')}</div>`,
-  // A persona, what worries them beside what they need ([concern, need, more needs]), then their
-  // journey stage by stage: how it feels, what they think, the pain point and the solution
-  // ([stage, feeling, thought, pain, fix]; no pain point shows the deck's "Additional feature").
-  persona:s=>`<article class="work-persona room-unit">${img(s.photo[0],s.photo[1])}<div><p class="work-tag">${esc(s.tag)}</p><h4>${esc(s.name)}</h4>
-      <p class="work-persona__facts">${esc(s.facts)}</p><p class="work-persona__bio">${esc(s.bio)}</p><blockquote>${esc(s.quote)}</blockquote></div></article>
-    ${s.needs?`<div class="work-concerns room-unit" role="table" aria-label="${esc(s.name)}’s concerns and needs"><div role="row"><p class="work-tag" role="columnheader">Concerns</p><p class="work-tag work-tag--warm" role="columnheader">Needs</p></div>
-      ${s.needs.map(([c,...n])=>`<div role="row"><p class="work-concerns__c" role="cell">${esc(c)}</p><p class="work-concerns__n" role="cell">${n.map(t=>`<span>${esc(t)}</span>`).join('')}</p></div>`).join('')}</div>`:''}
-    <ol class="work-journey" aria-label="${esc(s.name)}’s journey">${s.journey.map(([st,feel,thought,pain,fix],i)=>`<li class="ice room-unit" style="--d:${i}"><p class="work-journey__n">Stage ${i+1}</p>
-      <p class="work-journey__stage">${esc(st)}</p><p class="work-journey__feel">${esc(feel)}</p><p class="work-journey__thought">${esc(thought)}</p><p class="work-journey__pain${pain?'':' is-none'}">${esc(pain||'Additional feature')}</p><p class="work-journey__fix">${esc(fix)}</p></li>`).join('')}</ol>
+  // A persona, laid out like the team's deck (J, 2026-12-07): who they are, then what they struggle with
+  // beside what they need, a row each so the two line up ([struggle, need, more needs]) under the
+  // deck's lime labels, then the deck's own journey map for them, which opens in the zoom view on a
+  // click (a modified click still opens the big copy in a tab).
+  // (A journey as stage cards, [stage, feeling, thought, pain, fix], stays possible as `journey`.)
+  persona:s=>`${head(s)}<article class="work-persona room-unit">${img(s.photo[0],s.photo[1])}<div class="work-persona__copy"><p class="work-tag work-tag--plain">${esc(s.tag)}</p><h4>${esc(s.name)}</h4>
+      <p class="work-persona__facts">${esc(s.facts)}</p><p class="work-persona__bio">${esc(s.bio)}</p><blockquote>${esc(s.quote)}</blockquote></div>
+    ${s.needs?`<div class="work-sn" role="table" aria-label="${esc(s.name)}’s struggles and needs"><div class="work-sn__row" role="row"><p role="columnheader"><span class="work-sticker">Struggles</span></p><p role="columnheader"><span class="work-sticker">Needs</span></p></div>
+      ${s.needs.map(([c,...n])=>`<div class="work-sn__row" role="row"><p role="cell"><span>${esc(c)}</span></p><p role="cell">${n.map(t=>`<span>${esc(t)}</span>`).join('')}</p></div>`).join('')}</div>`:''}</article>
+    ${s.map?`<figure class="work-journeymap room-unit"><figcaption><span class="work-sticker">Journey Map</span></figcaption>
+      <div class="work-journeymap__frame ice"><a class="work-journeymap__open" href="${IMG}${s.map[2]||s.map[0]}" target="_blank" rel="noopener" data-zoom="${esc(s.name)}" aria-haspopup="dialog" aria-label="Zoom in on ${esc(s.name)}’s journey map">${img(s.map[0],s.map[1],'',' width="2400" height="1136"')}<span class="work-zoomchip" aria-hidden="true"><svg class="room-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>Zoom in</span></a></div></figure>`:''}
+    ${s.journey?`<ol class="work-journey" aria-label="${esc(s.name)}’s journey">${s.journey.map(([st,feel,thought,pain,fix],i)=>`<li class="ice room-unit" style="--d:${i}"><p class="work-journey__n">Stage ${i+1}</p>
+      <p class="work-journey__stage">${esc(st)}</p><p class="work-journey__feel">${esc(feel)}</p><p class="work-journey__thought">${esc(thought)}</p><p class="work-journey__pain${pain?'':' is-none'}">${esc(pain||'Additional feature')}</p><p class="work-journey__fix">${esc(fix)}</p></li>`).join('')}</ol>`:''}
     ${s.key?`<p class="work-legend work-legend--journey" aria-hidden="true"><span class="is-pain">Pain point</span><span class="is-fix">Solution</span></p>`:''}`,
-  // What a study found, and what changed because of it.
-  changes:s=>`${head(s)}<ol class="work-changes">${s.items.map(([found,detail,changed],i)=>`<li class="ice room-unit" style="--d:${i%2}"><span class="work-changes__n">${num(i)}</span>
-    <div><p class="work-tag">${esc(s.labels[0])}</p><p class="work-changes__h">${esc(found)}</p>${detail?`<p>${esc(detail)}</p>`:''}</div>
-    <div class="work-changes__fix"><p class="work-tag work-tag--warm">${esc(s.labels[1])}</p><p class="work-changes__h">${esc(changed)}</p></div></li>`).join('')}</ol>`,
+  // What a study found beside what changed because of it, a row each between thin lime rules, under the
+  // deck's lime labels (J, 2026-12-07). Phones stack each row, the change after an arrow.
+  changes:s=>`${head(s)}<div class="work-changes"><div class="work-changes__head" aria-hidden="true"><span class="work-sticker">${esc(s.labels[0])}</span><span class="work-sticker">${esc(s.labels[1])}</span></div>
+    <ol>${s.items.map(([found,detail,changed],i)=>`<li class="room-unit" style="--d:${i%2}"><span class="work-changes__n">${num(i)}</span>
+    <div><p class="work-changes__h"><span class="work-sr">${esc(s.labels[0])}, </span>${esc(found)}</p>${detail?`<p>${esc(detail)}</p>`:''}</div>
+    <p class="work-changes__fix"><span class="work-changes__arrow" aria-hidden="true">→</span><span><span class="work-sr">${esc(s.labels[1])}, </span>${esc(changed)}</span></p></li>`).join('')}</ol></div>`,
   // A sitemap as a tree: the root, its branches, and what sits under each ([label, children, note]).
   sitemap:s=>{
     const node=n=>Array.isArray(n)?`<li>${esc(n[0])}${n[2]?`<small>${esc(n[2])}</small>`:''}${n[1]&&n[1].length?`<ul>${n[1].map(node).join('')}</ul>`:''}</li>`:`<li>${esc(n)}</li>`;
@@ -1088,6 +1064,113 @@ export function workRoom({reduced,home,travel}) {
   const recsSeen=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{ target.dataset.seen=isIntersecting?'1':''; playRec(target); }),{root:scroller,threshold:.4});
   recs.forEach(v=>recsSeen.observe(v));
   document.addEventListener('visibilitychange',()=>recs.forEach(playRec));
+  // Journey maps (Cubby's personas): a click opens the map over the page, fit to the screen, swapping
+  // in the sharper copy its link points at once that has loaded. A click on the map zooms to reading
+  // size right where you clicked (another goes back), + and − step, dragging or scrolling looks
+  // around, a pinch or Ctrl + wheel zooms, and Esc, × or a click beside the map closes it.
+  // (J, 2026-12-07: "right now we can't see anything".)
+  {
+    const MAX=1.6, STEP=1.4;   // zoom = the map's width over its 2400px reading size
+    let dlg=null, view, pic, who, opener=null, bw=2400, bh=1136, k=1, fitK=1, moved=false, drag=null, pinch=null;
+    const pts=new Map();
+    const icon=d=>`<svg class="room-icon" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+    const clamp01=v=>Number.isFinite(v)?Math.min(1,Math.max(0,v)):.5;
+    const measure=()=>{
+      const cs=getComputedStyle(view);
+      fitK=Math.min((view.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))/bw,
+                    (view.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom))/bh);
+    };
+    // Zoom to nk, keeping the spot under (x, y) (or the middle) where it is; f pins a given spot of the
+    // map, as a fraction across and down, under (x, y) instead.
+    const zoomTo=(nk,x,y,f)=>{
+      const v=view.getBoundingClientRect(), p=pic.getBoundingClientRect();
+      if (x==null) { x=v.left+view.clientWidth/2; y=v.top+view.clientHeight/2; }
+      const [fx,fy]=f||[clamp01((x-p.left)/p.width),clamp01((y-p.top)/p.height)];
+      k=Math.min(MAX,Math.max(fitK,nk));
+      pic.style.width=Math.round(bw*k)+'px'; pic.style.height=Math.round(bh*k)+'px';
+      view.scrollLeft=pic.offsetLeft+fx*pic.offsetWidth-(x-v.left);
+      view.scrollTop=pic.offsetTop+fy*pic.offsetHeight-(y-v.top);
+      const zoomed=k>fitK*1.01;
+      dlg.classList.toggle('is-zoomed',zoomed);
+      dlg.querySelector('[data-z="out"]').setAttribute('aria-disabled',String(!zoomed));
+      dlg.querySelector('[data-z="fit"]').setAttribute('aria-disabled',String(!zoomed));
+      dlg.querySelector('[data-z="in"]').setAttribute('aria-disabled',String(k>=MAX*.999));
+    };
+    const build=()=>{
+      dlg=document.createElement('dialog'); dlg.className='work-zoom'; dlg.setAttribute('aria-labelledby','work-zoom-title');
+      dlg.innerHTML=`<div class="work-zoom__bar"><p class="work-zoom__title" id="work-zoom-title"><span class="work-sticker">Journey Map</span><span></span></p>
+        <div class="work-zoom__tools"><button type="button" data-z="out" aria-label="Zoom out">${icon('<path d="M5 12h14"/>')}</button><button type="button" data-z="in" aria-label="Zoom in">${icon('<path d="M12 5v14"/><path d="M5 12h14"/>')}</button><button type="button" data-z="fit" aria-label="Fit to screen">${icon('<path d="M4 9V4h5"/><path d="M15 4h5v5"/><path d="M20 15v5h-5"/><path d="M9 20H4v-5"/>')}</button><button type="button" data-z="close" aria-label="Close">${icon('<path d="M6 6l12 12"/><path d="M18 6 6 18"/>')}</button></div></div>
+        <div class="work-zoom__view" tabindex="0"><img alt="" draggable="false"></div>`;
+      room.append(dlg);
+      view=dlg.querySelector('.work-zoom__view'); pic=view.querySelector('img'); who=dlg.querySelector('.work-zoom__title span:last-child');
+      dlg.querySelector('.work-zoom__tools').addEventListener('click',e=>{
+        const z=e.target.closest('[data-z]')?.dataset.z;
+        if (z==='close') dlg.close(); else if (z==='fit') zoomTo(fitK); else if (z) zoomTo(z==='in'?k*STEP:k/STEP);
+      });
+      // (the lake's own Esc, which leaves the room, and its other handlers stay out of it while it's open)
+      ['keydown','pointerdown','dblclick','wheel'].forEach(t=>dlg.addEventListener(t,e=>e.stopPropagation()));
+      dlg.addEventListener('keydown',e=>{
+        if (e.key==='+'||e.key==='=') { e.preventDefault(); zoomTo(k*STEP); }
+        else if (e.key==='-'||e.key==='_') { e.preventDefault(); zoomTo(k/STEP); }
+        else if (e.key==='0') { e.preventDefault(); zoomTo(fitK); }
+      });
+      dlg.addEventListener('close',()=>{ pts.clear(); drag=pinch=null; dlg.classList.remove('is-dragging'); opener?.focus({preventScroll:true}); });
+      view.addEventListener('wheel',e=>{ if (!e.ctrlKey&&!e.metaKey) return; e.preventDefault(); zoomTo(k*Math.exp(-e.deltaY*.0025),e.clientX,e.clientY); },{passive:false});
+      let g0=1;   // (Safari's trackpad pinch)
+      view.addEventListener('gesturestart',e=>{ e.preventDefault(); g0=k; });
+      view.addEventListener('gesturechange',e=>{ e.preventDefault(); zoomTo(g0*e.scale,e.clientX,e.clientY); });
+      // One pointer drags the map around; two pinch it, the spot between them staying under them.
+      view.addEventListener('pointerdown',e=>{
+        if (e.pointerType==='mouse'&&e.button!==0) return;
+        view.setPointerCapture(e.pointerId); pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+        if (pts.size===1) { drag={x:e.clientX,y:e.clientY,sl:view.scrollLeft,st:view.scrollTop}; moved=false; }
+        else if (pts.size===2) {
+          const [a,b]=[...pts.values()], p=pic.getBoundingClientRect(), mx=(a.x+b.x)/2, my=(a.y+b.y)/2;
+          pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,k,f:[clamp01((mx-p.left)/p.width),clamp01((my-p.top)/p.height)]}; drag=null; moved=true;
+        }
+      });
+      view.addEventListener('pointermove',e=>{
+        if (!pts.has(e.pointerId)) return;
+        pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+        if (pinch&&pts.size>=2) { const [a,b]=[...pts.values()]; zoomTo(pinch.k*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d,(a.x+b.x)/2,(a.y+b.y)/2,pinch.f); return; }
+        if (!drag) return;
+        const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+        if (!moved&&Math.hypot(dx,dy)>5) { moved=true; dlg.classList.add('is-dragging'); }
+        if (moved) { view.scrollLeft=drag.sl-dx; view.scrollTop=drag.st-dy; }
+      });
+      const lift=e=>{
+        if (!pts.has(e.pointerId)) return;
+        pts.delete(e.pointerId); dlg.classList.remove('is-dragging');
+        if (pinch&&pts.size<2) { pinch=null; const [a]=[...pts.values()]; drag=a?{x:a.x,y:a.y,sl:view.scrollLeft,st:view.scrollTop}:null; }
+        else if (!pts.size) drag=null;
+      };
+      view.addEventListener('pointerup',lift); view.addEventListener('pointercancel',lift);
+      // A click or tap (not the end of a drag): on the map it zooms in there, or back out; beside it, it
+      // closes. (The second click of a double-click is let go.)
+      view.addEventListener('click',e=>{
+        if (moved||e.detail>1) return;
+        const p=pic.getBoundingClientRect();
+        if (e.clientX<p.left||e.clientX>p.right||e.clientY<p.top||e.clientY>p.bottom) dlg.close();
+        else zoomTo(k<.95?1:fitK,e.clientX,e.clientY);
+      });
+      addEventListener('resize',()=>{ if (!dlg.open) return; const fitted=k<=fitK*1.01; measure(); zoomTo(fitted?fitK:k); });
+      addEventListener('hashchange',()=>{ if (dlg.open) dlg.close(); });
+    };
+    const open=a=>{
+      if (!dlg) build();
+      opener=a;
+      const im=a.querySelector('img');
+      bw=+im.getAttribute('width')||im.naturalWidth; bh=+im.getAttribute('height')||im.naturalHeight;
+      who.textContent=a.dataset.zoom; pic.alt=im.alt; pic.src=im.currentSrc||im.src;
+      if (a.href!==pic.src) { const big=new Image(); big.src=a.href; big.decode().then(()=>{ if (opener===a&&dlg.open) pic.src=big.src; }).catch(()=>{}); }
+      dlg.showModal(); measure(); zoomTo(fitK); view.focus({preventScroll:true});
+    };
+    room.addEventListener('click',e=>{
+      const a=e.target.closest('a[data-zoom]');
+      if (!a||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;   // (a modified click opens the big copy in a tab)
+      e.preventDefault(); open(a);
+    });
+  }
   // A style tile shows the product's own typeface, fetched (just the letters it needs) the first
   // time its case is opened.
   const fonts=new Set();
@@ -1128,6 +1211,7 @@ export function workRoom({reduced,home,travel}) {
   // Show one project. Switching between projects fades the old column out and the new one up.
   function select(id,swap) {
     const prev=current; current=id;
+    room.dataset.case=id;   // (lets a project color the room around it, as Cubby does in green)
     // (the group's tile stays lit on its projects' pages)
     const lit=DOCK.includes(id)?id:WORK.find(w=>w.group?.includes(id))?.id;
     tiles.forEach(t=>t.toggleAttribute('aria-current',t.dataset.id===lit));

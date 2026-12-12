@@ -31,6 +31,18 @@ const HMI_SHOT=Object.fromEntries(Object.entries({home:'FA93dZWX2qzBLxaxiBtOEZEh
 // and Round 2, FigJam User Testing page, sections 1777:2090 and 2116:7509).
 const CUBBY_FACTS=[['Method','Moderated usability test of the Figma prototype'],['Each session','15 minutes, thinking out loud, with a moderator and a note-taker'],
   ['Tasks','7 in the app and 3 at the kiosk, capped at 2 minutes each'],['After each session','SUS and NPS questions']];
+// The SoundCloud prototype J coded, one clip per finding: id, the finding's "Our redesign" label, what
+// the clip shows, and its cover. (Recorded 2026-12-09 from the README's task links on
+// jamyan99.github.io/soundcloud-prototype with the prototype's own motion, tapped through in headless
+// Chrome, scratchpad story/rec-sc2.mjs. The first takes used ?capture, which turns every animation and
+// transition off, so they read as still screens.) The reel in Final Delivery plays them in turn, and in
+// each Key Finding the redesign phone plays its clip in place of its picture (J, 2026-12-09).
+const SC_PROTO_DIR='assets/video/soundcloud-proto/';
+const SC_PROTO=[['skip','Back, pause and next row','The redesigned SoundCloud player: tap the mini player to open Headlines by Drake, tap next to skip to NOKIA, then back to return to Headlines.','soundcloud/proto/skip.webp'],
+  ['save','One Save button','Night Drive by Kairo in the redesigned player: tap Save, it turns into an orange Saved, and Saved to your Library appears with View.','soundcloud/proto/save.webp'],
+  ['ad','The ad moves to the mini player','An ad for Brightside Coffee plays in the mini player with its countdown while Search, Library and Home all still open.','soundcloud/proto/ad.webp'],
+  ['artist','About section with links','From the player, tap Kairo’s name to open the artist page, then scroll to the About section and its Instagram, TikTok and YouTube links.','soundcloud/proto/artist.webp']];
+const scClip=i=>({src:SC_PROTO_DIR+SC_PROTO[i][0]+'.mp4',poster:SC_PROTO[i][3],alt:SC_PROTO[i][2]});
 
 const WORK=[
   // Liminal carries its whole case study, laid out to scan: every section of the page is here,
@@ -39,13 +51,7 @@ const WORK=[
     kicker:'Student Team Project',title:'Liminal',tagline:'your space to breathe, reflect, and grow',
     hero:['liminal/mockup-trio.jpg','Three lavender phones on a pastel set, showing the Sublab, Home and Journal screens'],
     meta:[['Year','2025'],['Duration','10 Weeks'],['Team','3 people'],['My Roles','UI Design, UX Research, Visual Design']],
-    // The 30-second top (J approved 2026-12-03, after Figma's early-career panels: a reviewer gives a
-    // project about 30 seconds). Each line is taken from this room's own copy (Problem Space, Overview,
-    // My contribution, Round 2 and Reflection); the four main rooms have one, shown under the opening.
-    glance:[['Problem','Many young adults want real connection, but anxiety and depression make reaching out feel impossible.'],
-      ['Who it’s for','People with anxiety and depression who feel stuck, caught in overthinking and pulling away from others.'],
-      ['My role','A team of 3 did the research, wireframes and both rounds of testing together. The final redesign is mine.'],
-      ['Result','Creating a track went from 0 of 5 to 2 of 6 with no trouble. It was still the weakest task, so the final onboarding walks people through SubLab step by step.']],
+    // (No 30-second top since J, 2026-12-10: "remove the entire summary boxes", as on Cubby. My contribution opens the room.)
     sections:[
       {nav:'Overview',kind:'overview',title:'Overview',
         lead:'Liminal is a wellness app for people with anxiety and depression who feel stuck, caught in overthinking and pulling away from others.',
@@ -110,10 +116,11 @@ const WORK=[
           [['liminal/nav-home.png','Home'],['liminal/nav-sublab.png','SubLab'],['liminal/nav-meditation.png','Meditate'],['liminal/nav-journal.png','Journal'],['liminal/nav-library.png','Library'],['liminal/nav-community.png','Community'],['liminal/nav-profile.png','Profile']],
           [['liminal/mood-1-very-low.png','Mood: very low'],['liminal/mood-2-low.png','Mood: low'],['liminal/mood-3-neutral.png','Mood: neutral'],['liminal/mood-4-good.png','Mood: good'],['liminal/mood-5-great.png','Mood: great']]]},
       // (J, 2026-12-04: the working coded app goes in the final delivery, the way Cubby shows its App
-      // flow: a phone playing it tapped through, a flow per clip, under the section's heading, then the
-      // final design's screens as before. No line under the title (J). The clips are the coded app,
-      // prototypes/liminal-app, recorded by scratchpad rec/rec.mjs; the buttons are the flow names used
-      // below, and the only words typed are the Figma's own.)
+      // flow: a phone playing it tapped through, a flow per clip, under the section's heading. No line
+      // under the title (J). The clips are the coded app, prototypes/liminal-app, recorded by scratchpad
+      // rec/rec.mjs; the buttons are the final design's flow names, and the only words typed are the
+      // Figma's own. The final design's screens, four per flow with a line each, followed the reel until
+      // 2026-12-10, when J asked to "remove the final delivery of screens from liminal", as on SoundCloud.)
       {nav:'Final Delivery',cls:'work-section--roomy',parts:[
         {kind:'text',eyebrow:'Final Delivery',title:'Introducing Liminal'},
         {kind:'reel',device:'phone',dir:'assets/video/liminal-app/',eyebrow:'Liminal app',title:'Working prototype',poster:'liminal/app-flow/onboarding.webp',
@@ -121,19 +128,7 @@ const WORK=[
             ['sublab','SubLab','Making a subliminal in the Liminal app: Create New Subliminal, then the tutorial. Alpha as the frequency base, the title Pathway to Success, and Gentle Rainfall as the background sound. Final touch, with Convert to ultrasound on, then Generate. It joins the Library, plays, and opens in the full player.','liminal/app-flow/sublab.webp'],
             ['meditation','Meditation','A solo session in the Liminal app: Solo, with Pathway to Success, Gentle Rainfall, Alpha, affirmations below threshold and a timer. Begin session opens the player. Repeat goes off and the track moves to its last seconds. Finished: That’s one minute.','liminal/app-flow/meditation.webp'],
             ['journal','Journal','The Journal in the Liminal app: today’s mood set to Good, Thursday’s diary entry, then Statistics, with an 8 day streak, the mood over the week and the most frequent moods.','liminal/app-flow/journal.webp'],
-            ['community','Profile & Community','Posting in the Liminal app: from a new profile to Community, then a new post, “Lately, I’ve been recording affirmations in my own voice and wow, the impact is different.”, with the affirmation I am enough, just as I am. It tops the feed and shows on the profile.','liminal/app-flow/community.webp']]},
-        {kind:'flows',dir:'liminal/screens/',
-        items:[
-          ['Onboarding','Onboarding introduces the home screen and habit setup, then focuses on SubLab, the feature testers found most confusing, with a step-by-step tutorial.',
-            [['onboarding-welcome','Welcome'],['onboarding-habits','Habits'],['onboarding-sublab','SubLab'],['onboarding-tutorial','Tutorial']]],
-          ['SubLab','Pick a frequency base (Delta to Gamma), write or record your affirmations, choose a background sound, and let the Composer mix your voice in quietly underneath.',
-            [['sublab-frequencies','Frequencies'],['sublab-composer','Composer'],['sublab-background-sound','Background sound'],['sublab-confirm','Final touch']]],
-          ['Meditation','Choose guided, to follow a voice, or solo, to build your own session from sound, a base frequency, affirmations and a timer.',
-            [['meditation','Guided or solo'],['meditation-solo','Solo setup'],['meditation-player','Now playing'],['meditation-finished','Session complete']]],
-          ['Journal','Pick habits from templates, log your mood, see your streaks and progress, and write your daily diary.',
-            [['habit-templates','Habit templates'],['journal-mood','Mood'],['habit-statistics','Statistics'],['journal-write','Diary']]],
-          ['Profile & Community','See your streaks and achievements, post your own affirmations or save others’, and search posts by topic.',
-            [['profile','Profile'],['community','Community'],['community-post','New post'],['community-search','Search']]]]}]},
+            ['community','Profile & Community','Posting in the Liminal app: from a new profile to Community, then a new post, “Lately, I’ve been recording affirmations in my own voice and wow, the impact is different.”, with the affirmation I am enough, just as I am. It tops the feed and shows on the profile.','liminal/app-flow/community.webp']]}]},
       {nav:'Reflection',kind:'reflect',title:'Reflection',
         pull:['The biggest lesson for me','when a feature is unfamiliar, the design has to explain it, not just display it.'],
         body:'Testing early showed us where people got lost. In both rounds, creating a track in SubLab was the hardest task. The redesign helped: 2 of 6 people finished it with no trouble in round 2, against none of 5 in round 1. But it was still the weakest task, and that remaining confusion shaped the final onboarding, which now walks people through SubLab step by step.'},
@@ -142,11 +137,7 @@ const WORK=[
     kicker:'Student Team Project, UX Research',title:'SoundCloud',tagline:'Spotify habits don’t work on SoundCloud',
     hero:['soundcloud/cover.jpg','Four phones showing our SoundCloud redesign: the full player with back, pause and next buttons, an artist page, Saved songs, and an ad playing in the mini player'],
     meta:[['Year','2026'],['Duration','10 Weeks'],['Team','3 people'],['My Roles','UX Research, Prototyping']],
-    // (the 30-second top, from the Overview, the Challenge, My contribution and Impact)
-    glance:[['Problem','Spotify users who try SoundCloud get stuck on things they do without thinking: skipping a song, saving one, getting past an ad.'],
-      ['Who it’s for','Spotify users opening SoundCloud for the first time.'],
-      ['My role','I designed and coded the prototype we tested in both unmoderated rounds, and moderated 2 of our 5 sessions.'],
-      ['Result','Waiting out an ad: 5 of 5 got stuck on the real app, 0 of 4 with our redesign.']],
+    // (No 30-second top since J, 2026-12-10: "remove the entire summary boxes", as on Cubby. My contribution opens the room.)
     sections:[
       {nav:'Overview',kind:'text',title:'Overview',body:[
         'Spotify users who try SoundCloud get stuck on things they do without thinking: skipping a song, saving one, getting past an ad. Over 10 weeks, our team of three tested SoundCloud with 14 Spotify users, redesigned the moments that broke, and tested the redesign twice.',
@@ -157,33 +148,60 @@ const WORK=[
       {nav:'Challenge',kind:'pair',quote:['Our hypothesis','Spotify users struggle wherever SoundCloud breaks a habit Spotify taught them.'],cards:[
         ['The Challenge','SoundCloud has music you can’t get on Spotify: new artists and songs that only live there. But a Spotify user opening it for the first time brings years of habits with them.'],
         ['The Brief','Our brief was to find out how well SoundCloud serves these new users, and what it should change first.']]},
-      {nav:'Approach',kind:'steps',eyebrow:'Research Approach',title:'Find the problems, then test the fixes',
+      // (J, 2026-12-09: "more info for usability testing with visuals, all the 4 stages need visuals". Each stage
+      // keeps its line and gains the team's own evidence, with no new claims. The dates and groups, the recruiting
+      // lines and the rainbow sheet are projects/soundcloud.html's. The review is the Assignment 2 deck's "The
+      // Usability Risk" (uU1WJWFZylEC5WTzcJkxHd, slide 3:3): its four step names and its screenshots, cut to
+      // assets/img/soundcloud/research/ with a delivery app's notice in the status bar and an account number
+      // covered (scratchpad research/img-proc.mjs), ringed where the team marked them (slide 3:4); the sentences
+      // and severities are the final deck's A7. The session dates and lengths are its A3 (participants as P1 to
+      // P5, never names), the Round 1 script its A8, the changes for Round 2 its A9, the results its A10 and
+      // the closing note its "Round 1 → Round 2" slide (jaKK3cTyDzprTqR50iafhc). The review's line lost its
+      // list after the colon, now shown as the four steps.)
+      {nav:'Approach',kind:'stages',eyebrow:'Research Approach',title:'Find the problems, then test the fixes',
         lead:'Each method answered a different question. The heuristic review told us where to look, the moderated sessions showed us why people got stuck, and two unmoderated rounds told us whether our fixes worked with no one there to help.',
-        steps:[['Heuristic evaluation','We reviewed the real app against usability heuristics: no skip buttons on the full player, two unskippable ads before the first song, artist links hidden behind “Show more.”'],
-          ['Moderated usability tests','We watched people skip, save, find their saved music and get past an ad, and asked them why they did what they did.'],
-          ['Unmoderated test, Round 1','Our first redesign, tested on UserTesting with no moderator, to see if the fixes worked without help.'],
-          ['Unmoderated test, Round 2','The same tasks and success criteria as Round 1, so we could tell whether our changes made things better.']]},
+        recruit:'Everyone we tested is a regular Spotify user who had used SoundCloud little or never. We recruited the moderated participants on YikYak and Instagram and screened the unmoderated ones on UserTesting.',
+        stages:[
+          {name:'Heuristic evaluation',when:'Sep',who:'Real app',text:'We reviewed the real app against usability heuristics.',
+            audit:[['Open the app','3 upgrade prompts on Home, then 2 unskippable ads before the first song.',2,'soundcloud/research/heur-home.webp','The SoundCloud app’s Home screen: a Listen Ad-Free button at the top, a large Music without interruptions card offering 7 days free, and an Upgrade tab, each ringed',[[0.122,0.08,0.34,0.045,'pill'],[0.04,0.205,0.92,0.24],[0.862,0.903,0.128,0.072]]],
+              ['Play a song','The full player has no pause or skip buttons. You tap the art or swipe.',3,'soundcloud/research/heur-player.webp','The SoundCloud app’s full player for Superman by Eminem: cover art and a waveform, with no pause or skip buttons where the ring sits',[[0.03,0.735,0.94,0.04,'pill']]],
+              ['Visit an artist','Social links are hidden behind “Show more.”',2,'soundcloud/research/heur-artist.webp','Travis Scott’s artist page in the SoundCloud app, with a small Show more link ringed under the bio',[[0.016,0.432,0.205,0.031,'pill']]],
+              ['Come back later','Saved music sits below 9 text menus and an ad.',3,'soundcloud/research/heur-library.webp','The SoundCloud app’s Library: nine text menus from Your likes to Your uploads, then an ad, both ringed, with Recently played below',[[0.02,0.145,0.96,0.475],[0.03,0.637,0.94,0.078]]]]},
+          {name:'Moderated usability tests',when:'Oct 9–17',who:'5 Spotify users, real app',text:'We watched people skip, save, find their saved music and get past an ad, and asked them why they did what they did.',
+            sheet:{people:[['P1','Oct 9','24 min'],['P2','Oct 15','16 min'],['P3','Oct 16','14 min',1],['P4','Oct 17','12 min'],['P5','Oct 17','13 min',1]],
+              rows:[['Looked for controls at the bottom','11110'],['Said the controls felt unfamiliar','10111'],['Weren’t confident saving the song','11011'],['Found their saved playlist without help','11111'],
+                ['Went straight to Library for the saved song','11111'],['Had to stop and wait out an ad','11111'],['Said Home felt busy','10011',1],['Couldn’t find skip on the first try','00110',1]],
+              cap:'Each column is one person, and a colored square means they did it. Rows with 4 or more people became findings. I moderated P3 and P5.',
+              note:'Finding saved music was easy for everyone, so the one part of our hypothesis that didn’t hold was the Library.'}},
+          {name:'Unmoderated test, Round 1',when:'Nov 3',who:'5 users, our prototype',text:'Our first redesign, tested on UserTesting with no moderator, to see if the fixes worked without help.',
+            script:{scenario:'You usually listen on Spotify, but your friends keep sending you songs that are only on SoundCloud. So you just downloaded the app. Use it the way you normally would. Please think out loud the whole time.',
+              of:5,tasks:[['You’re walking to class and Headlines by Drake is playing, but you’re not feeling it. Get a different song going, then change your mind and get Headlines playing again.',4,'4.6'],
+                ['A song called Night Drive by Kairo just came on and you love it. Make sure it’s easy to find the next time you open the app.',5,'4.6'],
+                ['You want to know more about whoever made Night Drive. Find out where they’re from, then find somewhere outside SoundCloud where you can keep up with them.',5,'4.8'],
+                ['It’s the next day. You want to hear that Kairo song from yesterday again. Get it playing.',5,'4.8'],
+                ['You just got to the gym and an ad comes on. Get your workout music pulled up so it’s ready the moment the ad ends.',4,'3.6']],
+              note:'After each task, testers rated how easy it was, from 1 to 5. No task used the words skip, save, like or back, so we could see where people looked on their own.'}},
+          {name:'Unmoderated test, Round 2',when:'Nov 10–11',who:'4 users, revised prototype',text:'The same tasks and success criteria as Round 1, so we could tell whether our changes made things better.',
+            changes:[['Heart removed, one Save','Having both confused 3 of 5'],['Song tapped in an ad plays next','Only 2 of 5 were sure what played next'],['Fixed the “up next” bug','Up next showed Headlines, not the song they picked'],['Volume fix after the pilot','3 testers had no sound in Round 1']],
+            results:[['Change songs',[4,5,'4.6'],[4,4,'5.0']],['Save a song',[5,5,'4.6'],[4,4,'5.0']],['Find the artist',[5,5,'4.8'],[4,4,'4.75']],['Find the saved song',[5,5,'4.8'],[4,4,'5.0']],['Music ready after an ad',[4,5,'3.6'],[3,4,'4.75']]],
+            note:'Small rounds of 5 and 4 people. One Round 2 session was replaced because its audio was unusable.'}]},
       {nav:'Findings',kind:'compare',eyebrow:'Key Findings',title:'Four habits SoundCloud breaks',items:[
-        ['Skip isn’t where Spotify users look for it',[{src:'soundcloud/screens/real-player.jpg',alt:'The SoundCloud app player: song title, cover art and waveform, with no skip or pause buttons.',tag:'SoundCloud app',tone:'bad',rings:[[0.03,0.732,0.94,0.036,'pill']],label:'No skip buttons'},{src:'soundcloud/screens/player.jpg',alt:'Our redesigned player: back, pause and next buttons under the waveform, and one Save button at the top.',tag:'Our redesign',tone:'good',rings:[[0.16,0.724,0.68,0.094,'pill']],label:'Back, pause and next row',lens:{cx:0.5,cy:0.771,z:1.35,mw:100,mh:38,my:0.771}}],'4 of 5 looked at the bottom for skip. With a back, pause and next row: 3/5 → 5/5 → 4/4 changed songs on their own.'],
-        ['The heart saves, but it looks like a like',[{src:'soundcloud/screens/real-player.jpg',alt:'The SoundCloud app player after tapping the heart: the heart in the bottom bar and a small Saved to Library pop-up above it.',tag:'SoundCloud app',tone:'bad',rings:[[0.334,0.832,0.333,0.057,'pill'],[0.078,0.899,0.192,0.044,'pill']],label:'Heart + quick pop‑up'},{src:'soundcloud/screens/round1-heart-and-save.jpg',alt:'Round 1 prototype: a Saved button at the top and the heart still in the bottom bar.',tag:'Round 1',tone:'bad',rings:[[0.042,0.186,0.272,0.054,'pill'],[0.062,0.92,0.204,0.041,'pill']],label:'Save added, heart kept'},{src:'soundcloud/screens/player.jpg',alt:'Round 2 prototype: one Save button at the top and no heart in the bottom bar.',tag:'Round 2',tone:'good',rings:[[0.043,0.186,0.248,0.055,'pill']],label:'One Save button',lens:{cx:0.167,cy:0.2135,z:2.4,mw:62,mh:62,my:0.2135,round:true}}],'4 of 5 weren’t sure the heart saved. Round 1 kept the heart and confused 3 of 5; with one Save button, 0 of 4.'],
-        ['An ad freezes the whole app',[{src:'soundcloud/screens/real-ad.jpg',alt:'The SoundCloud app during an ad: the ad fills the screen, with a countdown and the song that plays after it at the bottom.',tag:'SoundCloud app',tone:'bad',rings:[[0.853,0.889,0.119,0.057,'pill']],label:'Wait out the countdown'},{src:'soundcloud/screens/ad-mini-player.jpg',alt:'Our redesign: the Home screen stays usable while an ad plays in the mini player, which says what is playing next.',tag:'Our redesign',tone:'good',rings:[[0.016,0.808,0.968,0.089,'pill']],label:'The ad moves to the mini player',lens:{cx:0.35,cy:0.8525,z:1.4,mw:104,mh:40,my:0.8525}}],'5 of 5 had to wait out an ad. With the ad in the mini player, 0 of 4 got stuck.'],
-        ['Artist pages are hard to reach',[{src:'soundcloud/screens/player.jpg',alt:'Our Round 2 player: the artist’s name, Kairo, sits under the song title as plain text.',tag:'Round 2 player',tone:'bad',rings:[[0.043,0.124,0.121,0.025,'pill']],label:'Name looks like plain text',lens:{cx:0.18,cy:0.123,z:2.2,mw:70,mh:32,my:0.1365,side:'left'}},{src:'soundcloud/screens/artist.jpg',alt:'Our artist page for Kairo: profile, Follow button, an About section with hometown and bio, and links to Instagram, TikTok and YouTube.',tag:'Our artist page',tone:'good',rings:[[0.025,0.514,0.96,0.25,'box']],label:'About section with links'}],'Our About section worked for everyone who reached it. Getting there didn’t: 3 of 5 went straight to the artist in Round 1, 1 of 4 in Round 2.']]},
+        ['Skip isn’t where Spotify users look for it',[{src:'soundcloud/screens/real-player.jpg',alt:'The SoundCloud app player: song title, cover art and waveform, with no skip or pause buttons.',tag:'SoundCloud app',tone:'bad',rings:[[0.03,0.732,0.94,0.036,'pill']],label:'No skip buttons'},{src:'soundcloud/screens/player.jpg',alt:'Our redesigned player: back, pause and next buttons under the waveform, and one Save button at the top.',tag:'Our redesign',tone:'good',rings:[[0.16,0.724,0.68,0.094,'pill']],label:'Back, pause and next row',lens:{cx:0.5,cy:0.771,z:1.35,mw:100,mh:38,my:0.771},clip:scClip(0)}],'4 of 5 looked at the bottom for skip. With a back, pause and next row: 3/5 → 5/5 → 4/4 changed songs on their own.'],
+        ['The heart saves, but it looks like a like',[{src:'soundcloud/screens/real-player.jpg',alt:'The SoundCloud app player after tapping the heart: the heart in the bottom bar and a small Saved to Library pop-up above it.',tag:'SoundCloud app',tone:'bad',rings:[[0.334,0.832,0.333,0.057,'pill'],[0.078,0.899,0.192,0.044,'pill']],label:'Heart + quick pop‑up'},{src:'soundcloud/screens/round1-heart-and-save.jpg',alt:'Round 1 prototype: a Saved button at the top and the heart still in the bottom bar.',tag:'Round 1',tone:'bad',rings:[[0.042,0.186,0.272,0.054,'pill'],[0.062,0.92,0.204,0.041,'pill']],label:'Save added, heart kept'},{src:'soundcloud/screens/player.jpg',alt:'Round 2 prototype: one Save button at the top and no heart in the bottom bar.',tag:'Round 2',tone:'good',rings:[[0.043,0.186,0.248,0.055,'pill']],label:'One Save button',lens:{cx:0.167,cy:0.2135,z:2.4,mw:62,mh:62,my:0.2135,round:true},clip:scClip(1)}],'4 of 5 weren’t sure the heart saved. Round 1 kept the heart and confused 3 of 5; with one Save button, 0 of 4.'],
+        ['An ad freezes the whole app',[{src:'soundcloud/screens/real-ad.jpg',alt:'The SoundCloud app during an ad: the ad fills the screen, with a countdown and the song that plays after it at the bottom.',tag:'SoundCloud app',tone:'bad',rings:[[0.853,0.889,0.119,0.057,'pill']],label:'Wait out the countdown'},{src:'soundcloud/screens/ad-mini-player.jpg',alt:'Our redesign: the Home screen stays usable while an ad plays in the mini player, which says what is playing next.',tag:'Our redesign',tone:'good',rings:[[0.016,0.808,0.968,0.089,'pill']],label:'The ad moves to the mini player',lens:{cx:0.35,cy:0.8525,z:1.4,mw:104,mh:40,my:0.8525},clip:scClip(2)}],'5 of 5 had to wait out an ad. With the ad in the mini player, 0 of 4 got stuck.'],
+        ['Artist pages are hard to reach',[{src:'soundcloud/screens/player.jpg',alt:'Our Round 2 player: the artist’s name, Kairo, sits under the song title as plain text.',tag:'Round 2 player',tone:'bad',rings:[[0.043,0.124,0.121,0.025,'pill']],label:'Name looks like plain text',lens:{cx:0.18,cy:0.123,z:2.2,mw:70,mh:32,my:0.1365,side:'left'}},{src:'soundcloud/screens/artist.jpg',alt:'Our artist page for Kairo: profile, Follow button, an About section with hometown and bio, and links to Instagram, TikTok and YouTube.',tag:'Our artist page',tone:'good',rings:[[0.025,0.514,0.96,0.25,'box']],label:'About section with links',clip:scClip(3)}],'Our About section worked for everyone who reached it. Getting there didn’t: 3 of 5 went straight to the artist in Round 1, 1 of 4 in Round 2.']]},
       {nav:'Impact',kind:'stats',eyebrow:'Impact',title:'Same tasks, far fewer people stuck',
         stats:[['2/5 → 0/4','couldn’t change songs on their own'],['4/5 → 0/4','weren’t sure their song had saved'],['5/5 → 0/4','got stuck waiting out an ad']],
         body:'The real app compared with our final redesign. These are small groups, so we treat them as strong signals, not final proof.'},
       // (2026-12-07, J: "start fixing them". The panel said motion shows the work better than still
       // screens, so the prototype J coded plays here, one clip per finding: the README's task links on
-      // jamyan99.github.io/soundcloud-prototype with &capture, tapped through in headless Chrome
-      // (scratchpad story/rec-sc.mjs). The labels are the findings' own "Our redesign" tags.)
+      // jamyan99.github.io/soundcloud-prototype, tapped through in headless Chrome with the prototype's
+      // own motion (scratchpad story/rec-sc2.mjs; see SC_PROTO). The labels are the findings' own
+      // "Our redesign" tags.)
+      // (2026-12-10, J: the four still screens under the reel went, since the prototype video already shows them.)
       {nav:'Final Delivery',cls:'work-section--roomy',parts:[
         {kind:'text',eyebrow:'Final Delivery',title:'The redesign we tested'},
-        {kind:'reel',device:'phone',dir:'assets/video/soundcloud-proto/',eyebrow:'Coded prototype',title:'The prototype I coded',poster:'soundcloud/proto/skip.webp',
-          clips:[['skip','Back, pause and next row','The redesigned SoundCloud player: tap the mini player to open Headlines by Drake, tap next to skip to NOKIA, then back to return to Headlines.','soundcloud/proto/skip.webp'],
-            ['save','One Save button','Night Drive by Kairo in the redesigned player: tap Save, it turns into an orange Saved, and Saved to your Library appears with View.','soundcloud/proto/save.webp'],
-            ['ad','The ad moves to the mini player','An ad for Brightside Coffee plays in the mini player with its countdown while Search, Library and Home all still open.','soundcloud/proto/ad.webp'],
-            ['artist','About section with links','From the player, tap Kairo’s name to open the artist page, then scroll to the About section and its Instagram, TikTok and YouTube links.','soundcloud/proto/artist.webp']]},
-        {kind:'screens',shots:[
-          ['soundcloud/screens/player.jpg','Player'],['soundcloud/screens/saved-songs.jpg','Saved songs'],['soundcloud/screens/ad-mini-player.jpg','Ad in the mini player'],['soundcloud/screens/artist.jpg','Artist page']]}]},
+        {kind:'reel',device:'phone',dir:SC_PROTO_DIR,eyebrow:'Coded prototype',title:'The prototype I coded',poster:'soundcloud/proto/skip.webp',clips:SC_PROTO}]},
       {nav:'Reflection',kind:'text',title:'Reflection',body:[
         'Easy wasn’t enough. By Round 2, all 4 testers called our redesign easy, but their interest in switching from Spotify averaged 5 on a scale of 1 to 11, mostly because of price and their music library.',
         'The biggest lesson for me: a fix isn’t done until people can use it without help. The Save button only worked once we took the heart away.']},
@@ -457,11 +475,24 @@ const WORK=[
         ['The Proposal','An educational app that keeps kids engaged through a variety of media, including videos, games, and interactive activities']]},
       {nav:'Research',kind:'groups',eyebrow:'Research',title:'Understanding The Problem',
         lead:'We sent out cultural probe kits, conducted observational studies, and held interviews with parents, grandparents, and aunts to better understand children’s screen time usage and how parents use technology in their daily lives.',
-        groups:[['Interviews',['Devices are often used as a babysitter','TV is the most used device','Technology is essential in 2025','Chores done in a short amount of time']],
-          ['Observation Studies',['Fewer features than YouTube','Most videos are reviewed by AI','Minimal parental controls','Large variety of content']],
-          ['Cultural Probe',['Screens are used while doing chores','Location affects screen use','Less screen time away from family','Screens are used to occupy children']]]},
+        // (J, 2026-12-09: research parts need visuals. Each method shows its artifact from projects/content-plus.html,
+        // with that page's descriptions, and User Testing shows the eight mid-fi wireframes the page says were tested.)
+        groups:[['Interviews',['Devices are often used as a babysitter','TV is the most used device','Technology is essential in 2025','Chores done in a short amount of time'],
+            ['framer/NPmkTqUkdrFoIcOA00GHnXlNio-1024.webp','framer/NPmkTqUkdrFoIcOA00GHnXlNio-2048.webp',2103,1677,'Affinity map of sticky notes from our interviews']],
+          ['Observation Studies',['Fewer features than YouTube','Most videos are reviewed by AI','Minimal parental controls','Large variety of content'],
+            ['framer/yUNlA9bYCRJjSe9W91Z6aCMk4M-1024.webp','framer/yUNlA9bYCRJjSe9W91Z6aCMk4M-2048.webp',2103,1578,'Screenshot of a kids’ video app studied during observation']],
+          ['Cultural Probe',['Screens are used while doing chores','Location affects screen use','Less screen time away from family','Screens are used to occupy children'],
+            ['framer/YFgkL9Vy5xw5QrgspUtnRzvwL18-1024.webp','framer/YFgkL9Vy5xw5QrgspUtnRzvwL18-2048.webp',965,772,'Completed cultural probe question sheets']]]},
       {nav:'User Testing',kind:'grid',eyebrow:'User Testing',title:'User Testing Results',
         lead:'We tested our mid-fidelity wireframes with six users to check the navigation and main user flow.',
+        tested:['Mid-Fi Wireframes',[['framer/khYwdFaq47M8CCTW6Tcc9wK6E-1024.webp','',473,1024,'Mid-fidelity wireframe of the menu, with Account, Parents, Preferences and Settings'],
+          ['framer/QIV51TzNfCR2E3j24v3GtalFw-1024.webp','',473,1024,'Mid-fidelity wireframe of the account page, with Profile, Interests and School'],
+          ['framer/yIy4xohvlXQYXLjly5STOUiJzJY-1024.webp','',473,1024,'Mid-fidelity wireframe of the social page, with three friends and Play with Friends, Send Notification and Add Friends'],
+          ['framer/aLPnh2lYNhqZYHCOL3fGnM2Qrg-1024.webp','',473,1024,'Mid-fidelity wireframe of the login form'],
+          ['framer/5UGc61dgAJLecbNs1VPx8RllwKg-1024.webp','',473,1024,'Mid-fidelity wireframe of the home screen, with Suggested, Favorites and Continue Watching rows'],
+          ['framer/Z18XtyEPg59mxfb67dAjFmnFqXg-1024.webp','',473,1024,'Mid-fidelity wireframe of a video page, How T. Rex’s Hunt by Krazy Koala'],
+          ['framer/gWPIyI0pcRoOrgy2za3ANHxXO0-1024.webp','',473,1024,'Mid-fidelity wireframe of search, with recent searches above the keyboard'],
+          ['framer/LPjiwJFqc1av1dajXGwD9J9nHI-1024.webp','',473,1024,'Mid-fidelity wireframe of a class page, with Teacher Recommendations and Classmates are Watching']]],
         items:[['Content','Expanding video, activity, and game options'],['Onboarding Experience','Providing a smooth introduction for new users'],['Navigation','Ensuring consistent and easy navigation'],
           ['Parental Controls','Offering clear and detailed options for parents'],['Profile Section','Simplifying the profile with an active status']]},
       {nav:'Final Delivery',kind:'screens',eyebrow:'Final Delivery',title:'Introducing ContentPlus',shots:[
@@ -479,11 +510,7 @@ const WORK=[
     tagline:'Glanceable hierarchy, riding guard rules and alert priority for a 4-inch Harley-Davidson Sportster S display, prototyped in code with AI',
     hero:['framer/3WinJVulNQwWIQ1isblfTQpUG5k-2048.webp','The prototype dashboard: a round instrument cluster reading 0 MPH'],
     meta:[['Role','UX Designer / AI-assisted prototyper'],['Tools','Claude, Codex, ChatGPT'],['Focus','Embedded UI, state machines, interaction logic']],
-    // (the 30-second top, from the Overview and the tagline)
-    glance:[['Problem','A rider can only spare this 4-inch screen a glance.'],
-      ['Who it’s for','Riders of the Harley-Davidson Sportster S.'],
-      ['My role','I defined the states, guard rules and overlay priorities, then used AI coding tools to build them into a working prototype.'],
-      ['Result','The final build passed 88 of 90 manual checks.']],
+    // (No 30-second top since J, 2026-12-10: "remove the entire summary boxes", as on Cubby.)
     sections:[
       {nav:'Overview',kind:'decisions',title:'Overview',
         lead:'A rider can only spare this 4-inch screen a glance, so the project came down to three design decisions:',
@@ -528,12 +555,9 @@ const WORK=[
       // (2026-12-07, J: "put the final prototype under final manual score". It had come right after the
       // three decisions; now the score says how it did and the simulator lets you try it. Its old title
       // and lead, "Stage 29 tested the full system…", went at J's request, so "Try the logic" leads.)
+      // (2026-12-10, J: "remove the states I checked with the screens". The simulator steps through the same states.)
       {nav:'Final Prototype',kind:'prototype',eyebrow:'Final Prototype',title:'Try the logic',
-        lead:'Press Page to step through the five sections, then switch between Riding and Parked to see the guard rule lock or unlock Settings. Raise Low Fuel or Incoming Call to interrupt the screen with an overlay, or raise both to find an edge case.',
-        states:['The states I checked',[[HMI_SHOT.home,'Home','Stage 29 prototype, Home state'],[HMI_SHOT.navigation,'Navigation','Stage 29 prototype, Navigation state'],
-          [HMI_SHOT.media,'Media','Stage 29 prototype, Media state'],[HMI_SHOT.vehicle,'Vehicle','Stage 29 prototype, Vehicle state'],
-          [HMI_SHOT.locked,'Settings locked','Stage 29 prototype, Settings locked state'],[HMI_SHOT.lowfuel,'Low Fuel overlay','Stage 29 prototype, Low Fuel overlay state'],
-          [HMI_SHOT.call,'Incoming Call overlay','Stage 29 prototype, Incoming Call overlay state']]]},
+        lead:'Press Page to step through the five sections, then switch between Riding and Parked to see the guard rule lock or unlock Settings. Raise Low Fuel or Incoming Call to interrupt the screen with an overlay, or raise both to find an edge case.'},
       // (2026-12-07, J: "Why vibe coding was harder" and "The realization" said what the reflection said,
       // so the three are one, cut down to J's own points. The Sportster photo they had is in Iterations.)
       {nav:'Reflection',kind:'text',eyebrow:'Final Reflection',title:'Visual similarity was not enough',
@@ -545,13 +569,14 @@ const WORK=[
     hero:['framer/j90JLu2USyq46GRLYCzX1TgsCc-1024.webp','FINRA x SCADpro'],
     meta:[['When','Jan–Mar 2026'],['Team','22 people'],['Role','UX Designer']],
     sections:[
+      // (J, 2026-12-10: My contribution first, above the overview, as on Cubby. It had its own My Role section,
+      // "UX Designer on a 22-person team", which held only this list; the top still says UX Designer and 22 people.)
       {nav:'Overview',kind:'text',title:'Overview',note:['This project is under NDA, so this page shows no screens or confidential details.','It covers what I can share. I’m glad to walk through my role and process in an interview.'],
+        list:['My contribution',['Worked on research and early design concepts for clearer, role-based flows, so each kind of user could get into FINRA’s logged-in systems and move between them.',
+          'Researched AI and chatbot use cases, and turned the findings into data-backed recommendations.','Co-created the team’s process book and handoff documentation.']],
         body:['SCADpro is SCAD’s design studio, where student teams take on briefs from partner organizations. For FINRA, a 22-person multidisciplinary team spent January to March 2026 exploring a unified login and dashboard for FINRA’s logged-in systems.']},
       {nav:'The Brief',kind:'text',eyebrow:'The Brief',title:'One way in, for very different people',body:[
         'FINRA’s logged-in systems serve broker-dealer staff, investors and other regulators, each with their own tasks and their own level of access, across more than one platform. The question was what a more unified experience could look like within real-world constraints: one login and dashboard, with clearer role-based flows, that helps each person find their way, finish their task, and see only what their role permits.']},
-      {nav:'My Role',kind:'text',eyebrow:'My Role',title:'UX Designer on a 22-person team',
-        list:['My contribution',['Worked on research and early design concepts for clearer, role-based flows, so each kind of user could get into FINRA’s logged-in systems and move between them.',
-          'Researched AI and chatbot use cases, and turned the findings into data-backed recommendations.','Co-created the team’s process book and handoff documentation.']]},
       {nav:'Process',kind:'steps',eyebrow:'Process',title:'Research first, then concepts',
         lead:'The work moved from research into early design exploration, and closed with handoff documentation for FINRA.',
         steps:[[null,'Research, including AI and chatbot use cases.'],[null,'Recommendations grounded in that research.'],[null,'Design concepts for a unified, permission-based login and dashboard.'],[null,'A process book and handoff documentation.']]},
@@ -606,33 +631,70 @@ const bar=v=>{ const m=/^(\d+)\s*\/\s*(\d+)$/.exec(v); return m?`<span class="wo
 
 // A before/after stage of phones (shared with the SoundCloud case-study page).
 const ring=([x,y,wd,h,shape],good)=>`<span class="scx-ring${shape==='pill'?' scx-ring--pill':''}${good?' scx-ring--good':''}" style="--x:${x};--y:${y};--w:${wd};--h:${h}" aria-hidden="true"></span>`;
+// A phone with a clip (SoundCloud's redesign phones) plays the coded prototype in place of its picture,
+// while it's on screen. Its rings mark spots on the picture, so they go; its lens still magnifies the
+// picture's change. A click or tap holds the clip, and its button, there for the keyboard, does the same.
+const clipScreen=c=>`<video data-rec muted loop playsinline preload="none" poster="${IMG}${c.poster}" aria-label="${esc(c.alt)}"><source src="${ROOT}${c.src}" type="video/mp4"></video><button type="button" class="scx-hold" data-hold aria-label="Pause the clip"><svg class="room-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="is-pause" d="M9 6v12M15 6v12"/><path class="is-play" d="M8 5.5v13l10.5-6.5z"/></svg></button>`;
 const stage=phones=>`<div class="scx-stage${phones.length>2?' scx-stage--3':''}">${phones.map(p=>{
-  const good=p.tone==='good', L=p.lens;
+  const good=p.tone==='good', L=p.lens, C=p.clip;
   const lens=L?`<span class="scx-lens${L.round?' scx-lens--round':''}${L.side==='left'?' scx-lens--left':''}${good?'':' scx-lens--bad'}" style="--cx:${L.cx};--cy:${L.cy};--z:${L.z};--mh:${L.mh};--my:${L.my}" aria-hidden="true">${img(p.src,'')}</span>`:'';
-  return `<figure class="scx-ph${good?' scx-ph--good':''}${L?(L.side==='left'?' scx-ph--lens-left':' scx-ph--lens'):''}"${L?` style="--mw:${L.mw}"`:''}><span class="scx-tag">${esc(p.tag)}</span><span class="scx-frame">${img(p.src,p.alt)}${p.rings.map(r=>ring(r,good)).join('')}${lens}</span><figcaption class="scx-label">${esc(p.label)}</figcaption></figure>`;
+  return `<figure class="scx-ph${good?' scx-ph--good':''}${C?' scx-ph--clip':''}${L?(L.side==='left'?' scx-ph--lens-left':' scx-ph--lens'):''}"${L?` style="--mw:${L.mw}"`:''}><span class="scx-tag">${esc(p.tag)}</span><span class="scx-frame${C?' scx-frame--clip':''}">${C?clipScreen(C):img(p.src,p.alt)+p.rings.map(r=>ring(r,good)).join('')}${lens}</span><figcaption class="scx-label">${esc(p.label)}</figcaption></figure>`;
 }).join('')}</div>`;
 
 // A testing round's sessions board with its caption; an optional fourth value is the version phones get
 // (Cubby's boards: one row of ten sessions across the column, the board's own two rows on a phone).
+// SoundCloud's research approach (J, 2026-12-09): four stages down a line, each with its own evidence under its
+// line. The review: the team's screens, one at a time, each with what the team marked ringed, beside the four
+// steps and their severity ([data-audit] turns them). The moderated tests: the rainbow sheet, its squares filling
+// in when it comes into view, with each session's date and length. Round 1: the scenario and the five tasks as
+// testers read them, with how each went. Round 2: what changed after Round 1, and both rounds' results.
+const audit=steps=>`<div class="sc-vis sc-audit room-unit" data-audit>
+  <div class="sc-audit__phone"><span class="sc-audit__frame">${steps.map(([,,,src,alt,rings],j)=>`<span class="sc-audit__screen${j?'':' is-on'}"${j?' aria-hidden="true"':''}>${img(src,alt)}${rings.map(r=>ring(r,false)).join('')}</span>`).join('')}</span></div>
+  <ol class="sc-audit__steps">${steps.map(([name,text,sev],j)=>`<li><button type="button" class="sc-audit__step" data-step aria-pressed="${j?'false':'true'}"><span class="sc-audit__n" aria-hidden="true">${j+1}</span><span class="sc-audit__t"><b>${esc(name)}</b>${esc(text)}</span><span class="sc-sev" data-sev="${sev}">Severity ${sev}</span><span class="sc-audit__bar" aria-hidden="true"><span></span></span></button></li>`).join('')}</ol></div>`;
+const sheet=({people,rows,cap,note})=>`<figure class="sc-vis sc-sheet room-unit"><p class="sc-vis__label">Rainbow sheet</p>
+  <div class="sc-sheet__wrap"><table class="sc-sheet__t"><caption class="work-sr">What each of the five moderated participants did. A colored square means that participant did it.</caption>
+  <thead><tr><th scope="col"><span class="work-sr">Observation</span></th>${people.map(([p,day,len,me])=>`<th scope="col"${me?' class="is-me"':''}><b>${esc(p)}</b><span>${esc(day)}</span><span>${esc(len)}</span></th>`).join('')}<th scope="col"><span class="work-sr">Count</span></th></tr></thead>
+  <tbody>${rows.map(([label,bits,quiet],r)=>`<tr${quiet?' class="is-quiet"':''}><th scope="row">${esc(label)}</th>${[...bits].map((b,c)=>`<td class="sc-sq${b==='1'?` is-on p${c+1}`:''}" style="--k:${r*5+c}"><span class="work-sr">${b==='1'?'Yes':'No'}</span></td>`).join('')}<td class="sc-sheet__n">${[...bits].filter(b=>b==='1').length}/5</td></tr>`).join('')}</tbody></table></div>
+  <figcaption>${esc(cap)}</figcaption>${note?`<p class="sc-vis__note">${esc(note)}</p>`:''}</figure>`;
+const squares=(n,of,k0,label)=>`<span class="sc-squares" role="img" aria-label="${esc(label)}">${Array.from({length:of},(_,q)=>`<i${q<n?' class="is-on"':''} style="--k:${k0+q}"></i>`).join('')}</span>`;
+const script=({scenario,of,tasks,note})=>`<div class="sc-vis sc-script room-unit"><p class="sc-vis__label">Scenario</p><p class="sc-script__scenario">“${esc(scenario)}”</p>
+  <div class="sc-script__head"><p class="sc-vis__label">Tasks</p><p class="sc-vis__label" aria-hidden="true">Success and ease</p></div>
+  <ol class="sc-script__tasks">${tasks.map(([text,n,ease],j)=>`<li><span class="sc-script__k" aria-hidden="true">${j+1}</span><p class="sc-script__q">“${esc(text)}”</p><p class="sc-res">${squares(n,of,j*of,`${n} of ${of} succeeded`)}<b>${n} of ${of}</b><span>Ease ${esc(ease)}</span></p></li>`).join('')}</ol>
+  <p class="sc-vis__note">${esc(note)}</p></div>`;
+const rounds=({changes,results,note})=>`<div class="sc-vis sc-rounds room-unit">
+  <div class="sc-rounds__changes"><p class="sc-vis__label">Redesign 2, after Round 1</p><ul>${changes.map(([what,why])=>`<li><b>${esc(what)}</b><span>${esc(why)}</span></li>`).join('')}</ul></div>
+  <div class="sc-rounds__results"><p class="sc-vis__label">Round 1 → Round 2</p><p class="sc-rounds__key"><span>Round 1</span><span class="is-r2">Round 2</span>Bars show ease, 1 to 5</p>
+    <ul class="sc-bars">${results.map(([task,r1,r2],j)=>`<li><p class="sc-bars__task">${esc(task)}</p>${[r1,r2].map(([n,of,ease],q)=>`<p class="sc-bar${q?' sc-bar--r2':''}"><span class="work-sr">Round ${q+1}</span><span class="sc-bar__track" aria-hidden="true"><span class="sc-bar__fill" style="--v:${((+ease-1)/4).toFixed(3)};--k:${j*2+q}"></span></span><span class="sc-bar__val"><b>${esc(ease)}</b> ${n} of ${of}</span></p>`).join('')}</li>`).join('')}</ul></div>
+  <p class="sc-vis__note sc-rounds__note">${esc(note)}</p></div>`;
+const scStage=(st,i)=>`<li class="sc-stage"><p class="sc-stage__num" aria-hidden="true">${String(i+1).padStart(2,'0')}</p><div class="sc-stage__body">
+  <h4>${esc(st.name)}</h4><p class="sc-stage__meta"><span>${esc(st.when)}</span><span>${esc(st.who)}</span></p><p class="sc-stage__text">${esc(st.text)}</p>
+  ${st.audit?audit(st.audit):st.sheet?sheet(st.sheet):st.script?script(st.script):st.changes?rounds(st):''}</div></li>`;
+// A picture that opens in the room's zoom viewer (see "Journey maps" below): [src, a sharper copy, its width,
+// its height, alt]. The viewer's title is the name given here, with no sticker; a chip says it zooms where
+// there's room for one. (J, 2026-12-09: research parts need visuals, so ContentPlus shows the artifacts from
+// its own case study page.)
+const zoomPic=([src,big,w,h,alt],name,cls,chip)=>`<a class="work-pic${cls?' '+cls:''}" href="${IMG}${big||src}" target="_blank" rel="noopener" data-zoom="${esc(name)}" data-zoom-kind="" aria-haspopup="dialog" aria-label="Zoom in on ${esc(alt.charAt(0).toLowerCase()+alt.slice(1))}">${img(src,alt,'',` width="${w}" height="${h}"`)}${chip?`<span class="work-zoomchip" aria-hidden="true"><svg class="room-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>Zoom in</span>`:''}</a>`;
 const boardHTML=([src,alt,cap,narrow],i)=>`<figure class="ice room-unit" style="--d:${i}">${narrow?`<picture><source media="(max-width:760px)" srcset="${IMG}${narrow}">${img(src,alt)}</picture>`:img(src,alt)}<figcaption>${esc(cap)}</figcaption></figure>`;
 
 // One section of a case study, by kind.
 const SECTION={
-  text:s=>`${s.note?`<div class="work-note ice">${s.note.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`:''}${head(s)}${(s.body||[]).map(t=>`<p>${esc(t)}</p>`).join('')}${s.list?list(s.list):''}`,
+  // (A My contribution list comes first, above the section's title, in every room: J, 2026-12-10, as on Cubby.)
+  text:s=>`${s.note?`<div class="work-note ice">${s.note.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`:''}${s.list?list(s.list):''}${head(s)}${(s.body||[]).map(t=>`<p>${esc(t)}</p>`).join('')}`,
   pair:s=>`${s.quote?`<p class="work-quote"><span>${esc(s.quote[0])}</span>${esc(s.quote[1])}</p>`:''}<div class="work-pair">${s.cards.map(([label,text],i)=>`<div class="work-card ice room-unit" style="--d:${i}"><p class="work-tag${i?' work-tag--warm':''}">${esc(label)}</p><p>${esc(text)}</p></div>`).join('')}</div>`,
   stats:s=>`${head(s)}<dl class="work-stats">${s.stats.map(([n,l])=>`<div><dt>${esc(n)}</dt><dd>${esc(l)}</dd></div>`).join('')}</dl>${s.body?`<p>${esc(s.body)}</p>`:''}${s.list?list(s.list):''}`,
   features:s=>`${head(s)}<div class="work-features">${s.items.map(([name,src,text,how],i)=>`<div class="work-card ice room-unit" style="--d:${i}">${img(src,'','work-feature-art')}<h4>${esc(name)}</h4><p>${esc(text)}</p>${how?`<p class="work-feature-how"><span>How it works</span>${esc(how)}</p>`:''}</div>`).join('')}</div>${s.quote?quoteHTML(s.quote):''}`,
-  groups:s=>`${head(s)}<div class="work-groups">${s.groups.map(([title,items],i)=>`<div class="work-card ice room-unit" style="--d:${i}"><h4>${esc(title)}</h4><p class="work-tag">Key Insights</p><ul>${items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div>`,
-  grid:s=>`${head(s)}<div class="work-grid${s.numbered?' work-grid--numbered':''}">${s.items.map(([name,text],i)=>`<div class="work-card ice room-unit" style="--d:${i%3}">${s.numbered?`<p class="work-num">${String(i+1).padStart(2,'0')}</p>`:''}<h4>${esc(name)}</h4><p>${esc(text)}</p></div>`).join('')}</div>`,
+  groups:s=>`${head(s)}<div class="work-groups">${s.groups.map(([title,items,pic],i)=>`<div class="work-card ice room-unit" style="--d:${i}">${pic?zoomPic(pic,title,'work-groups__pic',true):''}<h4>${esc(title)}</h4><p class="work-tag">Key Insights</p><ul>${items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div>`,
+  grid:s=>`${head(s)}${s.tested?`<figure class="work-wires room-unit"><figcaption class="work-tag work-tag--plain">${esc(s.tested[0])}</figcaption><ul>${s.tested[1].map(p=>`<li>${zoomPic(p,s.tested[0],'',false)}</li>`).join('')}</ul></figure>`:''}<div class="work-grid${s.numbered?' work-grid--numbered':''}">${s.items.map(([name,text],i)=>`<div class="work-card ice room-unit" style="--d:${i%3}">${s.numbered?`<p class="work-num">${String(i+1).padStart(2,'0')}</p>`:''}<h4>${esc(name)}</h4><p>${esc(text)}</p></div>`).join('')}</div>`,
   steps:s=>`${head(s)}<ol class="work-steps-row">${s.steps.map(([name,text],i)=>`<li class="room-unit" style="--d:${i}"><span class="work-step-dot" aria-hidden="true">${i+1}</span>${name?`<h4>${esc(name)}</h4>`:''}<p>${esc(text)}</p></li>`).join('')}</ol>${s.loop?`<p class="work-steps-loop room-unit"><svg class="room-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>${esc(s.loop)}</p>`:''}`,
+  stages:s=>`${head(s)}${s.recruit?`<p class="sc-recruit">${esc(s.recruit)}</p>`:''}<ol class="sc-stages">${s.stages.map(scStage).join('')}</ol>`,
   // Findings as before/after phones (assets/sc-findings.css): the problem ringed in coral, our change
   // ringed in mint and shown larger in a lens beside the phone.
   compare:s=>`${head(s)}<ol class="work-compare">${s.items.map(([name,phones,text],i)=>`<li class="room-unit" style="--d:${i%2}"><p class="work-num">${String(i+1).padStart(2,'0')}</p><h4>${esc(name)}</h4>${stage(phones)}<p>${esc(text)}</p></li>`).join('')}</ol>`,
   screens:s=>`${head(s)}<div class="work-shots${s.wide?' work-shots--wide':''}">${s.shots.map(([src,label,alt],i)=>`<figure class="room-unit" style="--d:${i%4}">${img(src,alt||`${label} screen`,'ice')}<figcaption>${esc(label)}</figcaption></figure>`).join('')}</div>`,
   figure:s=>`${head(s)}<p>${esc(s.body)}</p><figure class="work-figure ice room-unit">${img(s.img[0],s.img[1])}</figure>`,
   score:s=>`${head(s)}${s.methods?`<div class="work-grid work-score__methods">${s.methods.map(([name,text],i)=>`<div class="work-card ice room-unit" style="--d:${i}"><h4>${esc(name)}</h4><p>${esc(text)}</p></div>`).join('')}</div>`:''}<div class="work-score ice room-unit"><p class="work-tag">${esc(s.score[0])}</p><p class="work-score__big">${esc(s.score[1])}</p>${bar(s.score[1])}<p>${esc(s.score[2])}</p><dl>${s.parts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd>${bar(v)}</div>`).join('')}</dl></div>`,
-  // The opening, scannable: the one-line pitch, who did what, then the product on its set.
-  overview:s=>`${head(s)}${(s.body||[]).map(t=>`<p>${esc(t)}</p>`).join('')}${s.list?list(s.list):''}
+  // The opening, scannable: who did what, the one-line pitch, then the product on its set.
+  overview:s=>`${s.list?list(s.list):''}${head(s)}${(s.body||[]).map(t=>`<p>${esc(t)}</p>`).join('')}
     <div class="work-gallery">${s.gallery.map(([src,alt],i)=>`<figure class="ice room-unit" style="--d:${i}">${img(src,alt)}</figure>`).join('')}</div>`,
   // The problem as one statement, with the face it feels like.
   problem:s=>`${head(s)}<div class="work-problem ice room-unit"><div><p class="work-problem__text">${esc(s.statement)}</p><p class="work-problem__note">${esc(s.note)}</p></div>${img(s.art[0],s.art[1],'work-problem__art')}</div>`,
@@ -695,7 +757,8 @@ const SECTION={
     </div>`;
   },
   // The final app, flow by flow: what each one does, then its screens, big enough to read,
-  // drifting past in order.
+  // drifting past in order. (No room uses it since 2026-12-10, when Liminal's final screens went at
+  // J's request. Kept, with its CSS, for later.)
   flows:s=>`${head(s)}<div class="work-flows">${s.items.map(([name,text,shots])=>ticker(`${name} screens`,
     `<div class="work-flow__copy"><h4>${esc(name)}</h4><p>${esc(text)}</p></div>`,shots.length,
     (k,clone)=>`<figure>${img(`${s.dir}${shots[k][0]}.jpg`,clone?'':`${name}, step ${k+1}: the ${shots[k][1]} screen`)}<figcaption><span>${num(k)}</span>${esc(shots[k][1])}</figcaption></figure>`,
@@ -724,11 +787,11 @@ const SECTION={
     </li>`).join('')}</ol>`;
   },
   // The final build: the simulator from its case study, right here (b-sim.js: the page's own
-  // markup and logic, state machine included), then the states I checked drifting past.
+  // markup and logic, state machine included), then, when given, a row of states drifting past.
   prototype:s=>`${head(s)}${s.sim?`<h4 class="work-subhead">${esc(s.sim[0])}</h4><p class="work-block__sub">${esc(s.sim[1])}</p>`:''}
     <div class="work-sim room-unit">${SIM_HTML}</div>
-    <div class="work-block"><h4 class="work-subhead">${esc(s.states[0])}</h4>
-      ${ticker(s.states[0],'',s.states[1].length,(k,clone)=>`<figure>${img(s.states[1][k][0],clone?'':s.states[1][k][2])}<figcaption>${esc(s.states[1][k][1])}</figcaption></figure>`,' work-ticker--states')}</div>`,
+    ${s.states?`<div class="work-block"><h4 class="work-subhead">${esc(s.states[0])}</h4>
+      ${ticker(s.states[0],'',s.states[1].length,(k,clone)=>`<figure>${img(s.states[1][k][0],clone?'':s.states[1][k][2])}<figcaption>${esc(s.states[1][k][1])}</figcaption></figure>`,' work-ticker--states')}</div>`:''}`,
   // Why it was hard, beside the real dashboard, and what it came down to.
   harder:s=>`${head(s)}<div class="work-harder"><div class="work-harder__copy">${s.body.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
     <figure class="work-harder__fig ice room-unit">${img(s.img[0],s.img[1])}<figcaption>${esc(s.img[2])}</figcaption></figure></div>
@@ -889,6 +952,8 @@ function groupHTML(w) {
   </article>`;
 }
 
+// (`glance`, the 30-second top under the opening: no room has one since J, 2026-12-10, "remove the entire
+// summary boxes". The markup and its b-work.css rules stay for a room that asks for one again.)
 function caseHTML(w) {
   if (w.group) return groupHTML(w);
   const nextW=byWork[NEXT[(NEXT.indexOf(w.id)+1)%NEXT.length]];
@@ -902,7 +967,7 @@ function caseHTML(w) {
         <dl class="work-meta">${w.meta.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
       </div>
     </header>
-    ${w.glance?`<dl class="work-glance ice room-unit" style="--d:2">${w.glance.map(([k,v],i)=>`<div><dt class="work-tag${i===w.glance.length-1?' work-tag--warm':''}">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:''}
+    ${w.glance?`<dl class="work-glance${w.glance.length===3?' work-glance--3':''} ice room-unit" style="--d:2">${w.glance.map(([k,v],i)=>`<div><dt class="work-tag${i===w.glance.length-1?' work-tag--warm':''}">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:''}
     ${w.sections.map((s,j)=>`<section class="work-section work-section--${s.kind||'parts'}${s.cls?` ${s.cls}`:''} room-unit" data-nav="${esc(s.nav)}" id="work-${w.id}-${j}">${!s.kind&&s.parts?s.parts.map(p=>`<div class="work-part work-part--${p.kind}">${SECTION[p.kind](p)}</div>`).join(''):SECTION[s.kind](s)}</section>`).join('')}
     <footer class="work-end room-unit">
       ${w.page?`<a class="work-cta" href="${ROOT}${w.page[1]}">${esc(w.page[0])}${arrow}</a>`:''}
@@ -1025,6 +1090,24 @@ export function workRoom({reduced,home,travel}) {
     new IntersectionObserver(([e])=>{ seen=e.isIntersecting; if (seen) pics.forEach(p=>{ p.loading='eager'; }); go(); },{root:scroller,threshold:.4}).observe(el);
     document.addEventListener('visibilitychange',go);
   });
+  // SoundCloud's heuristic review: the next screen every 4.2 s while it's on screen, its step lit with a bar
+  // filling, resting under the pointer and while focused; a step shows its screen. Under reduced motion it waits
+  // for a click.
+  room.querySelectorAll('[data-audit]').forEach(el=>{
+    const scr=[...el.querySelectorAll('.sc-audit__screen')], btns=[...el.querySelectorAll('[data-step]')];
+    let k=0, timer=0, seen=false, rest=false;
+    const go=()=>{ clearTimeout(timer);
+      if (seen&&!rest&&!reduced.matches&&!document.hidden) { el.dataset.run='1'; timer=setTimeout(()=>show(k+1),4200); } else delete el.dataset.run; };
+    const show=i=>{ k=(i+scr.length)%scr.length;
+      scr.forEach((s,j)=>{ s.classList.toggle('is-on',j===k); if (j===k) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden','true'); });
+      btns.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===k)));
+      const bar=btns[k].querySelector('.sc-audit__bar span'); bar.style.animation='none'; void bar.offsetWidth; bar.style.animation=''; go(); };
+    btns.forEach((b,j)=>b.addEventListener('click',()=>show(j)));
+    el.addEventListener('pointerenter',()=>{ rest=true; go(); }); el.addEventListener('pointerleave',()=>{ rest=false; go(); });
+    el.addEventListener('focusin',()=>{ rest=true; go(); }); el.addEventListener('focusout',e=>{ if (!el.contains(e.relatedTarget)) { rest=false; go(); } });
+    new IntersectionObserver(([e])=>{ seen=e.isIntersecting; if (seen) scr.forEach(s=>{ s.querySelector('img').loading='eager'; }); go(); },{root:scroller,threshold:.4}).observe(el);
+    document.addEventListener('visibilitychange',go);
+  });
   // Sitemaps with a button each (Cubby's app and kiosk): a button shows its map.
   room.querySelectorAll('[data-maps]').forEach(el=>{
     const btns=[...el.querySelectorAll('[data-map]')], maps=[...el.querySelectorAll('[data-map-panel]')];
@@ -1057,12 +1140,19 @@ export function workRoom({reduced,home,travel}) {
     new IntersectionObserver(([e])=>{ seen=e.isIntersecting; sync(); },{root:scroller,threshold:.35}).observe(el);
     document.addEventListener('visibilitychange',sync);
   });
-  // The testing clips (Cubby): each plays, muted and looping, while it's on screen and the page is
-  // showing. Under reduced motion they keep their first frame and get controls instead.
+  // The testing clips (Cubby) and the prototype clips in SoundCloud's findings: each plays, muted
+  // and looping, while it's on screen and the page is showing. A click or tap on one with a hold button
+  // holds it (the button then shows a play sign), and another lets it play again; the button does the
+  // same from the keyboard. Under reduced motion they keep their first frame and get controls instead.
   const recs=[...room.querySelectorAll('video[data-rec]')];
-  const playRec=v=>{ if (reduced.matches) { v.controls=true; v.pause(); return; } if (v.dataset.seen&&!document.hidden) v.play().catch(()=>{}); else v.pause(); };
+  const playRec=v=>{ if (reduced.matches) { v.controls=true; v.pause(); return; } if (v.dataset.seen&&!v.dataset.held&&!document.hidden) v.play().catch(()=>{}); else v.pause(); };
   const recsSeen=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{ target.dataset.seen=isIntersecting?'1':''; playRec(target); }),{root:scroller,threshold:.4});
-  recs.forEach(v=>recsSeen.observe(v));
+  recs.forEach(v=>{ recsSeen.observe(v);
+    const b=v.parentElement.querySelector('[data-hold]'); if (!b) return;
+    b.hidden=reduced.matches;
+    const flip=()=>{ const held=!v.dataset.held; v.dataset.held=held?'1':''; b.classList.toggle('is-held',held); b.setAttribute('aria-label',held?'Play the clip':'Pause the clip'); playRec(v); };
+    b.addEventListener('click',flip);
+    v.addEventListener('click',()=>{ if (!reduced.matches) flip(); }); });
   document.addEventListener('visibilitychange',()=>recs.forEach(playRec));
   // Journey maps (Cubby's personas): a click opens the map over the page, fit to the screen, swapping
   // in the sharper copy its link points at once that has loaded. A click on the map zooms to reading
@@ -1071,7 +1161,7 @@ export function workRoom({reduced,home,travel}) {
   // (J, 2026-12-07: "right now we can't see anything".)
   {
     const MAX=1.6, STEP=1.4;   // zoom = the map's width over its 2400px reading size
-    let dlg=null, view, pic, who, opener=null, bw=2400, bh=1136, k=1, fitK=1, moved=false, drag=null, pinch=null;
+    let dlg=null, view, pic, who, tag, opener=null, bw=2400, bh=1136, k=1, fitK=1, moved=false, drag=null, pinch=null;
     const pts=new Map();
     const icon=d=>`<svg class="room-icon" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
     const clamp01=v=>Number.isFinite(v)?Math.min(1,Math.max(0,v)):.5;
@@ -1102,7 +1192,7 @@ export function workRoom({reduced,home,travel}) {
         <div class="work-zoom__tools"><button type="button" data-z="out" aria-label="Zoom out">${icon('<path d="M5 12h14"/>')}</button><button type="button" data-z="in" aria-label="Zoom in">${icon('<path d="M12 5v14"/><path d="M5 12h14"/>')}</button><button type="button" data-z="fit" aria-label="Fit to screen">${icon('<path d="M4 9V4h5"/><path d="M15 4h5v5"/><path d="M20 15v5h-5"/><path d="M9 20H4v-5"/>')}</button><button type="button" data-z="close" aria-label="Close">${icon('<path d="M6 6l12 12"/><path d="M18 6 6 18"/>')}</button></div></div>
         <div class="work-zoom__view" tabindex="0"><img alt="" draggable="false"></div>`;
       room.append(dlg);
-      view=dlg.querySelector('.work-zoom__view'); pic=view.querySelector('img'); who=dlg.querySelector('.work-zoom__title span:last-child');
+      view=dlg.querySelector('.work-zoom__view'); pic=view.querySelector('img'); who=dlg.querySelector('.work-zoom__title span:last-child'); tag=dlg.querySelector('.work-sticker');
       dlg.querySelector('.work-zoom__tools').addEventListener('click',e=>{
         const z=e.target.closest('[data-z]')?.dataset.z;
         if (z==='close') dlg.close(); else if (z==='fit') zoomTo(fitK); else if (z) zoomTo(z==='in'?k*STEP:k/STEP);
@@ -1161,7 +1251,7 @@ export function workRoom({reduced,home,travel}) {
       opener=a;
       const im=a.querySelector('img');
       bw=+im.getAttribute('width')||im.naturalWidth; bh=+im.getAttribute('height')||im.naturalHeight;
-      who.textContent=a.dataset.zoom; pic.alt=im.alt; pic.src=im.currentSrc||im.src;
+      who.textContent=a.dataset.zoom; tag.textContent=a.dataset.zoomKind??'Journey Map'; tag.hidden=!tag.textContent; pic.alt=im.alt; pic.src=im.currentSrc||im.src;
       if (a.href!==pic.src) { const big=new Image(); big.src=a.href; big.decode().then(()=>{ if (opener===a&&dlg.open) pic.src=big.src; }).catch(()=>{}); }
       dlg.showModal(); measure(); zoomTo(fitK); view.focus({preventScroll:true});
     };

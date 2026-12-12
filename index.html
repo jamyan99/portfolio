@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-concept="b-frozen-lake.html">
+<html lang="en" class="lake-loading" data-concept="b-frozen-lake.html">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -83,10 +83,45 @@
     .labbar .hint { display: none; }
     .labbar .opts { flex-basis: 100%; justify-content: center; padding: 0; }
   }
-  /* First paint: the lake and its copy arrive together, once the ice and what's under it have
-     loaded, instead of popping in piece by piece. */
-  .lake-loading :is(.stage, .hero-copy, .lake-about, .labbar, .flame-overlay) { opacity: 0; }
-  .hero-copy, .labbar { transition: opacity var(--mo-slow) var(--mo-ease); }
+  .lake-about__photo::before { opacity: var(--opening-snow, 1); }
+
+  /* Keep the layout available while the stage, copy, portrait and hint arrive. (<html> carries
+     lake-loading from the start, so the stage is hidden from the first paint. Added only by the
+     script, it made the stage fade out from showing, and on a quick machine the lake's first
+     frames showed through before the opening brought it in.) */
+  .lake-loading :is(.stage, .hero-copy, .lake-about, .labbar, .flame-overlay),
+  .lake-opening :is(.lake-about, .labbar):not(.opening-visible) { opacity: 0; }
+  .lake-opening :is(.lake-about, .labbar):not(.opening-visible),
+  .lake-opening .hero-copy:not(.opening-visible) .actions .pill { pointer-events: none; }
+  @media (pointer: fine) {
+    .lake-opening:not(.opening-name-visible) :is(.aurora-hero, .aurora-hero *, .stage canvas) { cursor: auto !important; }
+  }
+  .hero-copy { transition: opacity var(--mo-slow) var(--mo-ease); }
+  /* The first visit (see "The first visit" in the script). The name comes in first, as page text on
+     the dark, then the eyebrow, the role and the Résumé button. The lake fades in under them, and the
+     scene's own drawing of the text (same place, same colours) takes over from the page's. */
+  .lake-opening .hero-copy { transition: none; }
+  .lake-opening:not(.opening-name) .hero-copy > * { opacity: 0; }
+  .lake-opening.opening-name .hero-copy > :is(.eyebrow, .name, .intro, .actions) {
+    animation: opening-fade 760ms cubic-bezier(.33, 0, .2, 1) both, opening-rise 1150ms cubic-bezier(.16, 1, .3, 1) both;
+  }
+  .lake-opening.opening-name .hero-copy > .eyebrow { animation-delay: 240ms; }
+  .lake-opening.opening-name .hero-copy > .intro { animation-delay: 360ms; }
+  .lake-opening.opening-name .hero-copy > .actions { animation-delay: 500ms; }
+  .lake-opening.opening-handoff .hero-copy > :is(.eyebrow, .name, .intro) { animation: opening-out 420ms linear both; }
+  .opening-page-text .hero-copy :is(.eyebrow, .name, .intro).frost-text { color: var(--opening-ink) !important; }
+  @keyframes opening-fade { from { opacity: 0; } }
+  @keyframes opening-rise { from { transform: translateY(22px); } }
+  @keyframes opening-out { to { opacity: 0; } }
+  .lake-opening:not(.opening-lake) :is(.stage, .flame-overlay) { opacity: 0; }
+  .lake-opening .stage { transition: transform var(--mo-travel) var(--mo-ease-move), opacity 900ms cubic-bezier(.4, 0, .2, 1); }
+  .lake-opening .lake-about {
+    transition: transform var(--mo-mid) var(--mo-ease), scale var(--mo-fast) var(--mo-ease),
+      opacity 700ms cubic-bezier(.33, 0, .2, 1), translate 760ms cubic-bezier(.16, 1, .3, 1);
+  }
+  .lake-opening .lake-about:not(.opening-visible) { translate: 0 12px; }
+  .labbar { transition: opacity 260ms var(--mo-ease), translate 320ms var(--mo-ease); }
+  .lake-opening .labbar { translate: 0 5px; }
   /* For people trying the page: a one-line hint, no lab tools. */
   .no-lab .labbar > :not(.hint) { display: none; }
   .no-lab .labbar .hint { display: block; white-space: normal; text-align: center; }
@@ -209,6 +244,45 @@ if (!lab) {
 const stageEl = document.getElementById('stage');
 const tag = makeTag();
 const now = () => performance.now();
+const openingMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const openingRoot = document.documentElement;
+// The first visit's opening, in J's order (2026-12-10): the name first, then the four projects and
+// About, and last the crawler, the playground and the other projects; then the lake freezes over.
+// It plays once a day: a reload, or another tab, within 24 hours of it lands on the frozen lake
+// (OPENING_KEY holds when it last played), and ?intro=replay plays it again. Never with reduced
+// motion, or when the address goes straight into a room.
+const OPENING_KEY = 'frozen-lake-opening';
+const OPENING_AGAIN = 24 * 3600e3;
+const OPEN_WATER_EDGE = -.18;
+const FROZEN_EDGE = 1.24;
+// (ms) The name has the dark to itself at least this long before the lake comes in under it.
+const NAME_HOLD = 650;
+// Then, from when the lake starts coming in (its fade takes 900 ms, see the styles):
+const FIRST_BEAT = 350;       // the four projects, newest first, then About
+const SECOND_BEAT = 1250;     // the crawler, the playground, the other projects
+const OBJECT_STAGGER = 120;
+const OBJECT_RISE = 760;
+const HANDOFF_AT = 1000;      // the page's copy of the text fades out, leaving the scene's
+const FREEZE_AT = 2450;
+const FREEZE_SWEEP = 1800;
+const HINT_PAUSE = 125;
+const FIRST_OBJECTS = ['cubby', 'soundcloud', 'hmi', 'liminal'];
+const LAST_OBJECTS = ['#/playground/crawler', '#/playground', 'content-plus', 'finra'];
+
+function shouldPlayOpening() {
+  if (openingMotion.matches || location.hash || document.hidden) return false;
+  if (query.get('intro') === 'replay') return true;
+  try { return !(Date.now() - Number(localStorage.getItem(OPENING_KEY)) < OPENING_AGAIN); } catch { return true; }
+}
+let openingActive = shouldPlayOpening();
+let openingEdge = openingActive ? OPEN_WATER_EDGE : FROZEN_EDGE;
+let openingName = openingActive ? 0 : 1;
+let openingNameAt = null;      // when the name started coming in
+let openingLakeAt = null;      // when the lake started coming in under it
+let openingArtReadyAt = null;  // when the lake had been drawn with the objects' pictures in
+let openingHandedOff = false;
+let openingAbout = null;
+if (openingActive) openingRoot.classList.add('lake-opening');
 
 let renderer;
 try {
@@ -223,19 +297,28 @@ const detailScale = Math.min(devicePixelRatio, 2);
 // 44% of its DPR-2 fragments while the static ice/text sources retain 2× detail.
 let scale = Math.min(detailScale, 1.5);
 renderer.setPixelRatio(scale);
-// First paint: hold everything back until the textures are in (1.5 s at most), then let it all
-// fade in together (see .lake-loading).
-document.documentElement.classList.add('lake-loading');
+// Nothing of the lake shows until its shaders are compiled (see warmPrograms) and it has been drawn
+// twice with the objects' pictures in (or after 1.5 s without them). A first visit shows the name
+// meanwhile; a settled visit shows the whole page at once when it's ready.
+openingRoot.classList.add('lake-loading');
+let artArrived = false, framesWithArt = 0;
 {
-  let shown = false;
   const arrive = () => {
-    if (shown) return;
-    shown = true;
+    if (artArrived) return;
+    artArrived = true;
     needsBake = true; invalidate();
-    requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('lake-loading')));
   };
   THREE.DefaultLoadingManager.onLoad = arrive;
   setTimeout(arrive, 1500);
+}
+// (after each frame; the second frame is asked for once this one is over, since the loop may stop
+// at its end: a page opened straight into a room has a lake at rest)
+function lakeDrawn() {
+  if (openingArtReadyAt !== null || !artArrived) return;
+  if (++framesWithArt < 2) { requestAnimationFrame(invalidate); return; }
+  openingArtReadyAt = now();
+  if (!openingActive) openingRoot.classList.remove('lake-loading');
+  document.dispatchEvent(new Event('lake-loading-done'));
 }
 stageEl.append(renderer.domElement);
 
@@ -255,14 +338,27 @@ const ART = {
   kokoAwake: { src: 'prototypes/aurora-lab/art/koko-wave.png', aspect: 1 },
   cubbyHub: { src: 'prototypes/aurora-lab/art/cubby-hub.png', aspect: 1158 / 754 },
 };
-const artTex = Object.fromEntries(Object.entries(ART).map(([k, a]) => [k, loader.load(a.src, () => { needsBake = true; invalidate(); })]));
+// (The public lake shows only the boxes, so the lab's other pictures load the first time their
+// object set is picked: a first visit was fetching 3.8 MB of them, and decoding Koko's wave, which
+// a sampler holds, in its first frame. 2026-12-10.)
+const lazyLoader = new THREE.ImageLoader(new THREE.LoadingManager());
+const lazyTexture = (src) => Object.assign(new THREE.Texture(), { userData: { src } });
+function needTexture(tex) {
+  const src = tex?.userData.src;
+  if (!src) return;
+  tex.userData.src = null;
+  lazyLoader.load(src, (image) => { tex.image = image; tex.needsUpdate = true; needsBake = true; invalidate(); });
+}
+const artTex = Object.fromEntries(Object.entries(ART).map(([k, a]) => [k, lazyTexture(a.src)]));
 // Since 2026-11-25 the projects lie under the ice as boxes of one shape (J: the mixed shapes looked
 // odd): each room's cover cropped to 3:2 (assets/img/lake/<id>.webp), in two rows of three. The
 // lab bar's Objects switch still shows the shapes they were (Doorway + Koko, or Phones) to compare.
 // The basketball and the crawler aren't projects, so they keep their own shapes.
 const BOXED = ['liminal', 'content-plus', 'hmi', 'finra', 'soundcloud', 'cubby'];
 let objectSet = 'boxes';   // (which shapes the projects take: the lab bar's Objects switch, useObjects)
-const boxTex = Object.fromEntries(BOXED.map((id) => [id, loader.load(IMG + 'lake/' + id + '.webp', () => { needsBake = true; invalidate(); })]));
+// (ContentPlus's and FINRA's own boxes never show: as boxes they're the stack, and FINRA's is put away.)
+const boxTex = Object.fromEntries(BOXED.map((id) => [id, ['content-plus', 'finra'].includes(id) ? lazyTexture(IMG + 'lake/' + id + '.webp')
+  : loader.load(IMG + 'lake/' + id + '.webp', () => { needsBake = true; invalidate(); })]));
 // Since 2026-11-26 four projects stay boxes (J: fewer, bigger), and ContentPlus and FINRA lie
 // together as one stack, "Other projects": their two boxes fanned like photos frozen together
 // (assets/img/lake/other.webp, a cut-out), opening a page of both on the east shore. The stack takes
@@ -293,10 +389,18 @@ const CARDS = [
   // (key: which object it is, whatever it's showing; own: what it shows by itself, see identify)
   key: c.id, own: { id: c.id, title: c.title, sub: c.sub, room: c.room, glow: c.glow },
   heat: 0,
-  tex: c.src ? loader.load(IMG + c.src, () => { needsBake = true; invalidate(); }) : c.art ? artTex[c.art] : c.sprite ? crawlerTexture() : null,
+  tex: c.src ? lazyTexture(IMG + c.src) : c.art ? artTex[c.art] : c.sprite ? crawlerTexture() : null,
   glowColor: new THREE.Color(c.glow),
 }));
 CARDS.forEach((c) => { c.screen = { tex: c.tex, shape: c.shape, aspect: c.aspect }; });
+// When each object surfaces in the opening, from when the lake starts coming in (ms). FINRA shares
+// the stack's moment (it's in the stack).
+const openingArrivals = CARDS.map((c) => {
+  const first = FIRST_OBJECTS.indexOf(c.key || c.room), last = LAST_OBJECTS.indexOf(c.key || c.room);
+  return first >= 0 ? FIRST_BEAT + first * OBJECT_STAGGER : SECOND_BEAT + Math.min(2, Math.max(0, last)) * OBJECT_STAGGER;
+});
+const ABOUT_ARRIVAL = FIRST_BEAT + FIRST_OBJECTS.length * OBJECT_STAGGER;
+const openingCards = new Float32Array(CARDS.length).fill(openingActive ? 0 : 1);
 
 function crawlerTexture() {
   const cv = document.createElement('canvas');
@@ -540,6 +644,9 @@ const COMPOSITE = /* glsl */ `${COMMON}
   uniform float uScroll;    // how far the page has scrolled, in screen heights
   uniform float uNarrow;    // 1 on phone layouts
   uniform float uCopyShade; // 1 at home; fades to 0 while the view is up on a shore (b-rooms.js)
+  uniform float uOpeningEdge; // one-shot ice front, in normalized screen coordinates
+  uniform float uOpeningName;
+  uniform float uOpeningCards[8];
   bool inTextBounds(vec2 uv, vec4 r, vec2 pad) {
     return r.z > r.x && all(greaterThanEqual(uv, r.xy - pad)) && all(lessThanEqual(uv, r.zw + pad));
   }
@@ -561,10 +668,25 @@ const COMPOSITE = /* glsl */ `${COMMON}
 
     // Melt edge: crisp at any resolution, with a slight crystalline irregularity.
     vec4 melt4 = texture2D(uMelt, uv);
+    float openingRime = 0.;
+    float openingRim = 0.;
+    float openingFeather = 0.;
+    if (uOpeningEdge < ${FROZEN_EDGE.toFixed(2)}) {
+      // A temporary layer of open water in the composite. The real heat and water maps stay intact.
+      float diagonal = .68 * uv.x + .32 * (1. - uv.y);
+      float variation = (vnoise(p * 7.) - .5) * .096 + (ice4.r - .5) * .023;
+      float distanceFromFront = diagonal + variation - uOpeningEdge;
+      float openingWarmth = clamp(.5 + distanceFromFront * 4., 0., 1.);
+      // Feather only the arriving ice. The real flame still cuts a crisp melt edge.
+      openingFeather = step(melt4.r + .002, openingWarmth) * fwidth(openingWarmth) * 2.8;
+      melt4.r = max(melt4.r, openingWarmth);
+      openingRime = (1. - smoothstep(.012, .145, -distanceFromFront)) * .86;
+      openingRim = exp(-abs(distanceFromFront + .003) * 118.) * (1. - shore);
+    }
     float heatSlope = length(vec2(dFdx(melt4.r), dFdy(melt4.r))) * (uRes.y / uView.y);
     // Keep grain within ~1.5 CSS pixels even on a shallow, lake-wide wave.
     float mv = melt4.r + (ice4.r - .5) * min(.07, heatSlope * 3.);
-    float aa = fwidth(mv) * 1.1 + 1e-4;
+    float aa = fwidth(mv) * 1.1 + openingFeather + 1e-4;
     float m = smoothstep(.5 - aa, .5 + aa, mv) * (1. - shore);
     // Physical-looking thickness in CSS pixels, also on the very broad flare wave.
     vec2 edgeGrad = vec2(dFdx(mv), dFdy(mv));
@@ -592,7 +714,7 @@ const COMPOSITE = /* glsl */ `${COMMON}
     vec3 clear = mix(mix(vec3(.012, .03, .048), vec3(.36, .3, .38), k1), vec3(.8, .84, .88), k2);
     vec3 deeper = mix(mix(vec3(.04, .07, .1), vec3(.5, .44, .5), k1), vec3(.87, .89, .92), k2);
     vec3 ice = mix(clear, deeper, smoothstep(.3, .8, ice4.a) * .3);
-    ice += underBlur * .5 * (1. - k2 * .5);
+    ice += underBlur * .5 * (1. - k2 * .5) * smoothstep(-.18, -.1, uOpeningEdge);
     ice += aur * .3;
     ice += fireCol * fireLight * (1. - k2 * .5);
     // a broad moonlit sheen across the glassy surface
@@ -607,7 +729,7 @@ const COMPOSITE = /* glsl */ `${COMMON}
     // Newly refrozen ice: a soft frost veil, brightest just behind the freezing edge, with fine
     // feathered needles in three directions (like frost on a window) and a few sparkles;
     // it clears over a couple of seconds.
-    float fresh = clamp(melt4.g, 0., 1.) * (1. - m) * (1. - shore);
+    float fresh = clamp(max(melt4.g, openingRime), 0., 1.) * (1. - m) * (1. - shore);
     if (fresh > .001) {
       float nearEdge = smoothstep(.32, .5, mv);
       float needles = ice4.g;
@@ -625,11 +747,24 @@ const COMPOSITE = /* glsl */ `${COMMON}
       vec3 glowCol = vec3(0.);
       float cover = 0.;
       for (int i = 0; i < 8; i++) {
+        float arrival = uOpeningCards[i];
+        if (arrival <= .001) continue;
+        // (in the opening each one surfaces: it rises 14 px out of the deep, grows to its size, and
+        // its colours come up out of the water's blue; arrived, it's drawn exactly as before)
+        vec4 bounds = uRect[i];
+        vec2 rise = vec2(0., (1. - arrival) * 14. / uView.y);
+        vec2 samplePoint = bounds.xy + (p + bend * .006 + rise - bounds.xy) / mix(.94, 1., arrival);
+        vec2 delta = samplePoint - bounds.xy;
+        vec2 extent = bounds.zw + 2. / uView.y;
+        float warmth = uMeta[i].z;
+        // Most open-water pixels lie outside every card. Keep the full falloff for a live halo.
+        if (warmth == 0. && dot(delta, delta) > dot(extent, extent)) continue;
         float e;
-        vec4 c = card(i, p + bend * .006, -.5, e);
-        under = mix(under, c.rgb * mix(.88, 1., k2), c.a);
-        cover = max(cover, c.a);
-        glowCol += uGlow[i] * exp(-max(e, 0.) * 85.) * (1. - c.a) * uMeta[i].z;
+        vec4 c = card(i, samplePoint, -.5, e);
+        float opacity = c.a * arrival;
+        under = mix(under, c.rgb * mix(.88, 1., k2) * mix(vec3(.3, .42, .55), vec3(1.), arrival), opacity);
+        cover = max(cover, opacity);
+        if (warmth > 0.) glowCol += uGlow[i] * exp(-max(e, 0.) * 85.) * (1. - c.a) * warmth * arrival;
       }
       vec2 sg = uv * uView / 2.;
       float star = step(.9975, hash12(floor(sg))) * (.5 + .5 * sin(uTime * 2. + hash12(floor(sg) + 7.) * 40.));
@@ -649,6 +784,7 @@ const COMPOSITE = /* glsl */ `${COMMON}
     col *= 1. - wet * .18;
     col += aur * wet * .1;
     col = mix(col, lipCol, lip * (.32 + .28 * edgeLight));
+    col = mix(col, vec3(.60, .80, .94), openingRim * (.13 + .09 * ice4.g));
 
     // Shore: snow, and a dark wet line at the waterline.
     vec3 snow = mix(mix(vec3(.2, .25, .33), vec3(.75, .64, .7), k1), vec3(.97, .96, .94), k2)
@@ -676,14 +812,14 @@ const COMPOSITE = /* glsl */ `${COMMON}
       float x = uv.x;
       shade = x < .38 ? mix(.62, .25, x / .38) : mix(.25, 0., clamp((x - .38) / .17, 0., 1.));
     }
-    col = mix(col, vec3(.008, .02, .047), shade * night * uCopyShade);
+    col = mix(col, vec3(.008, .02, .047), shade * night * uCopyShade * uOpeningName);
 
-    vec2 tuv = uv - vec2(0., uScroll);
+    vec2 tuv = uv - vec2(0., uScroll) + vec2(0., (1. - uOpeningName) * 4. / uView.y);
 
     // Frost behind the body text, which stays crisp page text on top. Rime clings around the
     // letters (a crust of crystals and snow on their tops) without covering them; frosted glass
     // is an icy pane behind each block. The flame melts either, like the ice.
-    float bodyFrost = (1. - smoothstep(.36, .52, melt4.r + (vnoise(p * 140.) - .5) * .04)) * step(.5, uBodyStyle);
+    float bodyFrost = (1. - smoothstep(.36, .52, melt4.r + (vnoise(p * 140.) - .5) * .04)) * step(.5, uBodyStyle) * uOpeningName;
     vec2 bodyPad = vec2(30., 24.) / uView;
     bool overBody = inTextBounds(tuv, uPane[0], bodyPad) || inTextBounds(tuv, uPane[1], bodyPad);
     if (bodyFrost > .001 && overBody) {
@@ -720,12 +856,12 @@ const COMPOSITE = /* glsl */ `${COMMON}
     // The body text itself, drawn here in its own colour (the page's copy is kept, invisible, for
     // screen readers), so a project floated over it covers it, as on kiabai.me (J, 2026-11-27).
     vec4 bodyT = texture2D(uBody, tuv);
-    if (bodyT.a > .002) col = mix(col, bodyT.rgb / bodyT.a, bodyT.a * (1. - cardCover));
+    if (bodyT.a > .002) col = mix(col, bodyT.rgb / bodyT.a, bodyT.a * (1. - cardCover) * uOpeningName);
 
     // The name, frosted over: icy letters with a crust of crystals just around them. Where
     // the flame has melted the lake it melts the frost too (slightly sooner than the ice),
     // leaving the name crisp in its own colour, and the frost grows back as it refreezes.
-    if (inTextBounds(tuv, uNameBounds, vec2(6.) / uView)) {
+    if (uOpeningName > .001 && inTextBounds(tuv, uNameBounds, vec2(6.) / uView)) {
     vec4 txt = texture2D(uText, tuv);
     // Crust: the letters grown by about 3 px (two rings of samples).
     float crust = txt.a;
@@ -757,7 +893,7 @@ const COMPOSITE = /* glsl */ `${COMMON}
         tcol = mix(melted, frosted, frostAmt);
         ta = mix(txt.a, frostA, frostAmt);
       }
-      col = mix(col, tcol, ta * (1. - cardCover));   // (under a project afloat over it)
+      col = mix(col, tcol, ta * (1. - cardCover) * uOpeningName);   // (under a project afloat over it)
     }
     }
     gl_FragColor = vec4(min(col, vec3(1.)), 1.);
@@ -820,6 +956,9 @@ const compositeMat = passMaterial(COMPOSITE, {
   uScroll: { value: 0 },
   uNarrow: { value: 0 },
   uCopyShade: { value: 1 },
+  uOpeningEdge: { value: openingEdge },
+  uOpeningName: { value: openingName },
+  uOpeningCards: { value: openingCards },
 });
 // Per-pass uniforms that are copies, not shared objects: keep their sizes in step.
 const passes = [iceMat, underMat, aurMat, compositeMat];
@@ -835,6 +974,31 @@ function draw(material, target, w, h) {
   renderer.setRenderTarget(target);
   renderer.render(scene, camera);
   renderer.setRenderTarget(null);
+}
+// ---------- Shaders, compiled before the first frame ----------
+// three.js compiles a material's shaders the first time it draws with it, and waits for them. On a
+// first visit that held the page still for 0.7 to 2.6 s before anything showed (measured
+// 2026-12-10). Here all six passes go to the GPU up front and compile in the background
+// (KHR_parallel_shader_compile, where the browser has it) while the name comes in, and frames start
+// once they're ready. Each is compiled for what it draws into (the screen's output differs from a
+// target's), so its first frame finds it ready.
+let programsReady = false, wantStart = false, wantFrame = false;
+function warmPrograms() {
+  const jobs = [[iceMat, iceTarget], [underMat, underTarget], [meltMat, meltTargets[0]], [aurMat, aurTarget], [waterMat, waterTarget], [compositeMat, null]]
+    .map(([material, target]) => {
+      quad.material = material;
+      renderer.setRenderTarget(target);
+      return renderer.compileAsync(quad, camera, scene);
+    });
+  renderer.setRenderTarget(null);
+  const ready = () => {
+    if (programsReady) return;
+    programsReady = true;
+    if (wantStart) { wantStart = false; start(); }
+    else if (wantFrame) { wantFrame = false; invalidate(); }
+  };
+  Promise.all(jobs).then(ready, ready);
+  setTimeout(ready, 8000);   // (past this, the first frame finishes the job, as it used to)
 }
 
 // ---------- Layout ----------
@@ -1407,6 +1571,8 @@ function drawText() {
   textBlocks.forEach((b) => {
     const ctx = (b.name ? nameLayer : bodyLayer).ctx;
     const cs = getComputedStyle(b.el);
+    // (where it rests: in the opening it may still be rising into place)
+    const shift = cs.transform && cs.transform !== 'none' ? new DOMMatrixReadOnly(cs.transform) : { m41: 0, m42: 0 };
     ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     ctx.letterSpacing = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing;
     // (each in its own colour: since 2026-11-27 the scene draws the body text too, under any project
@@ -1417,7 +1583,7 @@ function drawText() {
     b.words.forEach((span) => {
       const box = span.getBoundingClientRect();
       if (!box.width) return; // hidden (the intro on phones)
-      const r = { left: box.left + dx, right: box.right + dx, top: box.top + dy, bottom: box.bottom + dy };
+      const r = { left: box.left + dx - shift.m41, right: box.right + dx - shift.m41, top: box.top + dy - shift.m42, bottom: box.bottom + dy - shift.m42 };
       const word = b.upper ? span.textContent.toUpperCase() : span.textContent;
       const m = ctx.measureText(word);
       ctx.fillText(word, r.left, r.top + scrollY + m.fontBoundingBoxAscent);
@@ -1486,7 +1652,8 @@ function useObjects(key) {
     Object.assign(lim, { tex: artTex.doorway, shape: 4, aspect: ART.doorway.aspect, artSize: [0.34, 0.23], flag: 0 });
     Object.assign(cp, { tex: artTex.koko, shape: 4, aspect: 1, artSize: [0.3, 0.2], flag: 1 });
   }
-  [0, 1, 2, 3, 6, 7].forEach((i) => { u['uCard' + i].value = CARDS[i].tex; });
+  [0, 1, 2, 3, 6, 7].forEach((i) => { u['uCard' + i].value = CARDS[i].tex; if (!CARDS[i].hidden) needTexture(CARDS[i].tex); });
+  if (key === 'art') needTexture(artTex.kokoAwake);
   needsBake = true;
 }
 {
@@ -1522,6 +1689,79 @@ function useObjects(key) {
 document.fonts?.ready.then(() => { needsBake = true; if (copyFit() !== fitted) layout(); invalidate(); });
 document.fonts?.addEventListener?.('loadingdone', () => { if (copyFit() !== fitted) { layout(); invalidate(); } });
 
+// ---------- The first visit ----------
+function openingClarity(x, y) {
+  if (!openingActive || openingEdge >= FROZEN_EDGE) return 0;
+  const distance = .68 * x / W + .32 * y / H - openingEdge;
+  return Math.min(1, Math.max(0, (distance + .035) / .105));
+}
+function finishOpening() {
+  if (!openingActive) return;
+  openingActive = false;
+  openingEdge = FROZEN_EDGE;
+  openingName = 1;
+  openingCards.fill(1);
+  openingRoot.classList.remove('lake-opening', 'opening-name', 'opening-lake', 'opening-page-text', 'opening-handoff', 'opening-name-visible');
+  copy.classList.remove('opening-visible');
+  openingAbout?.classList.remove('opening-visible');
+  openingAbout?.style.removeProperty('--opening-snow');
+  // (cut short before the lake was ready: it comes in as on a settled visit, see lakeDrawn)
+  if (openingArtReadyAt === null) openingRoot.classList.add('lake-loading');
+  document.dispatchEvent(new Event('lake-opening-done'));
+  invalidate();
+}
+function easeArrival(t) {
+  const phase = Math.min(1, Math.max(0, t));
+  return phase * phase * (3 - 2 * phase);
+}
+// Each frame of the opening: the lake comes in under the name once it's ready (drawn with its
+// pictures in, see lakeDrawn) and the name has had the dark to itself for NAME_HOLD; then the
+// objects surface in their two beats, About with the first; then the ice sweeps over.
+function updateOpening(timestamp) {
+  if (!openingActive || openingNameAt === null) return;
+  if (openingLakeAt === null) {
+    if (openingArtReadyAt === null || timestamp - openingNameAt < NAME_HOLD) return;
+    openingLakeAt = timestamp;
+    openingName = 1;
+    openingRoot.classList.add('opening-lake', 'opening-name-visible');
+    document.dispatchEvent(new Event('lake-opening-visible'));
+  }
+  const elapsed = timestamp - openingLakeAt;
+  if (!openingHandedOff && elapsed >= HANDOFF_AT) {
+    openingHandedOff = true;
+    openingRoot.classList.add('opening-handoff');
+  }
+  for (let i = 0; i < openingCards.length; i++) {
+    const arrival = easeArrival((elapsed - openingArrivals[i]) / OBJECT_RISE);
+    // (each rings the water a little as it comes up)
+    if (arrival > 0 && openingCards[i] === 0 && !CARDS[i].hidden) ripple(CARDS[i].x, CARDS[i].y, .22);
+    openingCards[i] = arrival;
+  }
+  openingAbout.classList.toggle('opening-visible', elapsed >= ABOUT_ARRIVAL);
+  const progress = Math.min(1, Math.max(0, (elapsed - FREEZE_AT) / FREEZE_SWEEP));
+  // The overscan keeps the acceleration off the shore and the front's visible pace steadier.
+  const glide = .38 * progress + .62 * easeArrival(progress);
+  openingEdge = OPEN_WATER_EDGE + (FROZEN_EDGE - OPEN_WATER_EDGE) * glide;
+  const snow = easeArrival(1 - openingClarity(narrow ? W * .89 : W * .10, H * .10));
+  openingAbout.style.setProperty('--opening-snow', snow.toFixed(3));
+  if (elapsed >= FREEZE_AT + FREEZE_SWEEP + HINT_PAUSE) finishOpening();
+}
+// The name comes in as soon as the page is set up and its fonts are in (the CSS animates it, so it
+// stays smooth whatever the page is busy with); the rest follows in updateOpening.
+function showOpeningName() {
+  if (!openingActive) return;
+  openingNameAt = now();
+  openingRoot.classList.add('opening-name', 'opening-page-text');
+  openingRoot.classList.remove('lake-loading');
+  copy.classList.add('opening-visible');
+  try { localStorage.setItem(OPENING_KEY, String(Date.now())); } catch {}
+  document.dispatchEvent(new Event('lake-opening-name'));
+}
+openingMotion.addEventListener('change', ({ matches }) => { if (matches) finishOpening(); });
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Tab' || event.key === 'Escape') finishOpening();
+});
+
 // ---------- Input ----------
 const ctrl = auroraController(u);
 const canvas = renderer.domElement;
@@ -1548,7 +1788,8 @@ function ripple(x, y, strength, owner = null) {
   if (rings.length > 12) rings.shift();
 }
 // Later cards are painted on top; keep mouse contact and clicks in the same order.
-const cardAt = (x, y, padding = 0) => CARDS.findLast((c) => {
+const cardAt = (x, y, padding = 0) => CARDS.findLast((c, i) => {
+  if (openingCards[i] < .55) return false;
   const dx = x - c.x, dy = y - c.y, cs = Math.cos(c.angle), sn = Math.sin(c.angle);
   const lx = dx * cs - dy * sn, ly = dx * sn + dy * cs; // screen y points down, so the turn flips
   if (c.shape === 3) return Math.hypot(dx, dy) < c.hw * 1.3 + padding; // the ball, with a little slack
@@ -1561,6 +1802,7 @@ const cardAt = (x, y, padding = 0) => CARDS.findLast((c) => {
 const inHero = (target) => target === canvas || !!target?.closest?.('.aurora-hero');
 const leaveHero = () => { cancelPointer(); if (pointer.inside) { pointer.inside = false; ctrl.point(null); invalidate(); } };
 addEventListener('pointermove', (e) => {
+  if (openingActive && openingName <= 0) return;
   if (pointer.down && e.pointerId !== pointer.id) return;
   if (!inHero(e.target)) { leaveHero(); return; }
   const x = e.clientX, y = e.clientY;
@@ -1601,9 +1843,9 @@ canvas.addEventListener('pointerup', (e) => {
   if (pointer.type !== 'mouse') touchFade = setTimeout(leaveHero, reducedMotion ? 200 : 1900);
   if (Math.hypot(e.clientX - pointer.downX, e.clientY - pointer.downY) > 8 || now() - pointer.downAt > 500) return;
   const over = cardAt(e.clientX, e.clientY);
-  // A melted project opens its room on the east shore (the ball and the crawler, the playground
-  // room on the south shore); on touch, the first tap melts it and the second opens it.
-  if (over && over.heat > 0.5 && (pointer.type === 'mouse' || pinned === over)) {
+  // A clear card in the opening is already visible. Once the lake freezes, use the usual melt gesture.
+  const clearInOpening = openingClarity(e.clientX, e.clientY) > .65;
+  if (over && (clearInOpening || (over.heat > 0.5 && (pointer.type === 'mouse' || pinned === over)))) {
     if (over.room) location.hash = over.room; else if (over.id) location.hash = `#/work/${over.id}`; else location.href = workHref(over);
     return;
   }
@@ -1614,6 +1856,7 @@ canvas.addEventListener('pointerup', (e) => {
   ripple(e.clientX, e.clientY, double ? 1 : 0.5);
   floatUntil = Math.max(floatUntil, now() + (double ? 3000 : 1500));
   if (double) {
+    finishOpening();
     // Reach 108% of the way to the lake's farthest corner; with the melt's soft edge that
     // opens about 85% of the way, leaving ice in the far corners.
     const m = (narrow ? 0.035 : 0.065) * H;
@@ -1685,14 +1928,16 @@ function drawOverlay(dt, t) {
     octx.textAlign = 'center';
     octx.letterSpacing = '0.08em';
     const lineH = narrow ? 13 : 14;
-    CARDS.forEach((c) => {
-      octx.globalAlpha = (0.45 + 0.55 * c.heat) * night;
+    CARDS.forEach((c, i) => {
+      const arrival = openingCards[i];
+      if (arrival <= .001) return;
+      octx.globalAlpha = (0.45 + 0.55 * Math.max(c.heat, openingClarity(c.x, c.y))) * night * arrival;
       octx.fillStyle = '#E6EEF8';
       // (it rides along as the object floats, and rises when a turn lifts the object's top corner)
       const top = (a) => (c.shape === 1 || c.shape === 3 ? 0 : c.hw * Math.abs(Math.sin(a)) + c.hh * Math.abs(Math.cos(a)));
       const x = c.x + c.bx;
       const y = (c.shape === 4 ? c.y - c.hh * (c.flag === 2 ? 0.75 : 0.92) - 12 : c.shape === 2 ? c.y - c.hh - 12 : c.y - c.reach - (c.shape === 3 ? 16 : 14))
-        + c.by - (top(c.angle) - top(c.homeA));
+        + c.by - (top(c.angle) - top(c.homeA)) + (1 - arrival) * 14;
       // (a box's name wider than the box goes on two lines, split where they come out most even,
       // so neighbouring names never run into each other)
       const title = c.title.toUpperCase(), words = title.split(' ');
@@ -1786,7 +2031,7 @@ function updateFire(dt, t) {
   fire.embers.length = live;
   // Ring: over a melted project, or over a link or button in the copy.
   const over = pointer.inside ? cardAt(pointer.x, pointer.y) : null;
-  fire.clickable = pointer.inside && (pointer.overLink || !!(over && over.heat > 0.5));
+  fire.clickable = pointer.inside && (pointer.overLink || !!(over && (over.heat > 0.5 || openingClarity(pointer.x, pointer.y) > .65)));
   fire.floating = pointer.type === 'mouse' && !!over && canFloat(over);
 }
 function drawFire(dt, t) {
@@ -1858,10 +2103,35 @@ const qualityFloor = Math.min(1, devicePixelRatio);
 function setQuality(next) {
   pendingScale = Math.max(qualityFloor, Math.min(detailScale, next));
 }
+// The refresh rate, from how often frames are offered (once a refresh). Drawing all 240 a second on
+// a 240 Hz screen kept the GPU so busy that frames queued up behind other work (a game open beside
+// it), and the page stalled for 100 to 600 ms at a time, mostly when the water map is read back
+// (2026-12-10). From 180 Hz up the lake draws every other refresh (120 a second at 240 Hz); at 165 Hz
+// and below it draws every one, as before.
+const tickGaps = [];
+let lastTick = 0, tickCount = 0, tickMs = 1000 / 60, drawEvery = 1;
+function paceFrame(timestamp) {
+  const gap = timestamp - lastTick;
+  lastTick = timestamp;
+  if (gap > 2 && gap < 40) {
+    tickGaps.push(gap);
+    if (tickGaps.length > 120) tickGaps.shift();
+    if (++tickCount % 30 === 0 && tickGaps.length >= 40) {
+      tickMs = [...tickGaps].sort((a, b) => a - b)[tickGaps.length >> 2];
+      drawEvery = Math.max(1, Math.round(1000 / tickMs / 120));
+    }
+  }
+  return drawEvery === 1 || !lastFrameTime || timestamp - lastFrameTime >= (drawEvery - .5) * tickMs;
+}
 function frame(timestamp = now()) {
   // Up on a shore only an edge of the lake shows, so while it freezes over it draws at half rate.
   // (a one-off redraw, with the lake at rest, always draws)
   if (running && roomArrived && lastFrameTime && timestamp - lastFrameTime < 30) return;
+  if (running && !paceFrame(timestamp)) return;
+  // In the opening, while the name has the dark to itself, the lake is hidden: once it's ready (see
+  // lakeDrawn) it waits for its moment without drawing, and leaves the GPU to the name.
+  if (openingActive && openingLakeAt === null && openingArtReadyAt !== null
+    && (openingNameAt === null || timestamp - openingNameAt < NAME_HOLD)) { lastFrameTime = 0; return; }
   // Changing a canvas size clears it, so resize before drawing, never after presentation.
   if (pendingScale !== null) {
     scale = pendingScale; pendingScale = null;
@@ -1869,6 +2139,7 @@ function frame(timestamp = now()) {
   }
   const elapsed = lastFrameTime ? Math.max(0, (timestamp - lastFrameTime) / 1000) : 1 / 60;
   lastFrameTime = timestamp;
+  updateOpening(timestamp);
   // Cooling and wave progress follow elapsed time; only particle integration is capped.
   const dt = reducedMotion ? 1 / 60 : elapsed;
   // A gentle mouse follow; the flame and its melt brush share the same eased position.
@@ -1953,13 +2224,17 @@ function frame(timestamp = now()) {
   // 2. The aurora overhead, at half size.
   draw(aurMat, aurTarget, aurTarget.width, aurTarget.height);
   // 3. The lake.
+  compositeMat.uniforms.uOpeningEdge.value = openingEdge;
+  compositeMat.uniforms.uOpeningName.value = openingName;
   const pr = renderer.getPixelRatio();
   draw(compositeMat, null, W * pr, H * pr);
 
   // Label the warmest melted project (on phones, below it, clear of the copy and buttons).
   const hovered = pointer.inside ? cardAt(pointer.x, pointer.y) : null;
   let show = hovered?.hot ? hovered : null;
-  if (!show) for (const c of CARDS) if (c.hot && (!show || c.heat > show.heat)) show = c;
+  if (!show) CARDS.forEach((c, i) => {
+    if (openingCards[i] >= .55 && c.hot && (!show || c.heat > show.heat)) show = c;
+  });
   if (show && u.uDawn.value < 0.4) {
     const y = narrow ? show.y + show.reach + 64 : show.y - show.reach - 28;
     if (show !== shownCard || show.x !== shownX || y !== shownY) tag.show(show, show.x, y);
@@ -1967,6 +2242,7 @@ function frame(timestamp = now()) {
   } else if (shownCard) { tag.hide(); shownCard = null; }
   drawOverlay(dt, t);
   refreshWaterMap();
+  lakeDrawn();
 
   // (not while a room is open: the room's own drawing would lower the lake's resolution for good)
   if (running && !reducedMotion && !roomOpen) {
@@ -1988,14 +2264,16 @@ function lakeAtRest() {
 }
 function start() {
   if (running) return;
+  if (!programsReady) { wantStart = true; return; }   // (see warmPrograms)
   cancelAnimationFrame(raf); raf = 0; lastFrameTime = 0;
   qualityTime = 0; frames = 0; slow = 0;
   running = true;
   renderer.setAnimationLoop((time) => frame(time));
 }
-function stop() { cancelPointer(); stopFloating(); running = false; renderer.setAnimationLoop(null); lastFrameTime = 0; }
+function stop() { wantStart = false; cancelPointer(); stopFloating(); running = false; renderer.setAnimationLoop(null); lastFrameTime = 0; }
 function invalidate() {
   if (running || raf || document.hidden) return;
+  if (!programsReady) { wantFrame = true; return; }
   raf = requestAnimationFrame((time) => { raf = 0; if (!running) frame(time); });
 }
 
@@ -2009,13 +2287,17 @@ addEventListener('scroll', () => {
   if (reducedMotion) return;
   if (heroVisible() && !document.hidden) start(); else stop();
 }, { passive: true });
-document.addEventListener('visibilitychange', () => (document.hidden ? stop() : !reducedMotion && heroVisible() && (!roomOpen || !lakeAtRest()) && start()));
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { finishOpening(); stop(); }
+  else if (!reducedMotion && heroVisible() && (!roomOpen || !lakeAtRest())) start();
+  else invalidate();
+});
 // The rooms pan the view off the lake onto its shores (About north, the projects east, the
 // playground south). The shade behind the copy fades as it goes. Only an edge of the lake shows
 // while a room is open, as the dock: it goes on freezing over (a melted project too, so it's iced
 // again when you come back), then rests (see lakeAtRest).
 mountLakeRooms(hero, {
-  leaving(instant) { roomOpen = true; pinned = null; leaveHero(); if (instant) compositeMat.uniforms.uCopyShade.value = 0; invalidate(); },
+  leaving(instant) { finishOpening(); roomOpen = true; pinned = null; leaveHero(); if (instant) compositeMat.uniforms.uCopyShade.value = 0; invalidate(); },
   arrived() { roomArrived = true; if (reducedMotion || !running || lakeAtRest()) { stop(); invalidate(); } },
   returning(instant) {
     roomOpen = roomArrived = false;
@@ -2023,7 +2305,19 @@ mountLakeRooms(hero, {
     if (!reducedMotion && heroVisible()) start(); else invalidate();
   },
 });
-if (reducedMotion) { frame(); setTimeout(invalidate, 800); } else start();
+openingAbout = hero.querySelector('.lake-about');
+if (openingActive) {
+  openingAbout.style.setProperty('--opening-snow', '0');
+  textBlocks.forEach((b) => b.el.style.setProperty('--opening-ink', b.color));
+  // (once the fonts are in, so the name doesn't change typeface as it rises; 700 ms at most)
+  const show = () => requestAnimationFrame(showOpeningName);
+  Promise.race([
+    Promise.all(['500 64px "Bricolage Grotesque"', '600 16px Manrope'].map((font) => document.fonts?.load(font))),
+    new Promise((resolve) => setTimeout(resolve, 700)),
+  ]).then(show, show);
+}
+warmPrograms();
+if (reducedMotion) { invalidate(); setTimeout(invalidate, 800); } else start();
 </script>
 </body>
 </html>

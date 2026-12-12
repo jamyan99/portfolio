@@ -15,7 +15,9 @@ import { mountCrawler } from '../crawler/crawler.js';
 const ROOT = new URL('../../', import.meta.url).href; // the site root, from this file (the lake is index.html)
 const SCENE = '../hero-lab/7-character.js?v=lake2';
 // What the scene will ask for, fetched quietly while the visitor is still on the lake.
-const WARM = ['studio.glb?v=10', 'character.glb?v=8', 'ball.glb?v=9', 'character-events.json?v=8'];
+// (the same files and versions as the scene's own loads in 7-character.js: on 2026-12-10 this list
+// still named the old character.glb and events, so the trip down fetched the real ones afresh)
+const WARM = ['studio.glb?v=10', 'jamiyan-v02.glb', 'ball.glb?v=9', 'character-events.json?v=stance1'];
 const icon = (path, size = 16) => `<svg width="${size}" height="${size}" viewBox="0 0 20 20" aria-hidden="true">${path}</svg>`;
 // The crawler's notes: famous quotes for it to walk on and pick up (J asked for them in place of
 // the TODO boxes, 2026-11-26). One to lead, then two under each word of the About room's title.
@@ -157,8 +159,14 @@ export function playRoom({ reduced, home }) {
     add('modulepreload', new URL(SCENE, import.meta.url).href);
     for (const file of WARM) add('prefetch', new URL(`../hero-lab/7-assets/${file}`, import.meta.url).href, 'fetch');
   }
-  if (document.readyState === 'complete') setTimeout(warm, 2500);
-  else addEventListener('load', () => (window.requestIdleCallback ?? ((run) => setTimeout(run, 2500)))(warm, { timeout: 6000 }), { once: true });
+  // (On a first visit, not before the lake's opening has played: its frames come first.)
+  const idle = () => (window.requestIdleCallback ?? ((run) => setTimeout(run, 2500)))(warm, { timeout: 6000 });
+  const soon = () => {
+    if (document.documentElement.classList.contains('lake-opening')) document.addEventListener('lake-opening-done', idle, { once: true });
+    else idle();
+  };
+  if (document.readyState === 'complete') setTimeout(soon, 2500);
+  else addEventListener('load', soon, { once: true });
 
   // ---- The crawler: only in its own view, on its notes ----
   const crawler = mountCrawler({

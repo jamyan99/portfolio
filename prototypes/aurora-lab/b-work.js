@@ -48,7 +48,7 @@ const WORK=[
   // Liminal carries its whole case study, laid out to scan: every section of the page is here,
   // each led by something to look at (screens, photos, results grids, the style tile).
   {id:'liminal',name:'Liminal',icon:'liminal/liminal-logo.svg',page:['Case study','projects/liminal.html'],
-    kicker:'Student Team Project',title:'Liminal',tagline:'your space to breathe, reflect, and grow',
+    kicker:'Student Team Project',title:'Liminal',tagline:'Your space to breathe, reflect, and grow',
     hero:['liminal/mockup-trio.jpg','Three lavender phones on a pastel set, showing the Sublab, Home and Journal screens'],
     meta:[['Year','2025'],['Duration','10 Weeks'],['Team','3 people'],['My Roles','UI Design, UX Research, Visual Design']],
     // (No 30-second top since J, 2026-12-10: "remove the entire summary boxes", as on Cubby. My contribution opens the room.)
@@ -604,6 +604,7 @@ const DOCK=['cubby','soundcloud','hmi','liminal','other'];
 const NEXT=['cubby','soundcloud','hmi','liminal','content-plus','finra'];
 
 const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const cover=(w,alt='')=>img(w.hero[0],alt,`work-cover work-cover--${w.id}`);
 const img=(src,alt,cls='',extra='')=>`<img class="${cls}" src="${IMG}${src}" alt="${esc(alt)}" loading="lazy" decoding="async"${extra}>`;
 const head=s=>`${s.eyebrow?`<p class="work-eyebrow">${esc(s.eyebrow)}</p>`:''}${s.title?(s.sub?`<h4 class="work-subhead">${esc(s.title)}</h4>`:`<h3>${esc(s.title)}</h3>`):''}${s.lead?`<p class="work-lead">${esc(s.lead)}</p>`:''}`;
 const list=([title,items])=>`<h4 class="work-label">${esc(title)}</h4><ol class="work-list">${items.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`;
@@ -947,7 +948,7 @@ function groupHTML(w) {
   return `<article class="work-case work-case--others" data-id="${w.id}" aria-labelledby="work-title-${w.id}" hidden>
     <header class="work-others__head room-unit"><h2 id="work-title-${w.id}" tabindex="-1">${esc(w.title)}</h2></header>
     <ul class="work-others">${w.group.map((id,k)=>{ const p=byWork[id]; return `<li class="room-unit" style="--d:${k+1}"><a class="work-others__card ice" href="#/work/${p.id}">
-      <span class="work-others__art">${img(p.hero[0],'')}</span>
+      <span class="work-others__art">${cover(p)}</span>
       <span class="work-others__copy"><span><span class="work-eyebrow">${esc(p.kicker)}</span><b>${esc(p.name)}</b></span>${arrow}</span></a></li>`; }).join('')}</ul>
   </article>`;
 }
@@ -959,7 +960,7 @@ function caseHTML(w) {
   const nextW=byWork[NEXT[(NEXT.indexOf(w.id)+1)%NEXT.length]];
   return `<article class="work-case" data-id="${w.id}" aria-labelledby="work-title-${w.id}" hidden>
     <header class="work-hero">
-      <figure class="work-hero__art ice room-unit">${img(w.hero[0],w.hero[1],'','')}</figure>
+      <figure class="work-hero__art ice room-unit">${cover(w,w.hero[1])}</figure>
       <div class="work-hero__copy room-unit" style="--d:1">
         ${w.kicker?`<p class="work-eyebrow">${esc(w.kicker)}</p>`:''}
         <h2 id="work-title-${w.id}" tabindex="-1">${esc(w.title)}</h2>
@@ -971,7 +972,7 @@ function caseHTML(w) {
     ${w.sections.map((s,j)=>`<section class="work-section work-section--${s.kind||'parts'}${s.cls?` ${s.cls}`:''} room-unit" data-nav="${esc(s.nav)}" id="work-${w.id}-${j}">${!s.kind&&s.parts?s.parts.map(p=>`<div class="work-part work-part--${p.kind}">${SECTION[p.kind](p)}</div>`).join(''):SECTION[s.kind](s)}</section>`).join('')}
     <footer class="work-end room-unit">
       ${w.page?`<a class="work-cta" href="${ROOT}${w.page[1]}">${esc(w.page[0])}${arrow}</a>`:''}
-      <a class="work-next ice" href="#/work/${nextW.id}"><span><span class="work-eyebrow">Next project</span><b>${esc(nextW.name)}</b></span>${img(nextW.icon,'')}</a>
+      <a class="work-next ice" href="#/work/${nextW.id}"><span class="work-next__copy"><span class="work-eyebrow">Next project</span><b>${esc(nextW.name)}</b><span class="work-next__go"><svg class="room-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span><span class="work-next__art">${cover(nextW)}</span></a>
     </footer>
   </article>`;
 }
@@ -983,6 +984,9 @@ function crawlerThumb() {
   return c.toDataURL();
 }
 
+// Marks the one you're on, for screen readers too (an empty aria-current reads as "false").
+const mark=(el,on,kind)=>on?el.setAttribute('aria-current',kind):el.removeAttribute('aria-current');
+
 export function workRoom({reduced,home,travel}) {
   const root=document.documentElement;
   const narrow=matchMedia('(max-width: 760px)');
@@ -991,7 +995,8 @@ export function workRoom({reduced,home,travel}) {
   room.innerHTML=`
     <div class="work-room__field shore">
       <div class="work-scroll" tabindex="-1">${WORK.map(caseHTML).join('')}</div>
-      <nav class="work-steps" aria-label="Sections"><ol></ol><span class="work-steps__bar" aria-hidden="true"><span></span></span></nav>
+      <button class="work-jump" type="button" aria-expanded="false" aria-controls="work-steps"><span class="work-sr">Sections, now at </span><span data-now></span></button>
+      <nav class="work-steps" id="work-steps" aria-label="Sections"><ol></ol><span class="work-steps__bar" aria-hidden="true"><span></span></span></nav>
     </div>
     <nav class="work-dock" aria-label="Rooms">
       <button class="work-dock__back" type="button" aria-label="Back to the lake"><svg class="room-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>Lake</span></button>
@@ -1032,7 +1037,7 @@ export function workRoom({reduced,home,travel}) {
       cover?.classList.toggle('is-on',k<0);
       flows.forEach((fl,i)=>{
         fl.shots.forEach((im,j)=>im.classList.toggle('is-on',i===f&&j===k));
-        fl.buttons.forEach((b,j)=>{ const on=i===f&&j===k; b.classList.toggle('is-on',on); b.toggleAttribute('aria-current',on); });
+        fl.buttons.forEach((b,j)=>{ const on=i===f&&j===k; b.classList.toggle('is-on',on); mark(b,on,'step'); });
         if (fl.video) { const on=i===f&&k>=0; fl.video.classList.toggle('is-on',on); if (!on) { fl.video.pause(); fl.video.currentTime=0; } }
       });
       go();
@@ -1278,13 +1283,27 @@ export function workRoom({reduced,home,travel}) {
 
   // Beside the column: the case study's sections, the one you're reading lit, with a bar that
   // fills as you go down.
+  // To a section. Pictures that load on the way there can push it down, so once the scroll has come
+  // to rest it is put right, unless you have started scrolling yourself.
+  let trip=null;
+  function goTo(section) {
+    trip?.abort(); trip=new AbortController();
+    const {signal}=trip, off=()=>section.offsetTop-24;
+    const move=()=>scroller.scrollTo({top:off(),behavior:reduced.matches?'auto':'smooth'});
+    ['wheel','touchstart','keydown'].forEach(t=>room.addEventListener(t,()=>trip?.abort(),{signal,passive:true}));
+    let tries=0;
+    scroller.addEventListener('scrollend',()=>{ if (tries++<3&&Math.abs(off()-scroller.scrollTop)>8) move(); else trip?.abort(); },{signal});
+    move();
+  }
   function buildSteps() {
+    trip?.abort();
+    openSteps(false);
     sections=[...cases[current].querySelectorAll('[data-nav]')];
-    stepsList.parentElement.hidden=!sections.length;   // (a page with no sections, like Other projects, has no list)
+    steps.hidden=jump.hidden=!sections.length;   // (a page with no sections, like Other projects, has no list)
     stepsList.innerHTML=''; stepButtons=sections.map(section=>{
       const li=document.createElement('li'), b=document.createElement('button');
       b.type='button'; b.textContent=section.dataset.nav;
-      b.addEventListener('click',()=>scroller.scrollTo({top:section.offsetTop-24,behavior:reduced.matches?'auto':'smooth'}));
+      b.addEventListener('click',()=>goTo(section));
       li.append(b); stepsList.append(li); return b;
     });
   }
@@ -1292,24 +1311,71 @@ export function workRoom({reduced,home,travel}) {
     const max=Math.max(1,scroller.scrollHeight-scroller.clientHeight);
     room.style.setProperty('--work-p',(scroller.scrollTop/max).toFixed(4));
     const line=scroller.scrollTop+scroller.clientHeight*.35;
-    let lit=-1; sections.forEach((s,i)=>{ if (s.offsetTop<=line) lit=i; });
+    let lit=0; sections.forEach((s,i)=>{ if (s.offsetTop<=line) lit=i; });   // (the opening counts as the first)
     if (scroller.scrollTop>=max-4) lit=sections.length-1;
-    stepButtons.forEach((b,i)=>{ b.classList.toggle('is-current',i===lit); b.toggleAttribute('aria-current',i===lit); });
+    stepButtons.forEach((b,i)=>{ b.classList.toggle('is-current',i===lit); mark(b,i===lit,'location'); });
+    const past=scroller.scrollTop>scroller.clientHeight*.5;   // the cover has gone by
+    jump.classList.toggle('is-shown',past); if (!past) openSteps(false);
+    now.textContent=sections[lit]?.dataset.nav||'';
   }
   scroller.addEventListener('scroll',progress,{passive:true});
 
+  // On narrower windows the list has no room beside the column (b-work.css): a button in the corner
+  // names the section you're reading and opens the list. Picking a section, Esc, a press anywhere
+  // else or moving the focus on closes it.
+  const steps=stepsList.parentElement, jump=room.querySelector('.work-jump'), now=jump.querySelector('[data-now]');
+  const openSteps=on=>{ steps.classList.toggle('is-open',on); jump.setAttribute('aria-expanded',String(on)); };
+  const inSteps=t=>steps.contains(t)||jump.contains(t);
+  jump.addEventListener('click',()=>openSteps(!steps.classList.contains('is-open')));
+  stepsList.addEventListener('click',e=>{ if (!steps.classList.contains('is-open')||!e.target.closest('button')) return; jump.focus({preventScroll:true}); openSteps(false); });
+  room.addEventListener('pointerdown',e=>{ if (!inSteps(e.target)) openSteps(false); });
+  steps.addEventListener('focusout',e=>{ if (e.relatedTarget&&!inSteps(e.relatedTarget)) openSteps(false); });
+  room.addEventListener('keydown',e=>{   // (Esc closes the list first; only then does it leave the room)
+    if (e.key!=='Escape'||!steps.classList.contains('is-open')) return;
+    e.preventDefault(); e.stopPropagation(); openSteps(false); jump.focus({preventScroll:true});
+  });
+
+  // From a card with a project's cover on it (Next project, Other projects), that picture grows into
+  // the cover at the top of the page it opens. Which card was pressed is noted here; the address
+  // changes just after, and select() uses it.
+  let pressed=null;
+  room.addEventListener('click',e=>{
+    const a=e.target.closest('.work-next,.work-others__card');
+    pressed=a&&!(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)?a.querySelector('.work-cover'):null;
+  });
+  function morph(id,from,show) {
+    const el=cases[id], to=el.querySelector('.work-hero .work-cover');
+    const wait=ms=>new Promise(r=>setTimeout(r,ms));
+    from.closest('.work-case').classList.add('is-departing');
+    to.loading='eager';
+    // (the page waits a moment, still in use, for the picture; a slow one just comes in late)
+    Promise.race([Promise.all([to.decode().catch(()=>{}),wait(160)]),wait(600)]).then(()=>{
+      if (current!==id) return;
+      from.style.viewTransitionName='work-cover';
+      const trip=document.startViewTransition(()=>{
+        from.style.viewTransitionName='';
+        el.classList.add('is-morphed'); el.querySelector('.work-hero__art').classList.add('is-in');
+        show(); to.style.viewTransitionName='work-cover';
+      });
+      trip.ready.catch(()=>{});   // (skipped when the tab is hidden: the page is simply there)
+      trip.updateCallbackDone.then(()=>el.querySelector('h2').focus({preventScroll:true}));
+      trip.finished.finally(()=>{ to.style.viewTransitionName=''; });
+    });
+  }
+
   // Show one project. Switching between projects fades the old column out and the new one up.
   function select(id,swap) {
-    const prev=current; current=id;
+    const prev=current, from=pressed; current=id; pressed=null;
     room.dataset.case=id;   // (lets a project color the room around it, as Cubby does in green)
     // (the group's tile stays lit on its projects' pages)
     const lit=DOCK.includes(id)?id:WORK.find(w=>w.group?.includes(id))?.id;
-    tiles.forEach(t=>t.toggleAttribute('aria-current',t.dataset.id===lit));
+    tiles.forEach(t=>mark(t,t.dataset.id===lit,'page'));
     const show=()=>{
-      Object.values(cases).forEach(el=>{ el.hidden=el.dataset.id!==id; el.classList.remove('is-leaving'); });
+      Object.values(cases).forEach(el=>{ el.hidden=el.dataset.id!==id; el.classList.remove('is-leaving','is-departing'); if (el.hidden) el.classList.remove('is-morphed'); });
       scroller.scrollTop=0; buildSteps(); progress(); watch(); loadFonts(cases[id]);
     };
-    if (swap && prev && prev!==id && !reduced.matches) {
+    if (swap && from && prev!==id && !reduced.matches && document.startViewTransition) morph(id,from,show);
+    else if (swap && prev && prev!==id && !reduced.matches) {
       cases[prev].classList.add('is-leaving');
       timers.push(setTimeout(()=>{ show(); cases[id].querySelector('h2').focus({preventScroll:true}); },170));
     } else show();
@@ -1320,7 +1386,13 @@ export function workRoom({reduced,home,travel}) {
     // How far the view pans: everything but the dock's strip of lake (on phones, all of it; the
     // dock becomes a bar along the bottom).
     fit() {
-      const dock=narrow.matches?0:104;
+      // On big windows the room scales up with them, as About does: at its own size (made for
+      // 1440 x 860) the column was a third of a large screen, with 11px labels.
+      const zoom=narrow.matches?1:Math.min(2,Math.max(1,Math.min(innerWidth/1440,innerHeight/860)));
+      const at=scroller.scrollTop/Math.max(1,scroller.scrollHeight);
+      [scroller,steps,room.querySelector('.work-dock')].forEach(el=>{ el.style.zoom=zoom; });
+      if (!room.hidden) { scroller.scrollTop=at*scroller.scrollHeight; progress(); }
+      const dock=narrow.matches?0:Math.round(104*zoom);
       root.style.setProperty('--work-dock',dock+'px');
       root.style.setProperty('--work-pan',(innerWidth-dock)+'px');
     },

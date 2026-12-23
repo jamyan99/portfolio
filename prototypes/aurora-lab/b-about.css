@@ -69,6 +69,20 @@ html[data-room="north"] .lake-room__field {transform:none;}
 .room-card:focus-visible,.room-link:focus-visible,.room-back:focus-visible {outline:2px solid #FFD7BF;outline-offset:3px;}
 .room-card--wide {flex-direction:row;justify-content:flex-start;align-items:baseline;gap:12px;margin-bottom:14px;padding:20px;}
 .room-cards {flex:1;min-height:110px;max-height:240px;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px;}
+/* The cards' pictures, in the room above the words (they go when a short window leaves none). */
+.room-card .room-card__art {position:absolute;left:14px;right:14px;top:20px;bottom:76px;display:grid;place-items:center;container-type:size;pointer-events:none;}
+.room-card__art svg {display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 14px rgba(8,14,26,.3));}
+@container (max-height:56px) {.room-card__art:not(.room-card__art--resume) svg {display:none;}}
+.room-card .room-card__art--resume {left:auto;right:52px;top:6px;bottom:0;width:58px;overflow:hidden;container-type:normal;}
+.room-card__art--resume svg {width:58px;height:58px;align-self:end;}
+@media (max-width:760px) {
+  .room-cards {min-height:196px;}   /* (room for the pictures, and the address on one line) */
+  .room-cards .room-card {padding:16px 14px;}
+  .room-cards .room-card > span:not(.room-card__art) {font-size:12.5px;}
+}
+.room-card__art .is-lift {transition:transform var(--mo-mid) var(--mo-ease);}
+.room-card:focus-visible .room-card__art .is-lift {transform:translateY(-5px);}
+@media (hover:hover) {.room-card:hover .room-card__art .is-lift {transform:translateY(-5px);}}
 .room-facts {display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin:0;}
 .room-facts dt {color:var(--muted);font:600 10px/1.5 var(--body);letter-spacing:.1em;text-transform:uppercase;}
 .room-facts dd {margin:4px 0 0;font:550 14px/1.45 var(--body);}
@@ -106,6 +120,19 @@ html[data-room="north"] .lake-room__field {transform:none;}
 .room-gallery__track {display:flex;height:100%;translate:calc(var(--i,0) * -100%) 0;transition:translate 360ms var(--mo-ease);}
 .room-gallery.is-dragging .room-gallery__track {transition:none;}
 .room-gallery__track img {flex:0 0 100%;min-width:0;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;}
+/* On along the room (desktop, where it goes sideways): an arrow at the right, on the shore's edge, where it covers none of the cards. */
+.room-more {display:none;}
+@media (min-width:761px) and (min-height:560px) {
+  .room-more {position:absolute;z-index:2;right:clamp(24px,4vw,64px);top:calc(var(--lake-pan) + 22px);display:grid;place-items:center;width:52px;height:52px;margin-top:-26px;padding:0;border:1px solid var(--tile-hi);border-radius:50%;
+    background:rgba(17,26,41,.88);box-shadow:0 12px 30px rgba(4,9,18,.45);color:var(--ink);cursor:pointer;opacity:0;
+    transition:opacity var(--mo-mid) var(--mo-ease),background var(--mo-fast) var(--mo-ease),color var(--mo-fast) var(--mo-ease),scale var(--mo-fast) var(--mo-ease);}
+  html[data-room="north"] .room-more {opacity:1;}
+  .room-more .room-icon {width:20px;height:20px;transition:transform var(--mo-mid) var(--mo-ease);}
+  .room-more.is-back .room-icon {transform:rotate(180deg);}
+  .room-more:focus-visible {outline:2px solid #FFD7BF;outline-offset:3px;}
+  .room-more:active {scale:.94;}
+}
+@media (min-width:761px) and (min-height:560px) and (hover:hover) {.room-more:hover {background:var(--ink);color:#11161F;}}
 .room-gallery__btn {position:absolute;top:50%;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;translate:0 -50%;cursor:pointer;
   background:rgba(245,248,252,.9);color:#1E2533;box-shadow:0 2px 10px rgba(4,9,18,.35);opacity:0;transition:opacity var(--mo-fast) var(--mo-ease),scale var(--mo-fast) var(--mo-ease);}
 .room-gallery__btn.is-prev {left:8px;}
@@ -155,10 +182,13 @@ html[data-room="north"] .lake-room__field {transform:none;}
    J sends the logos). */
 .room-exp {width:400px;}
 .room-xp {margin:0 0 28px;padding:4px 18px;border-radius:16px;list-style:none;}
-.room-xp__item {display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:14px 0;}
+.room-xp__item {display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:14px 0;}   /* (wide tiles: every logo here is a wide one) */
 .room-xp__item + .room-xp__item {border-top:1px solid rgba(210,235,255,.14);}
-.room-xp__mark {display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:rgba(210,235,255,.12);box-shadow:inset 0 0 0 1px var(--tile-line);
+.room-xp__mark {display:grid;place-items:center;width:72px;height:48px;overflow:hidden;border-radius:11px;background:rgba(210,235,255,.12);box-shadow:inset 0 0 0 1px var(--tile-line);
   color:var(--ink);font:750 11px/1 var(--body);letter-spacing:.04em;}
+.room-xp__mark img {display:block;width:56px;height:34px;object-fit:contain;}
+.room-xp__mark img[src*="cop17"] {height:40px;}
+.room-xp__mark img[src*="amante"] {width:100%;height:100%;object-fit:cover;}   /* (it comes on its own cream ground) */
 .room-xp p {margin:0;}
 .room-xp__org {color:var(--ink);font:650 15px/1.3 var(--body);}
 .room-xp .room-xp__role {margin-top:3px;color:#DCE3EC;font:500 13px/1.4 var(--body);}

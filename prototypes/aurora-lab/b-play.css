@@ -34,15 +34,15 @@ html[data-room="south"] .play-room__field {transform:none;}
 
 /* Heading and intro (the Playground page's own), over the top-left of the scene. */
 .pg-copy {position:absolute;z-index:2;left:clamp(20px,5vw,80px);top:calc(56px + clamp(16px,3.2vh,36px));max-width:min(36ch,38%);pointer-events:none;}
-.pg-copy::before {content:"";position:absolute;z-index:-1;inset:-28px -48px -32px -40px;pointer-events:none;
-  background:radial-gradient(ellipse at 34% 46%,rgba(8,14,26,.62),transparent 72%);}
+.pg-copy::before {content:"";position:absolute;z-index:-1;inset:-72px -96px;pointer-events:none;   /* (it fades out before its own edges, so no box shows) */
+  background:radial-gradient(closest-side,rgba(8,14,26,.62),rgba(8,14,26,.5) 40%,rgba(8,14,26,.16) 78%,transparent);}
 .pg-copy .work-eyebrow {margin:0 0 10px;}
 .pg-copy h2 {margin:0;color:var(--ink);font:500 clamp(30px,3.4vw,48px)/1.05 var(--display);letter-spacing:-.035em;}
 .pg-copy h2 em {font-style:normal;color:var(--mint);}
 .pg-intro {margin:12px 0 0;color:var(--muted);font:450 15px/1.6 var(--body);}
 
 /* Daylight (the lamp is the studio's own switch): the copy now sits on pale plaster, so it turns dark. */
-.pg[data-theme="light"] .pg-copy::before {background:radial-gradient(ellipse at 34% 46%,rgba(246,247,246,.78),transparent 72%);}
+.pg[data-theme="light"] .pg-copy::before {background:radial-gradient(closest-side,rgba(246,247,246,.78),rgba(246,247,246,.62) 40%,rgba(246,247,246,.2) 78%,transparent);}
 .pg[data-theme="light"] .pg-copy h2 {color:#17263C;}
 .pg[data-theme="light"] .pg-copy h2 em {color:#1E6E63;}
 .pg[data-theme="light"] :is(.pg-intro,.pg-copy .work-eyebrow) {color:#3F5066;}

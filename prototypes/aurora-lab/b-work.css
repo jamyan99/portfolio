@@ -23,18 +23,24 @@ html[data-room="east"] .work-room__field {transform:none;}
 .work-steps button.is-current::before {content:"";position:absolute;left:-21px;top:50%;margin-top:-4px;width:8px;height:8px;border-radius:50%;background:var(--warm);box-shadow:0 0 8px 2px rgba(255,138,76,.6);}
 .work-steps__bar {position:absolute;left:0;top:6px;bottom:6px;width:2px;border-radius:2px;background:rgba(210,235,255,.18);}
 .work-steps__bar span {display:block;height:100%;border-radius:inherit;background:linear-gradient(var(--flame),var(--warm));transform-origin:top;transform:scaleY(var(--work-p,0));}
-.work-steps button:focus-visible,.work-tile:focus-visible,.work-dock__back:focus-visible,.work-cta:focus-visible,.work-next:focus-visible {outline:2px solid #FFD7BF;outline-offset:3px;}
+.work-steps button:focus-visible,.work-jump:focus-visible,.work-tile:focus-visible,.work-dock__back:focus-visible,.work-cta:focus-visible,.work-next:focus-visible {outline:2px solid #FFD7BF;outline-offset:3px;}
 
 /* The opening: the project's own cover, then its name, line and facts. */
 .work-hero__art {margin:0;padding:12px;border-radius:28px;}
 .work-hero__art::before {--cap-x:30px;--cap-w:46%;top:-7px;height:13px;}
-.work-hero__art img {display:block;width:100%;aspect-ratio:3/2;border-radius:18px;object-fit:contain;background:#0E1626;}
+.work-hero__art img {border-radius:18px;}
+/* A project's cover: one wide shape for all of them, filled edge to edge, wherever it shows (the
+   opening, the Next project card, Other projects), so one can grow into another. The dashboard's
+   picture is squarer and its dial would be cut, so it's shown whole on its own backdrop, whose greys
+   (measured down the picture's edges) carry on to the sides. */
+.work-cover {display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0E1626;}
+.work-cover--hmi {object-fit:contain;background:linear-gradient(#1F1F1F,#212121 10%,#242424 25%,#242424 60%,#222 75%,#212121 90%,#1F1F1F);}
 .work-hero__copy {margin-top:32px;}
 .work-eyebrow {margin:0 0 12px;color:var(--muted);font:600 11px/1.4 var(--body);letter-spacing:.12em;text-transform:uppercase;}
 .work-case h2 {margin:0;font:500 clamp(40px,4.4vw,64px)/1.02 var(--display);letter-spacing:-.045em;text-shadow:0 2px 18px rgba(8,14,26,.35);outline:none;}
 .work-case .work-tagline {margin-top:14px;max-width:52ch;color:#D6DEE8;font:450 18px/1.55 var(--body);}
 .work-meta {display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 24px;margin:28px 0 0;padding-top:22px;border-top:1px solid var(--tile-line);}
-.work-meta dt,.work-stats dd,.work-score dt {color:var(--muted);font:600 10px/1.5 var(--body);letter-spacing:.1em;text-transform:uppercase;}
+.work-meta dt,.work-stats dd,.work-score dt {color:var(--muted);font:600 11px/1.5 var(--body);letter-spacing:.1em;text-transform:uppercase;}
 .work-meta dd {margin:5px 0 0;font:550 14.5px/1.45 var(--body);}
 /* The 30-second top (J, 2026-12-03): the problem, who it's for, my role and the result, two by two
    on one tile under the opening (one column on phones), the result's dot in the warm accent. */
@@ -789,7 +795,7 @@ html {view-transition-name:none;}
 /* Cubby in its own green (J, 2026-12-07: "change this orange ... to a green color ... to match the
    theme"). In Cubby's column, and in the section list and the room's tiles while Cubby is open, the
    rooms' warm orange gives way to the deck's lime, with a deeper green where the orange ran darker. */
-.work-case[data-id=cubby],.work-room[data-case=cubby] .work-steps,.work-room[data-case=cubby] .work-dock {--warm:#B9DE55;--flame:#7EB82E;}
+.work-case[data-id=cubby],.work-room[data-case=cubby] :is(.work-steps,.work-jump,.work-dock) {--warm:#B9DE55;--flame:#7EB82E;}
 .work-room[data-case=cubby] .work-steps button.is-current::before {box-shadow:0 0 8px 2px rgba(185,222,85,.5);}
 .work-room[data-case=cubby] .work-tile[aria-current] .work-tile__art {box-shadow:inset 0 0 0 1.5px var(--warm),0 0 0 3px rgba(185,222,85,.25),0 0 22px rgba(185,222,85,.4);}
 .work-room[data-case=cubby] .work-dock__back:hover {border-color:rgba(185,222,85,.7);}
@@ -804,7 +810,7 @@ html {view-transition-name:none;}
    #E8A33D, soft amber #F0B457, alert #F1693F and near-black #12140F. Its section labels are amber, as
    they are there, and the labels on things are its small amber tags, like the dashboard's warning
    lights (no dots, and no stripe down the takeaways' side). */
-.work-case[data-id=hmi],.work-room[data-case=hmi] .work-steps,.work-room[data-case=hmi] .work-dock {--warm:#F0B457;--flame:#E8A33D;}
+.work-case[data-id=hmi],.work-room[data-case=hmi] :is(.work-steps,.work-jump,.work-dock) {--warm:#F0B457;--flame:#E8A33D;}
 .work-room[data-case=hmi] .work-steps button.is-current::before {box-shadow:0 0 8px 2px rgba(232,163,61,.5);}
 .work-room[data-case=hmi] .work-tile[aria-current] .work-tile__art {box-shadow:inset 0 0 0 1.5px var(--warm),0 0 0 3px rgba(232,163,61,.25),0 0 22px rgba(232,163,61,.4);}
 .work-room[data-case=hmi] .work-dock__back:hover {border-color:rgba(232,163,61,.7);}
@@ -836,7 +842,7 @@ html {view-transition-name:none;}
    SoundCloud keeps the site's warm orange. It was tried the same day in its deck's colors (#FF5500 on
    #121212, with #FFB38C labels and #FF7733 numbers so they stayed readable here), and J chose "keep the
    previous version of soundcloud color". */
-.work-case[data-id=liminal],.work-room[data-case=liminal] .work-steps,.work-room[data-case=liminal] .work-dock {--warm:#CEBCFC;--flame:#6256BA;}
+.work-case[data-id=liminal],.work-room[data-case=liminal] :is(.work-steps,.work-jump,.work-dock) {--warm:#CEBCFC;--flame:#6256BA;}
 .work-room[data-case=liminal] .work-steps button.is-current::before {box-shadow:0 0 8px 2px rgba(206,188,252,.55);}
 .work-room[data-case=liminal] .work-tile[aria-current] .work-tile__art {box-shadow:inset 0 0 0 1.5px var(--warm),0 0 0 3px rgba(206,188,252,.28),0 0 22px rgba(206,188,252,.45);}
 .work-room[data-case=liminal] .work-dock__back:hover {border-color:rgba(206,188,252,.7);}
@@ -1195,12 +1201,29 @@ ul.work-results h4 {margin-bottom:12px;}
 .work-cta {display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:linear-gradient(135deg,#FFC4A3,var(--flame));
   color:#1D120C;text-decoration:none;font:700 15px/1 var(--body);box-shadow:0 10px 30px rgba(255,138,76,.3);transition:transform var(--mo-fast) var(--mo-ease),scale var(--mo-fast) var(--mo-ease);}
 @media (hover:hover) {.work-cta:hover {transform:translateY(-2px);}}
-.work-next {display:flex;align-items:center;gap:18px;margin-left:auto;padding:12px 12px 12px 22px;border-radius:18px;color:inherit;text-decoration:none;transition:transform var(--mo-fast) var(--mo-ease),scale var(--mo-fast) var(--mo-ease),border-color var(--mo-fast) var(--mo-ease);}
-@media (hover:hover) {.work-next:hover {transform:translateY(-2px);border-color:var(--tile-hi);}}
-.work-next > span {display:flex;flex-direction:column;}
-.work-next .work-eyebrow {margin:0 0 4px;}
-.work-next b {font:650 16px/1.3 var(--body);}
-.work-next img {width:56px;height:56px;border-radius:14px;object-fit:cover;}
+/* The next project, the whole width of the column: its name beside its cover, which grows into the
+   next page's own (b-work.js, morph). */
+.work-next {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);flex:1 0 100%;gap:24px;padding:12px;border-radius:28px;color:inherit;text-decoration:none;transition:transform var(--mo-fast) var(--mo-ease),scale var(--mo-fast) var(--mo-ease),border-color var(--mo-fast) var(--mo-ease);}
+.work-next__copy {display:flex;flex-direction:column;align-items:flex-start;padding:16px 0 12px 16px;}
+.work-next .work-eyebrow {margin:0 0 10px;}
+.work-next b {font:500 clamp(28px,3vw,42px)/1.06 var(--display);letter-spacing:-.04em;}
+.work-next__go {display:grid;place-items:center;width:44px;height:44px;margin-top:auto;border:1px solid var(--tile-hi);border-radius:50%;transition:background var(--mo-fast) var(--mo-ease),color var(--mo-fast) var(--mo-ease);}
+.work-next__go .room-icon {width:18px;height:18px;transition:transform var(--mo-fast) var(--mo-ease);}
+.work-next__art,.work-others__art {display:block;overflow:hidden;border-radius:18px;}
+:is(.work-next__art,.work-others__art) img {border-radius:inherit;transition:transform var(--mo-slow) var(--mo-ease);}
+@media (hover:hover) {
+  .work-next:hover {transform:translateY(-2px);border-color:var(--tile-hi);}
+  .work-next:hover .work-next__go {background:var(--ink);color:#11161F;}
+  .work-next:hover .work-next__go .room-icon {transform:translateX(3px);}
+  :is(.work-next,.work-others__card):hover .work-cover {transform:scale(1.03);}
+}
+.work-next:focus-visible .work-next__go {background:var(--ink);color:#11161F;}
+/* The cover's trip from the card to the top of its page: the words around it go first, then the
+   picture alone travels (the page under it stays live) and the new page's words rise in. */
+.work-case.is-departing :is(.work-section > *,.work-cta,.work-next__copy,.work-others__copy,h2) {opacity:0;transition:opacity var(--mo-fast) var(--mo-ease);}
+::view-transition-group(work-cover) {animation-duration:560ms;animation-timing-function:var(--mo-ease);}
+::view-transition-old(work-cover),::view-transition-new(work-cover) {height:100%;object-fit:cover;overflow:clip;}
+.work-case.is-morphed,.work-case.is-morphed .work-hero__art {animation:none;opacity:1;}
 /* Cubby's vision video (J, 2026-11-26), in the room's frosted frame. */
 .work-video {margin:20px 0 0;padding:8px;border-radius:22px;}
 .work-video video {display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#05080F;}
@@ -1210,7 +1233,7 @@ ul.work-results h4 {margin-bottom:12px;}
   transition:transform var(--mo-fast) var(--mo-ease),scale var(--mo-fast) var(--mo-ease),border-color var(--mo-fast) var(--mo-ease);}
 @media (hover:hover) {.work-others__card:hover {transform:translateY(-3px);border-color:var(--tile-hi);}}
 .work-others__card:focus-visible {outline:2px solid #FFD7BF;outline-offset:3px;}
-.work-others__art img {display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;}
+.work-others__art {border-radius:14px;}
 .work-others__copy {display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 10px;}
 .work-others__copy > span {display:flex;flex-direction:column;}
 .work-others__copy .work-eyebrow {margin:0 0 6px;}
@@ -1218,17 +1241,17 @@ ul.work-results h4 {margin-bottom:12px;}
 .work-others__copy .room-icon {flex:none;width:22px;height:22px;margin-bottom:4px;}
 
 /* The dock, over the strip of lake left at the side: back to the lake, and a tile per room. */
-.work-dock {position:absolute;left:0;top:0;bottom:0;width:var(--work-dock);display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 0;overflow-y:auto;scrollbar-width:none;
+.work-dock {position:absolute;left:0;top:0;bottom:0;width:104px;display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 0;overflow-y:auto;scrollbar-width:none;
   background:linear-gradient(90deg,rgba(3,7,14,.6),rgba(3,7,14,.25) 75%,transparent);opacity:0;transform:translateX(-8px);transition:opacity var(--mo-mid) var(--mo-ease),transform var(--mo-mid) var(--mo-ease);}
 html[data-room="east"] .work-dock {opacity:1;transform:none;transition-delay:calc(var(--mo-travel) * .6);}
 .work-dock__back {display:flex;flex-direction:column;align-items:center;gap:4px;min-width:56px;min-height:56px;margin-bottom:10px;padding:10px 0 0;border:1px solid rgba(225,242,255,.32);border-radius:18px;
-  background:rgba(8,14,26,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);font:650 10px/1 var(--body);cursor:pointer;transition:border-color var(--mo-fast) var(--mo-ease),scale var(--mo-fast) var(--mo-ease);}
+  background:rgba(8,14,26,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);font:650 11px/1 var(--body);cursor:pointer;transition:border-color var(--mo-fast) var(--mo-ease),scale var(--mo-fast) var(--mo-ease);}
 .work-dock__back:hover {border-color:rgba(255,179,143,.7);}
 .work-tile {display:flex;flex-direction:column;align-items:center;gap:6px;width:88px;color:var(--muted);text-decoration:none;transition:color var(--mo-fast) var(--mo-ease),scale var(--mo-fast) var(--mo-ease);}
 .work-tile__art {display:block;width:52px;height:52px;padding:3px;border-radius:16px;background:rgba(190,220,245,.14);box-shadow:inset 0 0 0 1px rgba(220,240,255,.28),0 8px 18px rgba(2,6,14,.4);
   transition:transform var(--mo-fast) var(--mo-ease),box-shadow var(--mo-fast) var(--mo-ease);}
 .work-tile__art img {display:block;width:100%;height:100%;border-radius:13px;object-fit:cover;}
-.work-tile__name {font:600 10px/1.25 var(--body);text-align:center;}
+.work-tile__name {font:600 11px/1.25 var(--body);text-align:center;}
 @media (hover:hover) {
   .work-tile:hover {color:var(--ink);}
   .work-tile:hover .work-tile__art {transform:translateY(-2px) scale(1.04);}
@@ -1238,20 +1261,44 @@ html[data-room="east"] .work-dock {opacity:1;transform:none;transition-delay:cal
 
 @media (max-width:1100px) {
   .work-scroll {padding-left:calc(56px + 40px);}
-  .work-steps {display:none;}
+}
+/* No room for the list beside the column: a button in the corner names the section you're reading,
+   its ring filling as you go, and opens the same list over the page. It comes once the cover has
+   gone by. */
+.work-steps[hidden],.work-jump,.work-jump[hidden] {display:none;}
+@media (max-width:1100px) {
+  .work-jump:not([hidden]) {position:absolute;z-index:3;right:28px;bottom:24px;display:inline-flex;align-items:center;gap:10px;min-height:44px;max-width:calc(100% - 96px);padding:0 18px 0 14px;
+    border:1px solid var(--tile-hi);border-radius:999px;background:rgba(17,26,41,.94);box-shadow:0 12px 30px rgba(4,9,18,.45);color:var(--ink);font:650 13px/1.2 var(--body);cursor:pointer;
+    opacity:0;visibility:hidden;translate:0 8px;transition:opacity var(--mo-mid) var(--mo-ease),translate var(--mo-mid) var(--mo-ease),scale var(--mo-fast) var(--mo-ease),visibility 0s var(--mo-mid);}
+  .work-jump.is-shown:not([hidden]) {opacity:1;visibility:visible;translate:0 0;transition-delay:0s;}
+  .work-jump:active {scale:.98;}
+  .work-jump::before {content:"";flex:none;width:20px;height:20px;border-radius:50%;background:conic-gradient(var(--warm) calc(var(--work-p,0) * 1turn),rgba(210,235,255,.24) 0);
+    -webkit-mask-image:radial-gradient(circle,transparent 6px,#000 6.6px);mask-image:radial-gradient(circle,transparent 6px,#000 6.6px);}
+  .work-steps {z-index:3;left:auto;top:auto;right:28px;bottom:80px;width:248px;max-height:calc(100% - 112px);padding:8px 10px 8px 36px;overflow-y:auto;overscroll-behavior:contain;
+    border:1px solid var(--tile-line);border-radius:20px;background:rgba(17,26,41,.97);box-shadow:0 18px 44px rgba(4,9,18,.55);transform-origin:100% 100%;
+    opacity:0;visibility:hidden;scale:.96;transition:opacity var(--mo-fast) var(--mo-ease),scale var(--mo-fast) var(--mo-ease),visibility 0s var(--mo-fast);}
+  .work-steps.is-open {opacity:1;visibility:visible;scale:1;transition-delay:0s;}
+  .work-steps ol {position:relative;gap:0;}
+  .work-steps button {width:100%;min-height:44px;font-size:14px;}
+  .work-steps__bar {display:none;}
 }
 /* Phones: the lake slides all the way off, the dock becomes a bar along the bottom, and the
    column takes the whole width. */
 @media (max-width:760px) {
-  .work-scroll {padding:28px 20px 120px calc(56px + 20px);}
+  .work-scroll {padding:28px 20px 176px calc(56px + 20px);}   /* (the end clears the dock and the section button) */
   .work-section {margin-top:72px;}
   .work-pair,.work-features,.work-groups,.work-others {grid-template-columns:1fr;}
   .work-shots {grid-template-columns:repeat(2,1fr);}
-  .work-next {margin-left:0;}
+  .work-next {grid-template-columns:minmax(0,1fr);gap:12px;}
+  .work-next__art {order:-1;}
+  .work-next__copy {position:relative;padding:4px 64px 10px 10px;}
+  .work-next__go {position:absolute;right:6px;bottom:8px;margin:0;}
+  .work-jump:not([hidden]) {right:20px;bottom:calc(96px + env(safe-area-inset-bottom));}
+  .work-steps {right:20px;bottom:calc(152px + env(safe-area-inset-bottom));max-height:calc(100% - 184px);}
   .work-dock {top:auto;width:auto;right:0;height:84px;flex-direction:row;justify-content:space-between;gap:4px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
     background:linear-gradient(0deg,rgba(3,7,14,.85),rgba(3,7,14,.5));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transform:translateY(8px);}
   .work-dock__back {margin:0;min-width:48px;min-height:48px;}
-  .work-tile {width:auto;flex:1;}
-  .work-tile__art {width:42px;height:42px;border-radius:13px;}
+  .work-tile {width:auto;min-width:0;flex:1 1 0;}
+  .work-tile__art {width:min(42px,100%);height:auto;aspect-ratio:1;border-radius:13px;}
   .work-tile__name {display:none;}
 }

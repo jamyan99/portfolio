@@ -41,8 +41,10 @@ html[data-room="north"] .lake-room__field {transform:none;}
 .room-dot {color:var(--flame);}
 .room-intro p,.room-outside p:not(.room-eyebrow) {color:var(--muted);font:400 15px/1.75 var(--body);}
 
-.room-me {width:min(calc(var(--room-h) * .8),520px);}
-.room-well {flex:1;min-height:0;margin:0;padding:12px;border-radius:28px;}
+/* (the portrait keeps its 4:5 shape and sits centred: it used to fill the room's height while its
+   width stopped at 520px, so on tall screens it became a narrow strip, cropped at the sides) */
+.room-me {width:min(calc(var(--room-h) * .8),520px);justify-content:center;}
+.room-well {flex:0 1 auto;aspect-ratio:4/5;min-height:0;margin:0;padding:12px;border-radius:28px;}
 .room-well::before {--cap-x:26px;--cap-w:58%;top:-7px;height:13px;}
 .room-well > span {position:relative;display:block;height:100%;border-radius:18px;overflow:hidden;}
 .room-well img {display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;}

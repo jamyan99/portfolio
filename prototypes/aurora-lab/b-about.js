@@ -477,7 +477,8 @@ function journeyPosts(root) {
         else { if (Math.abs(dy)>8) drag=null; return; }   // (scrolling the page, not the photos)
       }
       const give=(i===0 && dx>0) || (i===n-1 && dx<0) ? .3 : 1;   // (a little resistance past the ends)
-      strip.style.translate=`calc(${-i*100}% + ${dx*give}px) 0`;
+      const zoom=view.getBoundingClientRect().width/view.offsetWidth||1;   // (the strip scales up on tall windows)
+      strip.style.translate=`calc(${-i*100}% + ${dx*give/zoom}px) 0`;
     });
     const end=ev=>{
       if (!drag) return;
@@ -602,7 +603,13 @@ export function aboutRoom({hero,reduced,home,travel}) {
     fit() {
       const dock=sideways.matches?132:70;
       root.style.setProperty('--lake-dock',dock+'px');
-      root.style.setProperty('--lake-pan',(innerHeight-dock)+'px');
+      const pan=innerHeight-dock;
+      root.style.setProperty('--lake-pan',pan+'px');
+      // On tall windows the whole strip scales up to fill the shore: its panels stop growing at 722px
+      // (the portrait at its full 650px, and the padding), which left big screens empty below them.
+      // Never so far that the portrait and the intro (1120px with their gaps) don't fit side by side.
+      const zoom=sideways.matches?Math.max(1,Math.min(pan/722,innerWidth/1120)):1;
+      track.style.zoom=zoom; track.style.setProperty('--lake-pan',pan/zoom+'px');
       if (!room.hidden) { evenCards(journey); target=Math.min(target,max()); progress(); }
     },
     show(route,quick) {
